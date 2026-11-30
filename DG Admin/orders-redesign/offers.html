@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offers &amp; Coupons · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.t td{padding:10px 10px}.t thead th{padding:8px 10px}
+.pav{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;color:#fff;flex:none}
+.pcell{display:flex;align-items:center;gap:10px}
+.pcell .nm{color:var(--ink);font-weight:500}
+.mini{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-3)}
+.mini i{width:6px;height:6px;border-radius:50%;background:#b5b9c3}.mini.open i{background:#48cb45}
+.off{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:6px;border:1px dashed transparent;background:var(--orange-tint);color:var(--orange);font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer}
+.off:hover{border-color:var(--orange)}
+.off.none{background:none;color:var(--muted);font-weight:400;border-color:var(--border)}
+.off.none:hover{border-color:var(--orange);color:var(--orange)}
+.off .ms{font-size:16px}
+.inl{display:flex;align-items:center;gap:6px}
+.inl input{width:64px;height:32px;border:1px solid var(--orange);border-radius:4px;padding:0 8px;text-align:right;outline:0;font-variant-numeric:tabular-nums}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600;letter-spacing:.5px;background:var(--head);border:1px dashed #cdd0d7;border-radius:4px;padding:3px 8px;color:var(--ink)}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{height:34px;min-width:52px;border:1px solid var(--border);border-radius:5px;background:#fff;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.presets button.sel{border-color:var(--orange);background:var(--orange-tint);color:var(--orange);font-weight:600}
+.preview{border:1px solid var(--orange-3);background:var(--orange-page);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.preview .badge{background:var(--orange);color:#fff;font-weight:600;border-radius:6px;padding:6px 10px;white-space:nowrap}
+.preview .tx{font-size:13px;color:var(--ink-2)}
+.preview .tx b{color:var(--ink)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.days{display:flex;gap:6px}
+.days label{flex:1}
+.days input{display:none}
+.days span{display:flex;height:34px;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:5px;font-size:12px;cursor:pointer;color:var(--ink-3)}
+.days input:checked+span{border-color:var(--orange);background:var(--orange-tint);color:var(--orange);font-weight:600}
+.warnbox{display:none}.warnbox.show{display:flex}
+.selp{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.selp select{max-width:280px}
+.deal-on{color:var(--orange);font-weight:500}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 16px 0}
+.cmp div{padding:8px 12px;border-top:1px solid var(--border)}
+.cmp div:nth-child(-n+2){border-top:0;background:var(--head);font-weight:600;color:var(--ink-2)}
+.cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
+.notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
+.mdl.wide{width:600px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html" class="sel">Offers &amp; Coupons</a>
+              <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
+              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="#" onclick="toast('Opens Cuisines');return false">Cuisines</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="partners.html">Partner</a><span class="ms sm crumb-sep">chevron_right</span><h1>Offers &amp; Coupons</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the current screen</button>
+<div class="notes" id="notes">
+  <h4><span>Current Offers → redesign</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Today</div><div>Redesign</div>
+    <div>5 separate pages: Offers, Coupon, Offer Category, View Offer Category, View Offer</div><div>One <b>Offers &amp; Coupons</b> page with 4 tabs</div>
+    <div>Columns named <code>hotel_status</code> / <code>Delivery_status</code>, ALL CAPS values</div><div>Plain labels; open/closed shrinks to a small dot (it's not an offer setting)</div>
+    <div>0% and 15% look the same</div><div>Active discounts are orange badges; "No discount" is muted. Filter "with / without discount"</div>
+    <div>"View / Edit" → popup with one number box</div><div>Click the badge to edit inline (presets 5–25%), or open full settings</div>
+    <div>No end date, min order or channel</div><div>Applies to (delivery / collection), minimum order, schedule (always / until date / days &amp; times)</div>
+    <div>No preview, no limit</div><div>Live "customer sees" preview; warning above 30%</div>
+    <div>No history</div><div>"Last changed by … when" on every row + undo</div>
+    <div>One partner at a time</div><div>Select many → set or remove discount in bulk</div>
+    <div>No idea if offers work</div><div>Orders using offers + total discount given (7 days)</div>
+  </div>
+  <h5>Tabs</h5>
+  <ol>
+    <li><b>Partner discounts</b>: the current Offers page.</li>
+    <li><b>Coupons</b>: replaces Coupon (create + list), with usage and expiry.</li>
+    <li><b>Category deals</b>: replaces Offer Category / View Offer Category ("Click Deal ON" per menu category).</li>
+    <li><b>Redemptions</b>: replaces View Offer (orders that used an offer or coupon).</li>
+  </ol>
+</div>
+
+<script>
+/* ================= Mock data (partners + values mirror the live Offers page) ================= */
+let seed = 31; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; const pick=a=>a[Math.floor(rnd()*a.length)];
+const NOW=Date.now(), DAY=86400000;
+const RAW=[['Chilli Cottage',0,0,15],['Local Shop',1,1,0],['Desi Handi',0,1,20],['China Wok',0,0,0],['Tartan Fish and Chips',0,1,10],['Chunks Steak Box',0,0,15],['Milanos',1,1,10],['Mr Basrai Edinburgh',0,1,25],['Chillies',0,1,0],['Marinis',0,1,0],
+ ['Tasty Bite',1,1,10],['Multan Tandoori',1,1,20],['Shawarma Grill',1,1,0],['Royal Bites',0,1,5],['Natural Spice Tandoori',1,1,15],['Flakes Diner',0,0,0],['Shakes & Cakes',1,1,0],['Bombay Deli',1,1,10],['Salt N Pepper',0,1,0],['Mirch Masaala',0,1,10],
+ ['Wee Gurkha Curry House',0,1,0],['Kamlpur',0,1,0],['Curry Mahal',1,1,20],['Kebab King',0,0,0],['Chargha Food Club',0,1,15],['Curry on the Corner',1,1,35],['Your Spiced',0,1,0],['Punjabi Tadka',0,1,0]];
+const COLORS=['#f47822','#b35f25','#1273de','#08aa29','#6b4fd8','#e82646','#0e8f8f','#8e4614','#515b73'];
+const ADMINS=['Steve Harrington','Nisha R.','Babysha P.','Partner (self)'];
+const P = RAW.map(([name,open,del,disc],i)=>({ id:i+1, name, open:!!open, delivery:!!del, disc, applies: disc? pick(['both','both','both','collection']) : 'both',
+  minOrder: disc? pick([0,10,12,15]) : 0, sched: disc? pick([{t:'always'},{t:'always'},{t:'until',d:NOW+Math.floor(3+rnd()*20)*DAY},{t:'days',days:[1,2,3,4],from:'17:00',to:'19:00'}]) : {t:'always'},
+  orders7: disc? Math.floor(8+rnd()*90):0, given7: 0, changedBy: pick(ADMINS), changedAt: NOW-Math.floor(rnd()*60)*DAY-Math.floor(rnd()*600)*60000 }));
+P.forEach(p=>p.given7 = +(p.orders7 * 22 * p.disc/100).toFixed(2));
+const CATS=['Alcohol','Classic Curries','Traditional Curries','Tandoori Starters','Tandoori Meals','Rice','Breads','Hoggies','Cakes','Munchy Box','Kebabs','Nachos','Fish & Chips','Stonebaked Pizza'];
+const CATDEALS = {}; P.forEach(p=>{ CATDEALS[p.id]=CATS.slice(0,6+Math.floor(rnd()*8)).map(c=>({name:c, on: rnd()<.45, disc: pick([0,10,10,15,20])})); });
+let C = [ ['IQ2HUc','Local Shop','pct',13,'multi',NOW-340*DAY,0,'active'],['kAq8nK','Local Shop','pct',12,'single',NOW-300*DAY,0,'active'],['wbap42','Local Shop','pct',25,'single',NOW+2*DAY,0,'active'],
+  ['GRLL03','Local Shop','pct',20,'multi',NOW+6*DAY,3,'active'],['GRLL15','Local Shop','pct',15,'single',NOW-12*DAY,0,'active'],['k2xCtC','Local Shop','pct',12,'single',NOW+30*DAY,0,'active'],['Dc355H','Local Shop','gbp',20,'single',NOW+30*DAY,0,'paused'],
+  ['GET20','Multan Tandoori','pct',20,'multi',NOW+60*DAY,57,'active'],['GET20','Milanos','pct',20,'multi',NOW+60*DAY,34,'active'],['GET20','Tasty Bite','pct',20,'multi',NOW+60*DAY,21,'active'],['GET20','Chilli Cottage','pct',20,'multi',NOW+60*DAY,0,'active'],
+  ['WELCOME5','All partners','gbp',5,'single',NOW+120*DAY,212,'active'],['XMAS25','All partners','pct',25,'multi',NOW+35*DAY,0,'scheduled'] ]
+  .map(([code,partner,type,val,usage,until,used,status],i)=>({id:i+1,code,partner,type,val,usage,until,used,status,minOrder:pick([0,0,10,15])}));
+const RED = Array.from({length:24},(_,k)=>{ const p=pick(P.filter(x=>x.disc)); const cp=rnd()<.45?pick(C.filter(c=>c.used)):null; const amt=+(10+rnd()*35).toFixed(2);
+  const d = cp ? (cp.type==='pct'? amt*cp.val/100 : cp.val) : amt*p.disc/100;
+  return {order:String(10000000+Math.floor(rnd()*89999999)), partner:cp&&cp.partner!=='All partners'?cp.partner:p.name, src: cp? 'Coupon '+cp.code : 'Partner discount '+p.disc+'%', amount:amt, disc:+Math.min(d,amt).toFixed(2), at:NOW-Math.floor(k*170+rnd()*120)*60000}; });
+
+/* ================= State / helpers ================= */
+const S={tab:'discounts', q:'', has:'any', open:'any', sort:{k:'id',d:1}, page:1, per:10, sel:new Set(), editing:null, cq:'', cstatus:'any', catPartner:1};
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'£'+Number(v).toFixed(2);
+const initials=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const fmtD=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const fmtDY=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const ago=t=>{ const m=Math.floor((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+' days ago'; };
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const schedTxt=s=>s.t==='always'?'Always on':s.t==='until'?(s.d<NOW?'<span style="color:var(--red)">Ended '+fmtD(s.d)+'</span>':'Until '+fmtD(s.d)):s.days.map(d=>DOW[d]).join(', ')+' · '+s.from+'–'+s.to;
+const appliesTxt=a=>a==='both'?'Delivery & collection':a==='collection'?'Collection only':'Delivery only';
+const TABS=[['discounts','Partner discounts','percent'],['coupons','Coupons','confirmation_number'],['categories','Category deals','category'],['redemptions','Redemptions','receipt_long']];
+
+function setHead(){
+  const a = {discounts:`<button class="btn btn-sec2" onclick="exportCsv()"><span class="ms">download</span>Export</button><button class="btn btn-primary" onclick="bulkModal([])"><span class="ms">percent</span>Set discount</button>`,
+    coupons:`<button class="btn btn-primary" onclick="couponModal()"><span class="ms">add</span>Create coupon</button>`,
+    categories:`<button class="btn btn-primary" onclick="saveCats()"><span class="ms">save</span>Save deals</button>`,
+    redemptions:`<button class="btn btn-sec2" onclick="toast('Exported redemptions')"><span class="ms">download</span>Export</button>`}[S.tab];
+  $('#headActs').innerHTML=a;
+}
+function kpis(){
+  const withD=P.filter(p=>p.disc>0); const avg=withD.length?withD.reduce((s,p)=>s+p.disc,0)/withD.length:0;
+  const orders=withD.reduce((s,p)=>s+p.orders7,0), given=withD.reduce((s,p)=>s+p.given7,0);
+  const activeC=C.filter(c=>c.status==='active'&&c.until>NOW).length, expiring=C.filter(c=>c.status==='active'&&c.until>NOW&&c.until<NOW+7*DAY).length;
+  return `<div class="kpis">
+    <button class="kpi" onclick="S.tab='discounts';S.has='with';render()"><div class="ic"><span class="ms">percent</span></div><div><div class="k">Partners with a discount</div><div class="v">${withD.length} <span style="font-size:14px;font-weight:400;color:var(--ink-3)">/ ${P.length}</span></div><div class="d">average ${avg.toFixed(0)}% off</div></div></button>
+    <div class="kpi"><div class="ic green"><span class="ms">shopping_bag</span></div><div><div class="k">Orders using offers · 7 days</div><div class="v">${orders}</div><div class="d">discounts + coupons</div></div></div>
+    <div class="kpi"><div class="ic red"><span class="ms">sell</span></div><div><div class="k">Discount given · 7 days</div><div class="v">${money(given)}</div><div class="d">funded by partners</div></div></div>
+    <button class="kpi" onclick="S.tab='coupons';render()"><div class="ic blue"><span class="ms">confirmation_number</span></div><div><div class="k">Active coupons</div><div class="v">${activeC}</div><div class="d">${expiring} expiring this week</div></div></button>
+  </div>`;
+}
+function render(){ setHead(); const body={discounts:rDiscounts,coupons:rCoupons,categories:rCategories,redemptions:rRedemptions}[S.tab]();
+  $('#content').innerHTML = kpis()+`<section class="card"><div class="tabs">${TABS.map(([k,l,i])=>`<button class="tab ${S.tab===k?'sel':''}" onclick="S.tab='${k}';S.sel.clear();render()"><span class="ms sm">${i}</span>${l}${k==='coupons'?`<span class="n">${C.length}</span>`:''}</button>`).join('')}</div>${body}</section>`;
+  const ind=$('[data-ind]'); if(ind) ind.indeterminate=true; if(S.editing){ const i=$('#inl'); if(i){ i.focus(); i.select(); } } }
+function chip(on,icon,label,menu,clear){ return `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${esc(label)}</b>`:label}<span class="ms">expand_more</span>${on?`<span class="ms x" onclick="event.stopPropagation();${clear};render()">cancel</span>`:''}</button><div class="menu">${menu}</div></div>`; }
+function pager(n){ const pages=Math.max(1,Math.ceil(n/S.per)); if(S.page>pages) S.page=pages; const b=[]; for(let i=1;i<=pages;i++) b.push(`<button class="pg ${i===S.page?'sel':''}" onclick="S.page=${i};render()">${i}</button>`);
+  return `<div class="pager"><div class="info">Page ${S.page} of ${pages}<select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50].map(x=>`<option ${S.per===x?'selected':''} value="${x}">${x} / page</option>`).join('')}</select><span>(${n} Records)</span></div><span class="grow"></span><div class="pages"><button class="pg nav" ${S.page<=1?'disabled':''} onclick="S.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${b.join('')}<button class="pg nav" ${S.page>=pages?'disabled':''} onclick="S.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`; }
+
+/* ================= Tab 1: Partner discounts ================= */
+function dList(){ const q=S.q.toLowerCase().trim(); let l=P.filter(p=>(!q||(p.name.toLowerCase().includes(q)||String(p.id)===q)) && (S.has==='any'||(S.has==='with'?p.disc>0:p.disc===0)) && (S.open==='any'||(S.open==='open'?p.open:!p.open)));
+  const {k,d}=S.sort; const v=p=>k==='disc'?p.disc:k==='name'?p.name:k==='orders'?p.orders7:k==='changed'?p.changedAt:p.id; return l.sort((a,b)=>(v(a)>v(b)?1:v(a)<v(b)?-1:0)*d); }
+function rDiscounts(){
+  const l=dList(); const view=l.slice((S.page-1)*S.per,S.page*S.per);
+  const allSel=view.length&&view.every(p=>S.sel.has(p.id)), some=view.some(p=>S.sel.has(p.id));
+  const th=(k,t,c='')=>`<th class="sort ${S.sort.k===k?'on':''} ${c}" onclick="sortBy('${k}')">${t} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
+  const anyF=S.q||S.has!=='any'||S.open!=='any';
+  return `<div class="toolbar">
+      <label class="search"><span class="ms">search</span><input id="q" placeholder="Partner name or ID" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;keep()"></label>
+      ${chip(S.has!=='any','percent',S.has==='any'?'Discount':S.has==='with'?'With discount':'No discount',[['any','All partners'],['with','With discount'],['none','No discount']].map(([k,v])=>`<button class="opt ${S.has===k?'sel':''}" onclick="S.has='${k}';S.page=1;render()">${v}</button>`).join(''),"S.has='any'")}
+      ${chip(S.open!=='any','schedule',S.open==='any'?'Open / closed':S.open==='open'?'Open now':'Closed now',[['any','Any'],['open','Open now'],['closed','Closed now']].map(([k,v])=>`<button class="opt ${S.open===k?'sel':''}" onclick="S.open='${k}';S.page=1;render()">${v}</button>`).join(''),"S.open='any'")}
+      ${anyF?'<button class="clear-all" onclick="S.q=\'\';S.has=\'any\';S.open=\'any\';render()">Clear all</button>':''}
+      <span class="grow"></span><span class="sub2"><span class="ms xs" style="vertical-align:-3px">touch_app</span> Click a discount to change it</span>
+    </div>
+    <div class="bulk ${S.sel.size?'show':''}"><b>${S.sel.size} selected</b><span class="grow"></span>
+      <button class="btn btn-sm btn-sec" onclick="bulkModal([...S.sel])"><span class="ms">percent</span>Set discount</button>
+      <button class="btn btn-sm btn-sec2" onclick="bulkRemove()"><span class="ms">block</span>Remove discount</button>
+      <button class="btn btn-sm btn-link" onclick="S.sel.clear();render()">Clear</button></div>
+    ${view.length?`<div class="tblwrap"><table class="t" style="min-width:960px"><thead><tr>
+      <th class="w-chk"><input type="checkbox" class="cb" aria-label="Select page" ${allSel?'checked':''} ${!allSel&&some?'data-ind="1"':''} onclick="view_sel(this.checked)"></th>
+      ${th('id','Partner')}${th('disc','Discount')}<th>Applies to</th><th>Schedule</th>${th('orders','Last 7 days','num')}${th('changed','Last changed')}<th style="text-align:right">Action</th></tr></thead>
+      <tbody>${view.map(dRow).join('')}</tbody></table></div>${pager(l.length)}`
+    :`<div class="empty"><div class="circ"><span class="ms">percent</span></div><p style="color:var(--ink-2);font-weight:500">No partners match</p></div>`}`;
+}
+function dRow(p){
+  const ed=S.editing===p.id;
+  return `<tr style="cursor:default" class="${S.sel.has(p.id)?'sel':''}">
+    <td class="w-chk"><input type="checkbox" class="cb" aria-label="Select ${esc(p.name)}" ${S.sel.has(p.id)?'checked':''} onchange="sel(${p.id},this.checked)"></td>
+    <td><div class="pcell"><span class="pav" style="background:${COLORS[p.id%9]}">${initials(p.name)}</span><div><div class="nm">${esc(p.name)}</div><div class="sub2">#${p.id} · <span class="mini ${p.open?'open':''}"><i></i>${p.open?'Open':'Closed'}</span>${p.delivery?'':' · <span class="dimtxt" style="color:var(--muted)">no delivery</span>'}</div></div></div></td>
+    <td>${ed?`<div class="inl"><input id="inl" type="number" min="0" max="50" value="${p.disc}" aria-label="Discount percent" onkeydown="if(event.key==='Enter')inlSave(${p.id});if(event.key==='Escape'){S.editing=null;render()}"><span>%</span><button class="btn btn-sm btn-primary" onclick="inlSave(${p.id})">Save</button><button class="btn btn-sm btn-link" onclick="S.editing=null;render()">Cancel</button></div>`
+      : `<button class="off ${p.disc?'':'none'}" onclick="S.editing=${p.id};render()" title="Click to change">${p.disc?p.disc+'% off':'No discount'}<span class="ms">edit</span></button>${p.disc&&p.minOrder?`<div class="sub2">on orders over ${money(p.minOrder)}</div>`:''}`}</td>
+    <td>${p.disc?appliesTxt(p.applies):'<span style="color:var(--muted)">—</span>'}</td>
+    <td>${p.disc?schedTxt(p.sched):'<span style="color:var(--muted)">—</span>'}</td>
+    <td class="num">${p.disc?`<div style="color:var(--ink)">${p.orders7} orders</div><div class="sub2">${money(p.given7)} off</div>`:'<span style="color:var(--muted)">—</span>'}</td>
+    <td><div>${ago(p.changedAt)}</div><div class="sub2">${esc(p.changedBy)}</div></td>
+    <td><div style="display:flex;justify-content:flex-end;gap:6px"><button class="btn btn-sm btn-sec2" onclick="editModal(${p.id})"><span class="ms">tune</span>Settings</button></div></td>
+  </tr>`;
+}
+function inlSave(id){ const v=+$('#inl').value; if(!(v>=0&&v<=50)){ toast('Enter 0–50%'); return; } const p=P.find(x=>x.id===id); const prev={...p,sched:{...p.sched}};
+  if(v>30 && !confirm(`${v}% is unusually high. Apply anyway?`)) return;
+  p.disc=v; p.changedBy='Steve Harrington'; p.changedAt=Date.now(); S.editing=null; render();
+  toast(v?`${p.name}: ${v}% off`:`${p.name}: discount removed`, ()=>{ Object.assign(p,prev); render(); }); }
+function editModal(id){ const p=P.find(x=>x.id===id); const s=p.sched;
+  modal(`<div class="mdl-h"><h3>Discount settings — ${esc(p.name)}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b">
+    <div><span class="lbl12">Discount on the whole menu <span class="req">*</span></span>
+      <div class="presets" id="pre">${[0,5,10,15,20,25].map(v=>`<button type="button" class="${p.disc===v?'sel':''}" onclick="$('#dv').value=${v};prev()">${v?v+'%':'None'}</button>`).join('')}
+        <span style="display:flex;align-items:center;gap:6px;margin-left:auto"><input class="inp" id="dv" type="number" min="0" max="50" value="${p.disc}" style="width:80px;text-align:right" oninput="prev()" aria-label="Custom percent">%</span></div>
+      <div class="note warnbox" id="hiWarn" style="margin-top:10px"><span class="ms">warning</span><div>Above 30% is unusual. Make sure the partner has agreed — discounts are deducted from their payout.</div></div></div>
+    <div class="f2">
+      <div><label class="lbl12" for="ap">Applies to</label><select class="inp" id="ap" onchange="prev()">${[['both','Delivery & collection'],['delivery','Delivery only'],['collection','Collection only']].map(([k,v])=>`<option value="${k}" ${p.applies===k?'selected':''} ${k==='delivery'&&!p.delivery?'disabled':''}>${v}${k==='delivery'&&!p.delivery?' (partner has no delivery)':''}</option>`).join('')}</select></div>
+      <div><label class="lbl12" for="mo">Minimum order (£)</label><input class="inp" id="mo" type="number" min="0" step="0.5" value="${p.minOrder}" oninput="prev()"></div>
+    </div>
+    <div><span class="lbl12">Schedule</span><div class="radios">
+      <label class="rad"><input type="radio" name="sc" value="always" ${s.t==='always'?'checked':''} onchange="schedUI()">Always on</label>
+      <label class="rad"><input type="radio" name="sc" value="until" ${s.t==='until'?'checked':''} onchange="schedUI()">Until a date <input class="inp" type="date" id="ud" style="width:170px;height:32px;margin-left:auto" value="${new Date(s.t==='until'?s.d:NOW+14*DAY).toISOString().slice(0,10)}" onchange="prev()"></label>
+      <label class="rad" style="flex-wrap:wrap"><input type="radio" name="sc" value="days" ${s.t==='days'?'checked':''} onchange="schedUI()">Certain days &amp; times
+        <div id="dayBox" style="width:100%;display:${s.t==='days'?'flex':'none'};flex-direction:column;gap:8px;margin-top:8px">
+          <div class="days">${[1,2,3,4,5,6,0].map(d=>`<label><input type="checkbox" value="${d}" ${s.t==='days'&&s.days.includes(d)?'checked':''} onchange="prev()"><span>${DOW[d]}</span></label>`).join('')}</div>
+          <div style="display:flex;gap:8px;align-items:center"><input class="inp" type="time" id="tf" value="${s.from||'17:00'}" style="width:130px" onchange="prev()"> to <input class="inp" type="time" id="tt" value="${s.to||'19:00'}" style="width:130px" onchange="prev()"></div></div></label>
+    </div></div>
+    <div class="preview" id="pv"></div>
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveEdit(${id})">Save discount</button></div>`, true);
+  prev(); }
+function schedUI(){ $('#dayBox').style.display = $('input[name=sc]:checked').value==='days'?'flex':'none'; prev(); }
+function readForm(){ const v=+$('#dv').value, sc=$('input[name=sc]:checked').value;
+  const sched = sc==='always'?{t:'always'}: sc==='until'?{t:'until',d:new Date($('#ud').value+'T23:59').getTime()}:{t:'days',days:$$('.days input:checked').map(x=>+x.value),from:$('#tf').value,to:$('#tt').value};
+  return {disc:v, applies:$('#ap').value, minOrder:+$('#mo').value||0, sched}; }
+function prev(){ const f=readForm(); $$('#pre button').forEach(b=>b.classList.toggle('sel', b.textContent===(f.disc?f.disc+'%':'None')));
+  $('#hiWarn').classList.toggle('show', f.disc>30);
+  const ex=Math.max(20,f.minOrder); $('#pv').innerHTML = f.disc ? `<span class="badge">${f.disc}% OFF</span><div class="tx"><b>Customers see:</b> “${f.disc}% off ${f.applies==='both'?'all orders':f.applies+' orders'}${f.minOrder?' over '+money(f.minOrder):''}”.<br>On a ${money(ex)} order they save <b>${money(ex*f.disc/100)}</b>. ${f.sched.t==='always'?'Runs until you turn it off.':f.sched.t==='until'?'Ends '+fmtDY(f.sched.d)+'.':'Runs '+(f.sched.days.length?f.sched.days.map(d=>DOW[d]).join(', '):'<span style="color:var(--red)">no days selected</span>')+', '+f.sched.from+'–'+f.sched.to+'.'}</div>`
+    : `<span class="badge" style="background:#b5b9c3">NO OFFER</span><div class="tx">Customers won't see a discount for this partner.</div>`; }
+function saveEdit(id){ const f=readForm(); if(!(f.disc>=0&&f.disc<=50)){ toast('Discount must be 0–50%'); return; } if(f.sched.t==='days'&&!f.sched.days.length){ toast('Pick at least one day'); return; }
+  const p=P.find(x=>x.id===id); const prevP=JSON.parse(JSON.stringify(p)); Object.assign(p,f,{changedBy:'Steve Harrington',changedAt:Date.now()}); closeModal(); render();
+  toast(`${p.name} discount saved`, ()=>{ Object.assign(p,prevP); render(); }); }
+function bulkModal(ids){ const pre = ids.length;
+  modal(`<div class="mdl-h"><h3>Set discount${pre?` for ${ids.length} partner${ids.length>1?'s':''}`:''}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b">
+    ${pre?`<div class="sub2" style="white-space:normal">${ids.map(i=>esc(P.find(p=>p.id===i).name)).join(', ')}</div>`:`<div><label class="lbl12" for="bp">Partners <span class="req">*</span></label><select class="inp" id="bp" multiple size="6">${P.map(p=>`<option value="${p.id}">${esc(p.name)}${p.disc?' · now '+p.disc+'%':''}</option>`).join('')}</select><div class="sub2" style="margin-top:4px">Tip: tick partners in the table and use the bulk bar instead.</div></div>`}
+    <div><span class="lbl12">Discount</span><div class="presets">${[5,10,15,20,25].map(v=>`<button type="button" onclick="$$('.presets button').forEach(b=>b.classList.remove('sel'));this.classList.add('sel');$('#bv').value=${v}">${v}%</button>`).join('')}<span style="display:flex;align-items:center;gap:6px;margin-left:auto"><input class="inp" id="bv" type="number" min="1" max="50" value="10" style="width:80px;text-align:right">%</span></div></div>
+    <div class="note"><span class="ms">info</span><div>Uses "Always on", delivery &amp; collection, no minimum. Fine-tune each partner with <b>Settings</b>.</div></div>
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="applyBulk(${JSON.stringify(ids)})">Apply</button></div>`); }
+function applyBulk(ids){ if(!ids.length) ids=[...($('#bp')?.selectedOptions||[])].map(o=>+o.value); if(!ids.length){ toast('Choose at least one partner'); return; }
+  const v=+$('#bv').value; if(!(v>0&&v<=50)){ toast('Enter 1–50%'); return; } const snap=ids.map(i=>JSON.parse(JSON.stringify(P.find(p=>p.id===i))));
+  ids.forEach(i=>Object.assign(P.find(p=>p.id===i),{disc:v,applies:'both',minOrder:0,sched:{t:'always'},changedBy:'Steve Harrington',changedAt:Date.now()})); S.sel.clear(); closeModal(); render();
+  toast(`${v}% off set for ${ids.length} partner${ids.length>1?'s':''}`, ()=>{ snap.forEach(s=>Object.assign(P.find(p=>p.id===s.id),s)); render(); }); }
+function bulkRemove(){ const ids=[...S.sel]; const snap=ids.map(i=>({id:i,disc:P.find(p=>p.id===i).disc})); ids.forEach(i=>Object.assign(P.find(p=>p.id===i),{disc:0,changedBy:'Steve Harrington',changedAt:Date.now()})); S.sel.clear(); render();
+  toast(`Discount removed for ${ids.length} partners`, ()=>{ snap.forEach(s=>P.find(p=>p.id===s.id).disc=s.disc); render(); }); }
+
+/* ================= Tab 2: Coupons ================= */
+function cState(c){ if(c.status==='paused') return ['Paused','grey']; if(c.status==='scheduled') return ['Scheduled','info']; if(c.until<NOW) return ['Expired','err']; if(c.usage==='single'&&c.used>0) return ['Used up','grey']; if(c.until<NOW+7*DAY) return ['Expiring soon','warn']; return ['Active','ok']; }
+function rCoupons(){
+  const q=S.cq.toLowerCase(); const l=C.filter(c=>(!q||c.code.toLowerCase().includes(q)||c.partner.toLowerCase().includes(q)) && (S.cstatus==='any'||cState(c)[0]===S.cstatus));
+  const states=['Active','Expiring soon','Expired','Scheduled','Paused','Used up'];
+  return `<div class="toolbar"><label class="search"><span class="ms">search</span><input id="cq" placeholder="Coupon code or partner" value="${esc(S.cq)}" oninput="S.cq=this.value;keepC()"></label>
+    ${chip(S.cstatus!=='any','flag',S.cstatus==='any'?'Status':S.cstatus,[['any','Any status'],...states.map(s=>[s,s])].map(([k,v])=>`<button class="opt ${S.cstatus===k?'sel':''}" onclick="S.cstatus='${k}';render()">${v}</button>`).join(''),"S.cstatus='any'")}</div>
+  <div class="tblwrap" style="margin-bottom:20px"><table class="t" style="min-width:900px"><thead><tr><th>Code</th><th>Partner</th><th>Discount</th><th>Usage</th><th>Valid until</th><th class="num">Times used</th><th>Status</th><th style="text-align:right">Action</th></tr></thead>
+  <tbody>${l.map(c=>{ const [st,tg]=cState(c); return `<tr style="cursor:default">
+    <td><span class="code">${esc(c.code)}</span> <button class="xbtn" style="display:inline-flex;vertical-align:middle" title="Copy" onclick="copy('${esc(c.code)}')"><span class="ms xs">content_copy</span></button></td>
+    <td>${c.partner==='All partners'?'<span class="ttag blue">All partners</span>':esc(c.partner)}</td>
+    <td><b style="font-weight:600;color:var(--ink)">${c.type==='pct'?c.val+'%':money(c.val)} off</b>${c.minOrder?`<div class="sub2">min order ${money(c.minOrder)}</div>`:''}</td>
+    <td>${c.usage==='single'?'Once per customer':'Unlimited'}</td>
+    <td>${fmtDY(c.until)}</td>
+    <td class="num">${c.used?`<a href="#" onclick="S.tab='redemptions';render();return false" style="color:var(--orange)">${c.used}</a>`:'<span style="color:var(--muted)">0</span>'}</td>
+    <td><span class="tag ${tg}">${st}</span></td>
+    <td><div style="display:flex;justify-content:flex-end;gap:6px">${st==='Paused'?`<button class="btn btn-sm btn-sec" onclick="cSet(${c.id},'active')">Resume</button>`:st==='Active'||st==='Expiring soon'?`<button class="btn btn-sm btn-sec2" onclick="cSet(${c.id},'paused')">Pause</button>`:''}<button class="btn btn-sm btn-sec2" onclick="couponModal(${c.id})"><span class="ms">edit</span>Edit</button></div></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function cSet(id,st){ const c=C.find(x=>x.id===id); const p=c.status; c.status=st; render(); toast(`${c.code} ${st==='paused'?'paused':'resumed'}`, ()=>{ c.status=p; render(); }); }
+function genCode(){ const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; return Array.from({length:8},()=>ch[Math.floor(Math.random()*ch.length)]).join(''); }
+function couponModal(id){ const c=id?C.find(x=>x.id===id):{code:'',partner:'',type:'pct',val:10,usage:'multi',until:NOW+30*DAY,minOrder:0};
+  modal(`<div class="mdl-h"><h3>${id?'Edit coupon':'Create coupon'}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b">
+    <div><label class="lbl12" for="cp">Partner <span class="req">*</span></label><select class="inp" id="cp"><option value="">Select partner</option><option ${c.partner==='All partners'?'selected':''}>All partners</option>${P.map(p=>`<option ${c.partner===p.name?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div class="err-t" id="cpE">Choose a partner.</div></div>
+    <div><label class="lbl12" for="cc">Coupon code <span class="req">*</span></label><div style="display:flex;gap:8px"><input class="inp" id="cc" value="${esc(c.code)}" placeholder="e.g. ABC20" style="text-transform:uppercase;font-family:ui-monospace,Menlo,monospace"><button class="btn btn-sec" type="button" onclick="$('#cc').value=genCode()">Generate</button></div><div class="err-t" id="ccE">Enter 4–12 letters or numbers.</div></div>
+    <div class="f2"><div><label class="lbl12" for="ct">Discount type</label><select class="inp" id="ct"><option value="pct" ${c.type==='pct'?'selected':''}>Percentage (%)</option><option value="gbp" ${c.type==='gbp'?'selected':''}>Fixed amount (£)</option></select></div>
+      <div><label class="lbl12" for="cv">Discount <span class="req">*</span></label><input class="inp" id="cv" type="number" min="1" value="${c.val}"></div></div>
+    <div class="f2"><div><label class="lbl12" for="cu">Usage</label><select class="inp" id="cu"><option value="multi" ${c.usage==='multi'?'selected':''}>Unlimited</option><option value="single" ${c.usage==='single'?'selected':''}>Once per customer</option></select></div>
+      <div><label class="lbl12" for="cd">Valid until <span class="req">*</span></label><input class="inp" id="cd" type="date" value="${new Date(c.until).toISOString().slice(0,10)}"></div></div>
+    <div><label class="lbl12" for="cm">Minimum order (£)</label><input class="inp" id="cm" type="number" min="0" value="${c.minOrder}"></div>
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveCoupon(${id||0})">${id?'Save coupon':'Create coupon'}</button></div>`); }
+function saveCoupon(id){ const code=$('#cc').value.trim().toUpperCase(), partner=$('#cp').value; const okC=/^[A-Z0-9]{4,12}$/.test(code);
+  $('#ccE').classList.toggle('show',!okC); $('#cpE').classList.toggle('show',!partner); if(!okC||!partner) return;
+  const d={code,partner,type:$('#ct').value,val:+$('#cv').value,usage:$('#cu').value,until:new Date($('#cd').value+'T23:59').getTime(),minOrder:+$('#cm').value||0};
+  if(id) Object.assign(C.find(x=>x.id===id),d); else C.unshift({id:C.length+100,used:0,status:'active',...d}); closeModal(); S.tab='coupons'; render(); toast(`Coupon ${code} ${id?'saved':'created'}`); }
+
+/* ================= Tab 3: Category deals ================= */
+function rCategories(){ const p=P.find(x=>x.id===S.catPartner); const cats=CATDEALS[p.id];
+  return `<div class="selp"><label class="lbl12" style="margin:0" for="cpk">Partner</label><select class="inp" id="cpk" onchange="S.catPartner=+this.value;render()" style="width:280px">${P.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
+      <span class="sub2">Whole-menu discount: <b style="color:var(--orange)">${p.disc?p.disc+'% off':'none'}</b></span>
+      <span class="grow"></span><button class="btn btn-sm btn-sec2" onclick="CATDEALS[${p.id}].forEach(c=>c.on=false);render()">Turn all off</button></div>
+    <div class="tblwrap" style="margin:16px 20px 20px"><table class="t" style="min-width:640px"><thead><tr><th>Menu category</th><th>Deal</th><th>Category discount</th><th>Customers see</th></tr></thead>
+    <tbody>${cats.map((c,i)=>`<tr style="cursor:default"><td style="color:var(--ink)">${esc(c.name)}</td>
+      <td><label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" class="sw" ${c.on?'checked':''} onchange="CATDEALS[${p.id}][${i}].on=this.checked;render()"><span class="${c.on?'deal-on':''}">${c.on?'Deal on':'Off'}</span></label></td>
+      <td><div class="inl"><input type="number" min="0" max="50" value="${c.disc}" ${c.on?'':'disabled'} style="${c.on?'':'border-color:var(--border);background:var(--head)'}" onchange="CATDEALS[${p.id}][${i}].disc=+this.value;render()" aria-label="${esc(c.name)} discount"><span>%</span></div></td>
+      <td>${c.on&&c.disc?`<span class="ttag orange">${c.disc}% off ${esc(c.name)}</span>`:c.on?'<span class="tag warn">Deal on but 0%</span>':'<span style="color:var(--muted)">—</span>'}</td></tr>`).join('')}</tbody></table></div>`; }
+function saveCats(){ toast('Category deals saved for '+P.find(x=>x.id===S.catPartner).name); }
+
+/* ================= Tab 4: Redemptions ================= */
+function rRedemptions(){ const tot=RED.reduce((s,r)=>s+r.disc,0);
+  return `<div class="toolbar"><span class="sub2" style="font-size:13px">Orders that used a partner discount or coupon · total discount <b style="color:var(--ink)">${money(tot)}</b></span></div>
+  <div class="tblwrap" style="margin-bottom:20px"><table class="t" style="min-width:800px"><thead><tr><th>Order ID</th><th>Partner</th><th>Offer used</th><th class="num">Order amount</th><th class="num">Discount</th><th>When</th></tr></thead>
+  <tbody>${RED.map(r=>`<tr onclick="location.href='index.html#all'"><td><div class="oid">${r.order}</div></td><td>${esc(r.partner)}</td><td>${r.src.startsWith('Coupon')?`<span class="code">${esc(r.src.slice(7))}</span>`:`<span class="ttag orange">${esc(r.src.replace('Partner discount ',''))} off</span>`}</td>
+    <td class="num">${money(r.amount)}</td><td class="num" style="color:var(--green)">−${money(r.disc)}</td><td>${ago(r.at)}</td></tr>`).join('')}</tbody></table></div>`; }
+
+/* ================= Generic ================= */
+function sortBy(k){ S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:['disc','orders','changed'].includes(k)?-1:1}; render(); }
+function sel(id,on){ on?S.sel.add(id):S.sel.delete(id); render(); }
+function view_sel(on){ dList().slice((S.page-1)*S.per,S.page*S.per).forEach(p=>on?S.sel.add(p.id):S.sel.delete(p.id)); render(); }
+function keep(){ const pos=$('#q').selectionStart; render(); const q=$('#q'); q.focus(); q.setSelectionRange(pos,pos); }
+function keepC(){ const pos=$('#cq').selectionStart; render(); const q=$('#cq'); q.focus(); q.setSelectionRange(pos,pos); }
+function toggleMenu(btn){ const m=btn.nextElementSibling; const was=m.classList.contains('show'); closeMenus(); if(!was) m.classList.add('show'); }
+function closeMenus(){ $$('.menu.show').forEach(m=>m.classList.remove('show')); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.fchip')) closeMenus(); });
+function modal(h,wide){ $('#mdl').className='mdl'+(wide?' wide':''); $('#mdl').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+function toast(msg,undo){ const el=document.createElement('div'); el.className='toast'; el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${msg}</span>${undo?'<button>Undo</button>':''}`; if(undo) el.querySelector('button').onclick=()=>{undo();el.remove();}; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),undo?6000:3200); }
+function copy(t){ navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}); toast('Copied '+t); }
+function exportCsv(){ const rows=[['ID','Partner','Discount %','Applies to','Min order','Schedule','Orders (7d)','Discount given (7d)']].concat(dList().map(p=>[p.id,p.name,p.disc,appliesTxt(p.applies),p.minOrder,schedTxt(p.sched).replace(/<[^>]+>/g,''),p.orders7,p.given7]));
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'})); a.download='partner-discounts.csv'; a.click(); toast('Exported '+(rows.length-1)+' partners'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#modal').classList.contains('show')) closeModal(); else closeMenus(); } });
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show');
+$('#notesX').onclick=()=>$('#notes').classList.remove('show');
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner List · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.t td{padding:10px 9px}.t thead th{padding:8px 9px}
+.pcell .nm{max-width:190px}
+.tabs{gap:24px}
+.pav{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#fff;flex:none}
+.pcell{display:flex;align-items:center;gap:10px;min-width:0}
+.pcell .nm{color:var(--ink);font-weight:500;display:flex;align-items:center;gap:4px;max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.star{border:0;background:none;padding:0;color:#cdd0d7;display:flex;line-height:1}
+.star:hover{color:var(--orange-2)}
+.star.on{color:#f7b731}
+.star .ms{font-size:18px}
+.svc{display:flex;gap:4px;margin-top:4px}
+.svc span{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;background:var(--head);color:#b5b9c3}
+.svc span.on{background:var(--orange-tint);color:var(--orange)}
+.svc .ms{font-size:15px}
+.live-dot{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:13px}
+.live-dot i{width:8px;height:8px;border-radius:50%}
+.live-dot.open{color:#009e18}.live-dot.open i{background:#48cb45}
+.live-dot.closed{color:var(--ink-3)}.live-dot.closed i{background:#b5b9c3}
+.prog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3)}
+.prog .bar{width:84px;height:6px;border-radius:3px;background:var(--g100);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--orange)}
+.prog.done .bar i{background:#48cb45}
+.dimtxt{color:var(--muted)}
+/* panel extras */
+.ph{display:flex;gap:14px;align-items:center}
+.ph .pav{width:52px;height:52px;font-size:18px;border-radius:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid var(--border);border-radius:8px}
+.stats div{padding:12px 14px;border-left:1px solid var(--border)}
+.stats div:first-child{border-left:0}
+.stats .k{font-size:12px;color:var(--ink-3)}.stats .v{font-size:18px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.tg{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-2)}
+.tg .ms{font-size:20px;color:var(--ink-3)}
+.tg .tx{flex:1}
+.kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.check{display:flex;flex-direction:column;gap:2px}
+.ck{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--border);font-size:14px;color:var(--ink-2)}
+.ck:first-child{border-top:0}
+.ck .ic{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid #cdd0d7;color:transparent;flex:none}
+.ck.ok .ic{background:#48cb45;border-color:#48cb45;color:#fff}
+.ck .ic .ms{font-size:15px}
+.ck .tx{flex:1}.ck.ok .tx{color:var(--ink-3)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lnk{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink-2);text-decoration:none;font-size:13px}
+.lnk:hover{border-color:var(--orange-3);color:var(--orange)}
+.lnk .ms{font-size:18px;color:var(--orange)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 16px 0}
+.cmp div{padding:8px 12px;border-top:1px solid var(--border)}
+.cmp div:nth-child(-n+2){border-top:0;background:var(--head);font-weight:600;color:var(--ink-2)}
+.cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
+.notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
+.sub a .tagnew{font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.25)}
+.sub a.sel .tagnew{background:var(--orange-tint)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html" class="sel">Partner List</a>
+              <a href="#" onclick="addPartner();return false">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="#" onclick="toast('Opens Delivery & Service Charges');return false">Delivery &amp; Charges</a>
+              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="#" onclick="toast('Opens Cuisines');return false">Cuisines</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><span class="crumb">Partner</span><span class="ms sm crumb-sep">chevron_right</span><h1>Partner List</h1></div>
+      <div class="acts">
+        <button class="btn btn-sec2" onclick="exportCsv()"><span class="ms">download</span>Export</button>
+        <button class="btn btn-primary" onclick="addPartner()"><span class="ms">add</span>Add Partner</button>
+      </div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the current screen</button>
+<div class="notes" id="notes">
+  <h4><span>Current Partner page → redesign</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Today</div><div>Redesign</div>
+    <div>"Popular List" column shows a PHP warning + "Add Now" on every row</div><div>A ★ next to the name: one click adds/removes from Popular. (The warning is a backend bug to fix separately.)</div>
+    <div>5 dark tabs, no counts</div><div>Status tabs with counts; KPI cards on top</div>
+    <div>Open/closed lives on a separate "Partner status" page</div><div>"Open now / Closed" + service icons in every row; toggles in the side panel</div>
+    <div>Full Web URL column</div><div>Website moves to the panel and ⋮ menu; table space goes to useful info</div>
+    <div>✎ and 📱 icons with no labels</div><div><b>Edit</b> button + ⋮ menu with labelled actions</div>
+    <div>No way to see why a partner is still in Development / Waiting</div><div>Setup progress ("4/6") with a checklist and a <b>Go live</b> button</div>
+    <div>Status changed inside the edit form</div><div>Change status from the list, with a reason when deactivating</div>
+    <div>Search box only</div><div>Search name / ID / phone / postcode + filters for city, cuisine, service, open now, popular</div>
+  </div>
+  <h5>Proposed Partner submenu (17 → 6 items)</h5>
+  <ol>
+    <li><b>Partner List</b> (absorbs Partner Profile + Partner status)</li>
+    <li><b>Add Partner</b></li>
+    <li><b>Offers &amp; Coupons</b> (Offers, Coupon, Offer Category, View Offer Category, View Offer)</li>
+    <li><b>Delivery &amp; Charges</b> (Delivery Charge, Service Charges)</li>
+    <li><b>Opening Hours</b> (Opening Hours + Opening Hours New)</li>
+    <li><b>Cuisines</b>. Table Booking / View/Update / Confirm Booking moved to <b>Orders → Book Table</b>.</li>
+  </ol>
+</div>
+
+<script>
+/* ================= Mock data (names / fields mirror the live admin) ================= */
+let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const NOW = Date.now(), DAY = 86400000;
+const CITY = {G:'Glasgow',KA:'Ayrshire',EH:'Edinburgh',PA:'Paisley',ML:'Motherwell',FK:'Falkirk',BD:'Bradford',G7:'Glasgow'};
+const SEEDS = [
+ ['Chilli Cottage','07544021175','G51 1BE','https://chillicottage.com/','Indian, Italian, Turkish','active'],
+ ['Local Shop','07377777619','KA18 2AY','https://localshop.org.uk/','Convenience','active'],
+ ['Desi Handi','0141 419 0337','G51 2UE','https://www.desihandi.co.uk/','Indian','waiting'],
+ ['China Wok','01316293600','EH11 1AF','http://thechinawok.co.uk/','Chinese','waiting'],
+ ['Tartan Fish and Chips','0141 328 9419','G51 1BG','https://tartan-fishandchips.co.uk/','Fish & Chips','development'],
+ ['Chunks Steak Box','07459939240','BB5 5BP','https://chunkssteakbox.co.uk/','Steak, Burgers','development'],
+ ['Milanos','01413708182','PA4 8XU','https://milanosrenfrew.uk/','Pizza, Italian','active'],
+ ['Mr Basrai Edinburgh','0131 629 3400','EH11 1AF','https://www.mrbasraiedinburgh.co.uk/','Indian','waiting'],
+ ['Chillies','01355 276414','G74 5QD','https://chilliesaesteastkilbride.co.uk/','Indian','development'],
+ ['Marinis','01355231800','G75 8SA','https://marinisek.co.uk/','Italian','waiting'],
+ ['Tasty Bite','01698 834899','ML1 4TJ','https://tastybite-holytown.co.uk/','Indian, Pizza','active'],
+ ['Multan Tandoori','01294473400','KA20 3HF',null,'Indian','active'],
+ ['Shawarma Grill','0141 427 2884','G51 1LX',null,'Middle Eastern','active'],
+ ['Royal Bites','01501 228558','EH47 0RB',null,'Burgers, Kebabs','active'],
+ ['Natural Spice Tandoori','01418825400','G52 3SS',null,'Indian','active'],
+ ['Flakes Diner','01224640840','AB24 5AX',null,'Diner, Desserts','active'],
+ ['Shakes & Cakes','01418411106','G72 8PE',null,'Desserts','active'],
+ ['Bombay Deli','01418404741','PA3 2JN',null,'Indian','active'],
+ ['Salt N Pepper','01355 208319','G75 8TT','https://saltnpeppereastkilbride.co.uk/','Chinese','development'],
+ ['Mirch Masaala','01355227710','G75 8TT','https://mirchmasaalaeastkilbride.co.uk/','Indian','development'],
+ ['Wee Gurkha Curry House','01355 458281','G74 4LZ','https://weegurkha.co.uk/','Nepalese','development'],
+ ['Kamlpur','01355 263561','G75 9JL','https://kamlpurnepalesearoma.co.uk/','Nepalese','development'],
+ ['Curry Mahal','01355 261123','G74 4JH','https://currymahaleastkilbride.com/','Indian','development'],
+ ['Kebab King','01355 260970','G75 0BH','https://kebab-king.co.uk/dev/','Kebabs','development'],
+ ['Chargha Food Club','0141 886 5181','PA4 8TU','https://chargha.co.uk/','Pakistani, Grill','waiting'],
+ ['Spice Of Life Cumbernauld','01236 781999','G67 3AZ','https://spiceoflifecumbernauld.co.uk/','Indian','deactivated'],
+ ['Curry King','07858436470','G74 2AT','https://curryking-eastkilbride.co.uk/','Indian','deactivated'],
+ ['Sweet Enough','01355261123','G74 4JH','https://sweet-enough.co.uk/','Desserts','deactivated'],
+ ['Twice The Spice','01324 555547','FK6 3AR','https://twicethespice-larbert.com/','Indian','deactivated'],
+ ['testing','9876543210','scdf',null,'—','deactivated'],
+ ['Caesers Pizza Express','+44 1274 684644','BD4 8LU','https://caeserspizzaexpress.co.uk/','Pizza','deactivated'],
+ ['Jessicas German Doner','07438326457','G75 8JQ','https://jessicasgermandoner.co.uk/','Kebabs','deactivated'],
+ ['Your Spiced','07510974728','FK7 0BU',null,'Indian','waiting'],
+ ['Punjabi Tadka','01355260681','G75 0YW',null,'Indian','waiting'],
+ ['Shish Mahal','01355 228555','G75 8YQ',null,'Indian','waiting'],
+ ['Curry on the Corner','01418 552210','G41 3QS','https://curryonthecorner.co.uk/','Indian','active'],
+];
+const EXTRA_A=['Golden','Royal','Spice','Pizza','Bombay','Oriental','Taj','Tandoori','Little','Big Bites','Lotus','Jade'];
+const EXTRA_B=['Garden','Palace','Express','House','Kitchen','Corner','Grill','Hut','Dragon','Lounge'];
+const PCS=['G41 2PE','G3 7LH','G12 8QQ','KA1 1LU','KA7 1QX','EH6 5BU','EH3 9EP','PA1 1XN','ML3 6AU','FK1 1HR','G20 7XN','G42 9BA'];
+const CUIS=['Indian','Chinese','Pizza','Italian','Kebabs','Fish & Chips','Burgers','Thai'];
+const COLORS=['#f47822','#b35f25','#1273de','#08aa29','#6b4fd8','#e82646','#0e8f8f','#8e4614','#515b73'];
+const STEPS=[['profile','Restaurant details & logo'],['menu','Menu & items added'],['hours','Opening hours set'],['delivery','Delivery charges set'],['bank','Bank details added'],['device','Order device installed']];
+const OWNERS=['order@deliveryguru.co.uk','maleemsabir@hotmail.com','info@','owner@'];
+let P = SEEDS.map((s,i)=>mk(i+1,...s));
+for(let k=0;k<58;k++){ const n=pick(EXTRA_A)+' '+pick(EXTRA_B); if(P.find(p=>p.name===n)) continue;
+  const st = k<20?'active':k<34?'development':k<48?'waiting':'deactivated';
+  P.push(mk(P.length+1,n,'0141 '+(300+Math.floor(rnd()*600))+' '+(1000+Math.floor(rnd()*8999)),pick(PCS),rnd()<.6?'https://'+n.toLowerCase().replace(/[^a-z]+/g,'')+'.co.uk/':null,(()=>{ const a=pick(CUIS), b=pick(CUIS); return a+(rnd()<.3&&b!==a?', '+b:''); })(),st)); }
+function mk(id,name,phone,pc,url,cuisine,status){
+  const area = pc.replace(/\d.*/,'');
+  const steps = {}; const doneN = status==='active'?6 : status==='deactivated'?6 : status==='waiting'?3+Math.floor(rnd()*3) : 1+Math.floor(rnd()*3);
+  STEPS.forEach(([k],i)=>steps[k]= i<doneN);
+  if(status==='waiting' && doneN===5) steps.device=false;
+  const open = status==='active' && rnd()<.62;
+  return { id, name, phone, pc, url, cuisine, status, city: CITY[area] || CITY[area.slice(0,1)] || 'Glasgow',
+    addr:(Math.floor(rnd()*400)+1)+' '+pick(['Paisley Road West','Main Street','High Street','Glasgow Road','Station Road','Victoria Road'])+', '+(CITY[area]||'Glasgow')+', '+pc,
+    email: name==='testing'?'test@test.com': name.toLowerCase().replace(/[^a-z]+/g,'')+'@gmail.com',
+    mobile2: rnd()<.3?'07'+String(Math.floor(100000000+rnd()*899999999)):'',
+    open, svc:{delivery: name!=='Local Shop' ? rnd()<.85 : true, collection: rnd()<.9, takeaway: rnd()<.5, dinein: rnd()<.25, online:true},
+    popular: status==='active' && rnd()<.35,
+    commission: pick([10,10,12,15]), vat:20, minOrder: pick([10,12,15]), minCash: pick([10,15]), carry:0.10, device: pick([0,0,49,99]), minFee: pick([0,0,1]), installPending: status==='waiting'?1:0,
+    deliveryFee: pick([2,2.5,3]), serviceFee: pick([0,0.5]), onlineFee: 0.45,
+    ordersToday: status==='active' ? Math.floor(rnd()*22) : 0, rev30: status==='active' ? Math.round(800+rnd()*9000) : 0, rating: status==='active' ? (3.6+rnd()*1.4).toFixed(1) : null,
+    lastOrder: status==='active' ? NOW - Math.floor(rnd()*300)*60000 : status==='deactivated' && rnd()<.6 ? NOW - Math.floor(60+rnd()*400)*DAY : null,
+    joined: NOW - Math.floor(20+rnd()*1500)*DAY, steps,
+    deactReason: status==='deactivated' ? (name==='testing'?'Test account':pick(['Closed down','Contract ended','Moved to another platform','Unpaid invoices'])) : null,
+    log:[] };
+}
+const STATUS = {active:{label:'Active',tag:'ok'}, development:{label:'Development',tag:'info'}, waiting:{label:'Waiting',tag:'warn'}, deactivated:{label:'De-activated',tag:'grey'}};
+const SVC = [['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
+
+/* ================= State & helpers ================= */
+const S = {tab:'all', q:'', city:'any', cuisine:'any', svc:'any', live:'any', popular:false, sort:{k:'id',d:1}, page:1, per:10, sel:new Set(), open:null};
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'£'+Number(v).toFixed(2), money0=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const initials=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+const color=p=>COLORS[p.id%COLORS.length];
+const stepsDone=p=>STEPS.filter(([k])=>p.steps[k]).length;
+const ago=t=>{ const m=Math.floor((NOW-t)/60000); return m<60?m+' min ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+' days ago'; };
+const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+const domain=u=>u?u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):null;
+const TABS=[['all','All Partners'],['active','Active'],['development','Development'],['waiting','Waiting'],['deactivated','De-activated']];
+const CITIES=[...new Set(P.map(p=>p.city))].sort();
+const CUISINES=[...new Set(P.flatMap(p=>p.cuisine.split(', ')).filter(c=>c!=='—'))].sort();
+
+function base(){ const q=S.q.trim().toLowerCase().replace(/\s/g,'');
+  return P.filter(p=>{
+    if(S.city!=='any' && p.city!==S.city) return false;
+    if(S.cuisine!=='any' && !p.cuisine.includes(S.cuisine)) return false;
+    if(S.svc!=='any' && !p.svc[S.svc]) return false;
+    if(S.live==='open' && !p.open) return false;
+    if(S.live==='closed' && (p.open || p.status!=='active')) return false;
+    if(S.popular && !p.popular) return false;
+    if(q){ const h=[p.id,p.name,p.phone,p.pc,p.email,p.url||''].join(' ').toLowerCase().replace(/\s/g,''); if(!h.includes(q)) return false; }
+    return true; }); }
+function list(){ const l=base().filter(p=>S.tab==='all'||p.status===S.tab); const {k,d}=S.sort;
+  const v=p=>k==='name'?p.name.toLowerCase():k==='id'?p.id:k==='city'?p.city:k==='orders'?p.ordersToday:k==='commission'?p.commission:k==='setup'?stepsDone(p):p.name;
+  return l.sort((a,b)=>(v(a)>v(b)?1:v(a)<v(b)?-1:0)*d); }
+
+/* ================= Render ================= */
+function render(){
+  const all=P, act=P.filter(p=>p.status==='active');
+  const openN=act.filter(p=>p.open).length;
+  const b=base();
+  const rows=list(); const pages=Math.max(1,Math.ceil(rows.length/S.per)); if(S.page>pages) S.page=pages;
+  const view=rows.slice((S.page-1)*S.per,S.page*S.per);
+  const allSel=view.length&&view.every(p=>S.sel.has(p.id)), someSel=view.some(p=>S.sel.has(p.id));
+  const th=(k,l,c='')=>`<th class="sort ${S.sort.k===k?'on':''} ${c}" onclick="sortBy('${k}')">${l} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
+  const anyF = S.q||S.city!=='any'||S.cuisine!=='any'||S.svc!=='any'||S.live!=='any'||S.popular;
+  const showSetup = S.tab==='development'||S.tab==='waiting';
+  $('#content').innerHTML=`
+  <div class="kpis">
+    <button class="kpi" onclick="setTab('all')"><div class="ic"><span class="ms">storefront</span></div><div><div class="k">Total partners</div><div class="v">${all.length}</div><div class="d">${all.filter(p=>p.joined>NOW-30*DAY).length} joined this month</div></div></button>
+    <button class="kpi" onclick="setTab('active');S.live='open';render()"><div class="ic green"><span class="ms">door_open</span></div><div><div class="k">Open right now</div><div class="v">${openN} <span style="font-size:14px;color:var(--ink-3);font-weight:400">/ ${act.length} active</span></div><div class="d">${act.length-openN} active but closed</div></div></button>
+    <button class="kpi" onclick="setTab('waiting')"><div class="ic" style="background:#fef8ea;color:#b99726"><span class="ms">hourglass_top</span></div><div><div class="k">Waiting to go live</div><div class="v">${P.filter(p=>p.status==='waiting').length}</div><div class="d">${P.filter(p=>p.status==='waiting'&&stepsDone(p)===6).length} ready to activate</div></div></button>
+    <button class="kpi" onclick="setTab('development')"><div class="ic blue"><span class="ms">construction</span></div><div><div class="k">In development</div><div class="v">${P.filter(p=>p.status==='development').length}</div><div class="d">setting up menu &amp; details</div></div></button>
+    <div class="kpi"><div class="ic"><span class="ms">receipt_long</span></div><div><div class="k">Orders today</div><div class="v">${act.reduce((s,p)=>s+p.ordersToday,0)}</div><div class="d">across all partners</div></div></div>
+  </div>
+  <section class="card">
+    <div class="tabs">${TABS.map(([k,l])=>`<button class="tab ${S.tab===k?'sel':''}" onclick="setTab('${k}')">${l}<span class="n">${b.filter(p=>k==='all'||p.status===k).length}</span></button>`).join('')}</div>
+    <div class="toolbar">
+      <label class="search"><span class="ms">search</span><input id="q" placeholder="Name, ID, phone, postcode or website" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;renderKeep()"><kbd>/</kbd></label>
+      ${chip(S.city!=='any','location_on',S.city==='any'?'City':S.city,[['any','Any city'],...CITIES.map(c=>[c,c])].map(([k,v])=>`<button class="opt ${S.city===k?'sel':''}" onclick="S.city='${esc(k)}';S.page=1;render()">${esc(v)}</button>`).join(''),"S.city='any'")}
+      ${chip(S.cuisine!=='any','restaurant_menu',S.cuisine==='any'?'Cuisine':S.cuisine,[['any','Any cuisine'],...CUISINES.map(c=>[c,c])].map(([k,v])=>`<button class="opt ${S.cuisine===k?'sel':''}" onclick="S.cuisine='${esc(k)}';S.page=1;render()">${esc(v)}</button>`).join(''),"S.cuisine='any'")}
+      ${chip(S.svc!=='any','room_service',S.svc==='any'?'Service':SVC.find(s=>s[0]===S.svc)[2],[['any','','Any service'],...SVC].map(([k,i,v])=>`<button class="opt ${S.svc===k?'sel':''}" onclick="S.svc='${k}';S.page=1;render()">${i?`<span class="ms sm">${i}</span>`:''}${v}</button>`).join(''),"S.svc='any'")}
+      ${chip(S.live!=='any','schedule',S.live==='open'?'Open now':S.live==='closed'?'Closed now':'Open / closed',[['any','Any'],['open','Open now'],['closed','Closed now']].map(([k,v])=>`<button class="opt ${S.live===k?'sel':''}" onclick="S.live='${k}';S.page=1;render()">${v}</button>`).join(''),"S.live='any'")}
+      <button class="fbtn ${S.popular?'on':''}" onclick="S.popular=!S.popular;S.page=1;render()"><span class="ms ${S.popular?'fill':''}" style="${S.popular?'color:#f7b731':''}">star</span>${S.popular?'<b>Popular only</b>':'Popular'}</button>
+      ${anyF?`<button class="clear-all" onclick="clearF()">Clear all</button>`:''}
+    </div>
+    <div class="bulk ${S.sel.size?'show':''}"><b>${S.sel.size} selected</b><span class="grow"></span>
+      <button class="btn btn-sm btn-sec2" onclick="bulkPopular(true)"><span class="ms">star</span>Add to Popular</button>
+      <button class="btn btn-sm btn-sec2" onclick="exportCsv(true)"><span class="ms">download</span>Export</button>
+      <button class="btn btn-sm btn-link" onclick="S.sel.clear();render()">Clear</button></div>
+    ${view.length?`<div class="tblwrap"><table class="t" style="min-width:960px">
+      <thead><tr><th class="w-chk"><input type="checkbox" class="cb" aria-label="Select page" ${allSel?'checked':''} ${!allSel&&someSel?'data-ind="1"':''} onclick="selPage(this.checked)"></th>
+        ${th('id','Partner')}<th>Contact</th>${th('city','Location')}<th>Status</th>${showSetup?th('setup','Setup progress'):th('orders','Today')}${th('commission','Commission','num')}<th style="text-align:right">Action</th></tr></thead>
+      <tbody>${view.map(row).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">Page ${S.page} of ${pages}<select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50].map(n=>`<option ${S.per===n?'selected':''} value="${n}">${n} / page</option>`).join('')}</select><span>(${rows.length} Records)</span></div><span class="grow"></span>
+        <div class="pages"><button class="pg nav" ${S.page<=1?'disabled':''} onclick="S.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${pageBtns(pages)}<button class="pg nav" ${S.page>=pages?'disabled':''} onclick="S.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">storefront</span></div><p style="color:var(--ink-2);font-weight:500">No partners match</p><p>Try another tab or clear the filters.</p>${anyF?'<button class="btn btn-sec" onclick="clearF()">Clear all filters</button>':''}</div>`}
+  </section>`;
+  const ind=$('[data-ind]'); if(ind) ind.indeterminate=true;
+}
+function chip(on,icon,label,menu,clear){ return `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${esc(label)}</b>`:label}<span class="ms">expand_more</span>${on?`<span class="ms x" onclick="event.stopPropagation();${clear};render()">cancel</span>`:''}</button><div class="menu">${menu}</div></div>`; }
+function pageBtns(p){ const o=[]; const a=n=>o.push(`<button class="pg ${n===S.page?'sel':''}" onclick="S.page=${n};render()">${n}</button>`);
+  if(p<=7){for(let n=1;n<=p;n++)a(n);} else {a(1); if(S.page>3)o.push('<span class="pg nav">…</span>'); for(let n=Math.max(2,S.page-1);n<=Math.min(p-1,S.page+1);n++)a(n); if(S.page<p-2)o.push('<span class="pg nav">…</span>'); a(p);} return o.join(''); }
+function svcIcons(p){ return `<div class="svc">${SVC.slice(0,4).map(([k,i,l])=>`<span class="${p.svc[k]?'on':''}" title="${l}: ${p.svc[k]?'on':'off'}"><span class="ms">${i}</span></span>`).join('')}</div>`; }
+function liveCell(p){
+  if(p.status==='active') return `<span class="live-dot ${p.open?'open':'closed'}"><i></i>${p.open?'Open now':'Closed'}</span><div class="sub2">${p.ordersToday} orders today</div>`;
+  if(p.status==='deactivated') return `<span class="dimtxt">—</span><div class="sub2">${p.lastOrder?'last order '+ago(p.lastOrder):'never traded'}</div>`;
+  const n=stepsDone(p); return `<div class="prog ${n===6?'done':''}"><span class="bar"><i style="width:${n/6*100}%"></i></span>${n}/6</div><div class="sub2">${n===6?'ready to go live':'next: '+STEPS.find(([k])=>!p.steps[k])[1].toLowerCase()}</div>`;
+}
+function row(p){
+  const showSetup = S.tab==='development'||S.tab==='waiting';
+  return `<tr class="${S.sel.has(p.id)?'sel':''}" onclick="openP(${p.id})">
+    <td class="w-chk" onclick="event.stopPropagation()"><input type="checkbox" class="cb" aria-label="Select ${esc(p.name)}" ${S.sel.has(p.id)?'checked':''} onchange="toggleSel(${p.id},this.checked)"></td>
+    <td><div class="pcell"><span class="pav" style="background:${color(p)}">${initials(p.name)}</span><div style="min-width:0"><div class="nm"><span style="overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</span><button class="star ${p.popular?'on':''}" title="${p.popular?'In Popular list — click to remove':'Add to Popular list'}" ${p.status!=='active'?'disabled style="visibility:hidden"':''} onclick="event.stopPropagation();togglePopular(${p.id})"><span class="ms ${p.popular?'fill':''}">star</span></button></div><div class="sub2">#${p.id} · ${esc(p.cuisine)}</div></div></div></td>
+    <td><div>${esc(p.phone)}</div><div class="sub2" style="max-width:150px;overflow:hidden;text-overflow:ellipsis" title="${esc(p.email)}">${esc(p.email)}</div></td>
+    <td><div>${esc(p.pc.toUpperCase())}</div><div class="sub2">${esc(p.city)}</div></td>
+    <td><span class="tag ${STATUS[p.status].tag}">${STATUS[p.status].label}</span>${p.status==='active'?svcIcons(p):''}</td>
+    <td>${showSetup||p.status!=='active'?liveCell(p):liveCell(p)}</td>
+    <td class="num">${p.commission}%</td>
+    <td onclick="event.stopPropagation()"><div style="display:flex;gap:6px;justify-content:flex-end"><button class="btn btn-sm btn-sec2" onclick="editP(${p.id})"><span class="ms">edit</span>Edit</button><button class="btn btn-sm btn-icon" aria-label="More actions" onclick="rowMenu(this,${p.id})"><span class="ms">more_vert</span></button></div></td>
+  </tr>`;
+}
+
+/* ================= Partner panel ================= */
+function openP(id){ closeMenus(); S.open=id; panel(); $('#drawer').classList.add('show'); $('#scrim').classList.add('show'); }
+function closeP(){ S.open=null; $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
+$('#scrim').onclick=closeP;
+function panel(){
+  const p=P.find(x=>x.id===S.open); if(!p) return; const n=stepsDone(p);
+  const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  $('#drawer').innerHTML=`
+  <div class="dr-h">
+    <div class="dr-top"><div class="ph"><span class="pav" style="background:${color(p)}">${initials(p.name)}</span>
+      <div><h2 id="drTitle" style="font-size:18px;margin:0;display:flex;align-items:center;gap:8px">${esc(p.name)}${p.popular?'<span class="ms fill" style="color:#f7b731;font-size:20px" title="Popular">star</span>':''}</h2>
+      <div class="dr-meta" style="margin-top:4px"><span>#${p.id}</span><span>${esc(p.cuisine)}</span><span><span class="ms">location_on</span>${esc(p.city)}, ${esc(p.pc.toUpperCase())}</span></div></div></div>
+      <span class="grow"></span><span class="tag lg ${STATUS[p.status].tag}">${STATUS[p.status].label}</span>
+      <button class="xbtn" aria-label="Close" onclick="closeP()" style="width:32px;height:32px"><span class="ms">close</span></button></div>
+    <div class="dr-acts">
+      <button class="btn btn-primary" onclick="editP(${p.id})"><span class="ms">edit</span>Edit partner</button>
+      ${p.status==='waiting'||p.status==='development'?`<button class="btn btn-sec" ${n<6?'disabled title="Finish the setup checklist first"':''} onclick="setStatus(${p.id},'active')"><span class="ms">rocket_launch</span>Go live</button>`:''}
+      ${p.status==='deactivated'?`<button class="btn btn-sec" onclick="statusModal(${p.id})"><span class="ms">restart_alt</span>Re-activate</button>`:''}
+      ${p.status==='active'?`<a class="btn btn-sec2" href="index.html#all" onclick="sessionStorage.setItem('dgPartner',${JSON.stringify(p.name).replace(/"/g,'&quot;')})"><span class="ms">receipt_long</span>View orders</a>`:''}
+      <button class="btn btn-sec2" onclick="statusModal(${p.id})"><span class="ms">swap_horiz</span>Change status</button>
+    </div>
+  </div>
+  <div class="dr-b">
+    ${p.status==='active'?`<div class="stats"><div><div class="k">Orders today</div><div class="v">${p.ordersToday}</div></div><div><div class="k">Revenue (30 days)</div><div class="v">${money0(p.rev30)}</div></div><div><div class="k">Rating</div><div class="v">${p.rating} <span class="ms fill" style="font-size:16px;color:#f7b731;vertical-align:-2px">star</span></div></div><div><div class="k">Last order</div><div class="v" style="font-size:15px">${p.lastOrder?ago(p.lastOrder):'—'}</div></div></div>`:''}
+    ${p.status==='deactivated'?`<div class="note" style="background:var(--head);border-color:var(--border);color:var(--ink-2)"><span class="ms" style="color:var(--ink-3)">info</span><div><b>De-activated:</b> ${esc(p.deactReason)}${p.lastOrder?` · last order ${fmtDate(p.lastOrder)}`:' · never traded'}</div></div>`:''}
+
+    ${p.status!=='active'&&p.status!=='deactivated'?`<section class="sec"><div class="sec-h"><span class="ms">checklist</span>Go-live checklist<span class="grow"></span><div class="prog ${n===6?'done':''}" style="font-weight:400"><span class="bar"><i style="width:${n/6*100}%"></i></span>${n}/6</div></div><div class="sec-b"><div class="check">
+      ${STEPS.map(([k,l])=>`<div class="ck ${p.steps[k]?'ok':''}"><span class="ic"><span class="ms">check</span></span><span class="tx">${l}</span>${p.steps[k]?'<span class="sub2">done</span>':`<button class="btn btn-sm btn-sec" onclick="doStep(${p.id},'${k}')">Mark done</button>`}</div>`).join('')}
+    </div></div></section>`:''}
+
+    <section class="sec"><div class="sec-h"><span class="ms">room_service</span>Service Available<span class="grow"></span>${p.status==='active'?`<span class="live-dot ${p.open?'open':'closed'}"><i></i>${p.open?'Open now':'Closed now'}</span>`:''}</div><div class="sec-b"><div class="toggles">
+      ${p.status==='active'?`<label class="tg" style="grid-column:1/-1;padding-bottom:10px;border-bottom:1px solid var(--border)"><span class="ms">storefront</span><span class="tx"><b style="font-weight:500;color:var(--ink)">Accepting orders now</b><small class="sub2" style="display:block">Overrides opening hours until the next opening time</small></span><input type="checkbox" class="sw" ${p.open?'checked':''} onchange="setOpen(${p.id},this.checked)"></label>`:''}
+      ${SVC.map(([k,i,l])=>`<label class="tg"><span class="ms">${i}</span><span class="tx">${l}</span><input type="checkbox" class="sw" ${p.svc[k]?'checked':''} onchange="setSvc(${p.id},'${k}',this.checked)"></label>`).join('')}
+    </div></div></section>
+
+    <section class="sec"><div class="sec-h"><span class="ms">store</span>Restaurant Details</div><div class="sec-b"><div class="kgrid">
+      ${kv('Restaurant name',esc(p.name))}${kv('Type / cuisine',esc(p.cuisine))}${kv('City',esc(p.city))}
+      <div class="kv" style="grid-column:span 2"><span class="k">Address</span><span class="v">${esc(p.addr)}</span></div>${kv('Postcode',esc(p.pc.toUpperCase()))}
+      <div class="kv" style="grid-column:1/-1"><span class="k">Website</span><span class="v">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener" style="color:var(--blue)">${esc(domain(p.url))} <span class="ms xs" style="vertical-align:-3px">open_in_new</span></a>`:'<span class="dimtxt">No website</span>'}</span></div>
+    </div></div></section>
+
+    <section class="sec"><div class="sec-h"><span class="ms">contact_phone</span>Contact Info</div><div class="sec-b"><div class="kgrid">
+      ${kv('Landline 1',`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a>`)}${kv('Mobile 2',p.mobile2?esc(p.mobile2):'<span class="dimtxt">—</span>')}${kv('Email 1',esc(p.email))}
+    </div></div></section>
+
+    <section class="sec"><div class="sec-h"><span class="ms">payments</span>Business &amp; Pricing</div><div class="sec-b"><div class="kgrid">
+      ${kv('Commission',p.commission+'%')}${kv('VAT',p.vat+'%')}${kv('Device cost',money(p.device))}
+      ${kv('Delivery charge',money(p.deliveryFee))}${kv('Minimum order',money(p.minOrder))}${kv('Minimum cash order',money(p.minCash))}
+      ${kv('Service charge',money(p.serviceFee))}${kv('Online order fee',money(p.onlineFee))}${kv('Carry bag fee',money(p.carry))}
+      ${kv('Min fee',money(p.minFee))}${kv('Installations pending',p.installPending)}${kv('Partner since',fmtDate(p.joined))}
+    </div></div></section>
+
+    <section class="sec"><div class="sec-h"><span class="ms">tune</span>Manage</div><div class="sec-b"><div class="links">
+      <a class="lnk" href="offers.html"><span class="ms">local_offer</span>Offers &amp; coupons</a>
+      ${[['schedule','Opening hours'],['local_shipping','Delivery charges'],['menu_book','Menu items'],['playlist_add','Add-on groups'],['account_balance','Banking details'],['group','Partner users'],['reviews','Reviews'],['image','Branding & banners']].map(([i,l])=>`<a class="lnk" href="#" onclick="toast('Opens ${l} for ${esc(p.name).replace(/'/g,'')}');return false"><span class="ms">${i}</span>${l}</a>`).join('')}
+    </div></div></section>
+
+    ${p.log.length?`<section class="sec"><div class="sec-h"><span class="ms">history</span>Activity</div><div class="sec-b"><div class="log">${[...p.log].reverse().map(l=>`<div class="lg"><i></i><div class="tx">${l.txt}</div><span class="tm">just now</span></div>`).join('')}</div></div></section>`:''}
+  </div>`;
+}
+
+/* ================= Actions ================= */
+function togglePopular(id){ const p=P.find(x=>x.id===id); p.popular=!p.popular; render(); if(S.open===id) panel(); toast(p.popular?`${p.name} added to Popular`:`${p.name} removed from Popular`, ()=>{ p.popular=!p.popular; render(); if(S.open===id) panel(); }); }
+function bulkPopular(){ let n=0; S.sel.forEach(id=>{ const p=P.find(x=>x.id===id); if(p.status==='active'&&!p.popular){p.popular=true;n++;} }); S.sel.clear(); render(); toast(n+' partners added to Popular'+(n?'':' (only Active partners can be Popular)')); }
+function setOpen(id,on){ const p=P.find(x=>x.id===id); p.open=on; p.log.push({txt:(on?'Opened':'Closed')+' for orders by <b>Steve Harrington</b>'}); render(); panel(); toast(`${p.name} is now ${on?'accepting orders':'closed'}`); }
+function setSvc(id,k,on){ const p=P.find(x=>x.id===id); p.svc[k]=on; const l=SVC.find(s=>s[0]===k)[2]; p.log.push({txt:`${l} turned <b>${on?'on':'off'}</b>`}); render(); panel(); toast(`${l} ${on?'enabled':'disabled'} for ${p.name}`); }
+function doStep(id,k){ const p=P.find(x=>x.id===id); p.steps[k]=true; p.log.push({txt:'Checklist: <b>'+STEPS.find(s=>s[0]===k)[1]+'</b> marked done'}); if(p.status==='development'&&stepsDone(p)>=4){ p.status='waiting'; p.log.push({txt:'Moved to <b>Waiting</b> automatically'}); } render(); panel(); }
+function setStatus(id,st,reason){ const p=P.find(x=>x.id===id); const prev=p.status; p.status=st; if(st==='active'){ p.open=false; STEPS.forEach(([k])=>p.steps[k]=true);} if(st==='deactivated'){ p.open=false; p.popular=false; p.deactReason=reason; }
+  p.log.push({txt:`Status changed <b>${STATUS[prev].label} → ${STATUS[st].label}</b>${reason?' — '+esc(reason):''}`}); closeModal(); render(); if(S.open) panel();
+  toast(st==='active'?`🎉 ${p.name} is live`:`${p.name} → ${STATUS[st].label}`, ()=>{ p.status=prev; p.log.pop(); render(); if(S.open) panel(); }); }
+function statusModal(id){ const p=P.find(x=>x.id===id); closeMenus();
+  const opts=[['active','Active','Live on the platform and can take orders'],['development','Development','Being set up — menu, details, hours'],['waiting','Waiting','Set up, waiting for device / sign-off'],['deactivated','De-activated','Hidden from customers. Kept for records']];
+  modal(`<div class="mdl-h"><h3>Change status — ${esc(p.name)}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b"><div class="radios">${opts.map(([k,l,d])=>`<label class="rad"><input type="radio" name="st" value="${k}" ${p.status===k?'checked':''} onchange="$('#deRow').classList.toggle('hide',this.value!=='deactivated')"><span style="flex:1"><b style="font-weight:500">${l}</b>${p.status===k?' <span class="sub2">(current)</span>':''}<span class="sub2" style="display:block;white-space:normal">${d}</span></span><span class="tag ${STATUS[k].tag} plain">${l}</span></label>`).join('')}</div>
+    <div id="deRow" class="hide"><label class="lbl12" for="deR">Reason <span class="req">*</span></label><select class="inp" id="deR"><option value="">Select reason</option><option>Closed down</option><option>Contract ended</option><option>Moved to another platform</option><option>Unpaid invoices</option><option>Test account</option><option>Other</option></select><div class="err-t" id="deErr">Choose a reason.</div>
+      <div class="swrow" style="margin-top:14px"><div class="tx">Notify partner by email<small>${esc(p.email)}</small></div><input type="checkbox" class="sw" checked></div></div>
+    ${stepsDone(p)<6?`<div class="note"><span class="ms">warning</span><div>Setup checklist is ${stepsDone(p)}/6. Making this partner Active will mark the remaining steps as done.</div></div>`:''}
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="applyStatus(${id})">Save status</button></div>`); }
+function applyStatus(id){ const st=$('input[name=st]:checked').value; const p=P.find(x=>x.id===id); if(st===p.status){ closeModal(); return; }
+  if(st==='deactivated'){ const r=$('#deR').value; if(!r){ $('#deErr').classList.add('show'); return; } return setStatus(id,st,r); } setStatus(id,st); }
+function editP(id){ toast('Opens the Edit Partner form (your Partner redesign: Restaurant Details, Contact Info, Business & Pricing…)'); }
+function addPartner(){ location.href='add-partner.html'; }
+
+/* ================= Generic ================= */
+function setTab(t){ S.tab=t; S.page=1; S.sel.clear(); if(t!=='active') S.live='any'; render(); }
+function sortBy(k){ S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:['orders','commission','setup'].includes(k)?-1:1}; render(); }
+function toggleSel(id,on){ on?S.sel.add(id):S.sel.delete(id); render(); }
+function selPage(on){ list().slice((S.page-1)*S.per,S.page*S.per).forEach(p=>on?S.sel.add(p.id):S.sel.delete(p.id)); render(); }
+function clearF(){ Object.assign(S,{q:'',city:'any',cuisine:'any',svc:'any',live:'any',popular:false,page:1}); render(); }
+function renderKeep(){ const pos=$('#q').selectionStart; render(); const q=$('#q'); q.focus(); q.setSelectionRange(pos,pos); }
+function toggleMenu(btn){ const m=btn.nextElementSibling; const was=m.classList.contains('show'); closeMenus(); if(!was) m.classList.add('show'); }
+function closeMenus(){ $$('.menu.show').forEach(m=>m.classList.remove('show')); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.fchip')) closeMenus(); });
+window.addEventListener('scroll',()=>{ const m=$('#rowmenu'); if(m) m.classList.remove('show'); },true);
+function rowMenu(btn,id){ closeMenus(); const p=P.find(x=>x.id===id); let m=$('#rowmenu');
+  if(!m){ m=document.createElement('div'); m.id='rowmenu'; m.className='menu'; m.style.position='fixed'; document.body.appendChild(m); }
+  const r=btn.getBoundingClientRect(); m.style.left='auto'; m.style.right=(innerWidth-r.right)+'px'; const below=innerHeight-r.bottom>260; m.style.top=below?(r.bottom+4)+'px':'auto'; m.style.bottom=below?'auto':(innerHeight-r.top+4)+'px';
+  m.innerHTML=`<button class="opt" onclick="openP(${id})"><span class="ms sm">visibility</span>View details</button>
+    ${p.status==='active'?`<button class="opt" onclick="closeMenus();setOpen(${id},${!p.open})"><span class="ms sm">${p.open?'door_front':'door_open'}</span>${p.open?'Close for orders':'Open for orders'}</button>`:''}
+    ${p.url?`<a class="opt" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="closeMenus()"><span class="ms sm">open_in_new</span>Open website</a>`:''}
+    <button class="opt" onclick="closeMenus();toast('Owner: ${esc(p.email)} · ${esc(p.phone)}')"><span class="ms sm">contact_phone</span>Owner contact</button>
+    <button class="opt" onclick="closeMenus();toast('Opens opening hours')"><span class="ms sm">schedule</span>Opening hours</button>
+    <div class="sep"></div><button class="opt" onclick="statusModal(${id})"><span class="ms sm">swap_horiz</span>Change status…</button>
+    ${p.status!=='deactivated'?`<button class="opt" style="color:var(--red)" onclick="statusModal(${id});setTimeout(()=>{const r=$('input[name=st][value=deactivated]');r.checked=true;r.dispatchEvent(new Event('change'))})"><span class="ms sm">block</span>De-activate…</button>`:''}`;
+  m.classList.add('show'); }
+function modal(h){ $('#mdl').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+function toast(msg,undo){ const el=document.createElement('div'); el.className='toast'; el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${msg}</span>${undo?'<button>Undo</button>':''}`; if(undo) el.querySelector('button').onclick=()=>{undo();el.remove();}; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),undo?6000:3200); }
+function exportCsv(sel){ const l=sel?P.filter(p=>S.sel.has(p.id)):list(); const rows=[['ID','Name','Status','Phone','Email','Postcode','City','Cuisine','Commission %','Popular','Website']].concat(l.map(p=>[p.id,p.name,STATUS[p.status].label,p.phone,p.email,p.pc,p.city,p.cuisine,p.commission,p.popular?'Yes':'No',p.url||'']));
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'})); a.download='partners.csv'; a.click(); toast('Exported '+l.length+' partners'); }
+document.addEventListener('keydown',e=>{ const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='Escape'){ if($('#modal').classList.contains('show')) closeModal(); else if(S.open) closeP(); else closeMenus(); }
+  if(!typing && e.key==='/'){ e.preventDefault(); $('#q').focus(); } });
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show');
+$('#notesX').onclick=()=>$('#notes').classList.remove('show');
+/* Partner just created on add-partner.html → show it first and open its checklist */
+let fresh=null; try{ fresh=JSON.parse(localStorage.getItem('dgNewPartner')); localStorage.removeItem('dgNewPartner'); }catch(e){}
+if(fresh){ const p=mk(fresh.id,fresh.name,fresh.phone,fresh.pc,fresh.url,fresh.cuisine||'—',fresh.status);
+  Object.assign(p,{city:fresh.city||p.city,addr:fresh.addr||p.addr,email:fresh.email||p.email,commission:fresh.commission||p.commission,svc:{...p.svc,...fresh.svc},steps:fresh.steps,joined:Date.now(),open:false,ordersToday:0,rev30:0,rating:null,lastOrder:null,popular:false});
+  p.log.push({txt:'Partner created by <b>Steve Harrington</b>'}); P.unshift(p); S.tab=fresh.status; S.sort={k:'id',d:-1}; }
+render();
+if(fresh){ openP(fresh.id); toast(`${fresh.name} added — finish the go-live checklist`); }
+</script>
+</body>
+</html>

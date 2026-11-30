@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* v2 additions — statuses that exist in the live admin */
+.tag.pre{background:#f3f0ff;color:#6b4fd8}.tag.pre::before{background:#8b6cf0}
+.tag.ref{background:#eaf4ff;color:var(--blue)}.tag.ref::before{background:var(--blue)}
+.due{font-variant-numeric:tabular-nums}
+.rel{font-size:12px;margin-top:2px;white-space:nowrap}
+.rel.ok{color:var(--ink-3)}.rel.warn{color:#b99726}.rel.late{color:var(--red);font-weight:500}.rel.pre{color:#6b4fd8}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);font-size:14px;margin-right:4px}
+.oc{cursor:pointer}
+.tabs{gap:20px}
+.t td{padding:10px 10px}.t thead th{padding:8px 10px}
+.t td .pay{gap:4px}
+.inline-acts{display:flex;gap:6px;align-items:center;justify-content:flex-end}
+.btn-accept{background:var(--orange);color:#fff;height:32px;padding:4px 12px;font-size:13px}
+.btn-accept:hover{background:#e56a15}
+.dim{color:var(--muted)}
+.pw-bar{height:6px;border-radius:3px;background:var(--g100);overflow:hidden;width:120px}
+.pw-bar i{display:block;height:100%;background:var(--orange)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px}
+.cmp div{padding:8px 12px;border-top:1px solid var(--border)}
+.cmp div:nth-child(-n+2){border-top:0;background:var(--head);font-weight:600;color:var(--ink-2)}
+.cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
+.notes .cmp{margin:12px 16px 0}
+.notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===== Side Nav / Extended ===== -->
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="ordersToggle" aria-expanded="true"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="ordersSub">
+              <a href="#live" data-view="live">Live Orders <span class="cnt" id="cnt-live">0</span></a>
+              <a href="#all" data-view="all">All Orders</a>
+              <a href="#partners" data-view="partners">Partner Wise Orders</a>
+              <a href="#tables" data-view="tables">Book Table <span class="cnt" id="cnt-tbl">0</span></a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot">
+      <hr>
+      <div class="items">
+        <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+        <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who">
+        <div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div>
+        <div class="ava">SH</div>
+      </div>
+    </header>
+
+    <div class="bodyhead">
+      <div class="ttl">
+        <a class="crumb" href="#live">Orders</a><span class="ms sm crumb-sep">chevron_right</span>
+        <h1 id="pageTitle">All Orders</h1>
+      </div>
+      <div class="acts" id="headActs"></div>
+    </div>
+
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the current screen</button>
+<div class="notes" id="notes">
+  <h4><span>Current screen → redesign</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Today</div><div>Redesign</div>
+    <div>"All Orders New" + "All Orders old" menu items</div><div>One <b>All Orders</b> page; old orders are just a date filter</div>
+    <div>Coloured tab blocks, no counts</div><div>Status tabs with live counts + "Needs attention"</div>
+    <div>Whole status cells painted red / green / yellow</div><div>Small status tags; only late orders use red</div>
+    <div>Two search boxes (order no + table search)</div><div>One search: order no, name, phone, postcode</div>
+    <div>Big black clock widget</div><div>Small live clock in the header</div>
+    <div>🗑 Delete on every row</div><div><b>Reject</b> (with reason + refund) for live orders; Delete only for test orders, behind a confirm</div>
+    <div>Pre Order Placed: ✓ button, no due time context</div><div>Pre-orders tab, "due in 3h" countdown, <b>Accept</b> inline</div>
+    <div>No partner column</div><div>Partner column + partner filter; Partner Wise Orders is a summary</div>
+    <div>Order detail in a popup</div><div>Side panel: timeline, items, fees, activity log, notes</div>
+  </div>
+  <h5>Also new</h5>
+  <ol>
+    <li><b>Live Orders board</b>: one column per stage for the ops team, late orders on top.</li>
+    <li><b>Due-time countdown</b> from the existing Delivery column ("in 12 min" / "8 min overdue").</li>
+    <li><b>Clear next step</b>: one main button per order (Accept → Ready to Deliver → Completed), with Undo.</li>
+    <li><b>Bulk export / print</b> and CSV export of the filtered list.</li>
+    <li><b>Book Table</b> gets Confirm / Decline right in the list.</li>
+  </ol>
+</div>
+
+<script>
+/* =========================================================
+   Mock data — mirrors the live admin (8-digit IDs, CARD/CASH,
+   COLLECTION/DELIVERY, Pre Order Placed, Ready to Deliver, Rejected, Refunded)
+   ========================================================= */
+let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const NOW = Date.now();
+const PARTNERS = [
+  {n:'Multan Tandoori',pc:'KA20 3HF',addr:'30 New Street, Stevenston, KA20 3HF',ph:'01294 473400'},
+  {n:'Chilli Cottage',pc:'G51 1BE',addr:'404-408 Paisley Road West, Glasgow, G51 1BE',ph:'07544 021175'},
+  {n:'Milanos',pc:'PA4 8XU',addr:'12 Glebe Street, Renfrew, PA4 8XU',ph:'0141 370 8182'},
+  {n:'Tasty Bite',pc:'ML1 4TJ',addr:'87 Main Street, Holytown, ML1 4TJ',ph:'01698 834899'},
+  {n:'Local Shop',pc:'KA18 2AY',addr:'4 Townhead Street, Cumnock, KA18 2AY',ph:'07377 777619'},
+  {n:'Desi Handi',pc:'G51 2UE',addr:'15 Govan Road, Glasgow, G51 2UE',ph:'0141 419 0337'},
+  {n:'Tartan Fish and Chips',pc:'G51 1BG',addr:'420 Paisley Road West, Glasgow, G51 1BG',ph:'0141 328 9419'},
+  {n:'Mr Basrai Edinburgh',pc:'EH11 1AF',addr:'7 Dalry Road, Edinburgh, EH11 1AF',ph:'0131 629 3400'},
+  {n:'Shawarma Grill',pc:'G51 1LX',addr:'22 Paisley Road, Glasgow, G51 1LX',ph:'0141 427 2884'},
+];
+const NAMES=['Ryan Williams','Carole Conway','Kim D','Libby McIlraith','Zak Law','Karen Malcolm','Chris McNeil','Stacy Munro','Aisha Khan','Callum Stewart','Priya Patel','Ewan Robertson','Sophie Thomson','Mohammed Ali','Grace MacDonald','Liam Reid','Fatima Hussain','Ross Fraser','Hannah Wilson','Arjun Singh','Megan Paterson','Kyle Campbell'];
+const STREETS=['Sweeney Court','Kilwinning Road','Glasgow Road','Main Street','Station Road','Mill Street','High Street','Victoria Road','Park Avenue','Church Street'];
+const MENU=[['Silver Munchy Box',9.95],['Chicken Tikka Masala',8.50],['Pepperoni Pizza 12"',11.99],['Fish Supper',8.20],['Doner Kebab Wrap',6.95],['Vegetable Pakora',4.50],['Garlic Naan',2.80],['Chips',2.50],['Salt & Chilli Chicken',7.95],['Margherita Pizza 10"',8.49],['Steak Box',10.95],['Lamb Bhuna',9.25],['Pilau Rice',2.95],['Chicken Shawarma Plate',9.50]];
+const ADDONS=[['Pepsi 330ml',0],['Irn Bru 330ml',0],['Tub of Kebab Sauce',0],['Tub of Pakora Sauce',0],['Extra Cheese',1.00],['Garlic Mayo',0.60],['Make it Spicy',0],['Extra Chicken',1.80],['No Onions',0]];
+const INSTR=['Press buzzer','Leave at the door, please','Flat 2/1 — ring top bell','Call on arrival','','','','Back door is easier'];
+const REJECT_REASONS=['Partner closed / too busy','Item(s) unavailable','Customer requested','Payment issue','Duplicate / test order','Delivery address not covered','Other'];
+
+/* Status model = the live admin's statuses */
+const STAGES = {
+  preorder:{label:'Pre Order Placed',tag:'pre'},
+  new:{label:'New',tag:'info'},
+  kitchen:{label:'Order in Kitchen',tag:'warn'},
+  ready:{label:'Ready to Deliver',tag:'proc'},
+  completed:{label:'Order Completed',tag:'ok'},
+  rejected:{label:'Order Rejected',tag:'err'},
+  refunded:{label:'Refunded',tag:'ref'},
+};
+const NEW_SLA = 5; // minutes a new order may wait for acceptance
+const money = v => '£' + v.toFixed(2);
+const pad = n => String(n).padStart(2,'0');
+const fmtTime = t => { const d=new Date(t); let h=d.getHours(), ap=h>=12?'pm':'am'; h=h%12||12; return h+':'+pad(d.getMinutes())+' '+ap; };
+const fmtDate = t => { const d=new Date(t); return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(); };
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const startOfDay = (off=0) => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime() - off*86400000; };
+const dayLabel = t => t>=startOfDay(-1) ? DOW[new Date(t).getDay()]+' '+new Date(t).getDate() : t>=startOfDay() ? 'Today' : t>=startOfDay(1) ? 'Yesterday' : fmtDate(t);
+const mins = t => Math.floor((Date.now()-t)/60000);
+const fmtDur = m => { m=Math.abs(m); return m < 60 ? m+' min' : m < 1440 ? Math.floor(m/60)+'h '+pad(m%60)+'m' : Math.floor(m/1440)+'d '+Math.floor((m%1440)/60)+'h'; };
+
+const usedIds = new Set();
+const newId = () => { let id; do { id = String(10000000 + Math.floor(rnd()*89999999)); } while(usedIds.has(id)); usedIds.add(id); return id; };
+
+function makeOrder(status, ageMin, opts={}){
+  const p = opts.partner || pick(PARTNERS);
+  const type = opts.type || (rnd()<.55?'delivery':'collection');
+  const placed = NOW - ageMin*60000 - Math.floor(rnd()*40000);
+  const lead = type==='delivery' ? 45 : 25;
+  const due = opts.dueIn!==undefined ? NOW + opts.dueIn*60000 : placed + lead*60000;
+  const n = 1 + Math.floor(rnd()*4); const items=[];
+  for(let k=0;k<n;k++){ const m=pick(MENU); const q=rnd()<.8?1:2; const ads=[]; const na=Math.floor(rnd()*3);
+    for(let a=0;a<na;a++){ const ad=pick(ADDONS); if(!ads.find(x=>x[0]===ad[0])) ads.push(ad); }
+    items.push({name:m[0],price:m[1],qty:q,addons:ads}); }
+  const sub = items.reduce((s,it)=>s+(it.price+it.addons.reduce((x,a)=>x+a[1],0))*it.qty,0);
+  const coupon = rnd()<.25 ? {code:'GET20',pct:20} : null;
+  const discount = coupon ? +(sub*coupon.pct/100).toFixed(2) : 0;
+  const delivery = type==='delivery' ? pick([2.5,3,3,3.5]) : 0;
+  const fee = 0.55;
+  const total = +(sub - discount + delivery + fee).toFixed(2);
+  const pay = opts.pay || (rnd()<.75 ? 'card' : 'cash');
+  const name = opts.name || pick(NAMES);
+  const o = {id:newId(), status, type, partner:p, placed, due,
+    customer:{name, phone:'07'+String(Math.floor(100000000+rnd()*899999999)), email:name.toLowerCase().replace(/[^a-z]+/g,'.')+(Math.floor(rnd()*90)+10)+'@gmail.com',
+      addr:(Math.floor(rnd()*120)+1)+' '+pick(STREETS)+', '+p.addr.split(', ').slice(-2,-1)[0]+', '+p.pc.split(' ')[0]+' '+(Math.floor(rnd()*9)+1)+pick(['GY','AB','QT','NE']),
+      instr: type==='delivery'?pick(INSTR):''},
+    items, sub:+sub.toFixed(2), coupon, discount, delivery, fee, total, pay,
+    paid: pay==='card' || status==='completed', refunded:0, reason:null, log:[], stageAt:{} };
+  const L=(t,txt,sys)=>o.log.push({t,txt,sys});
+  L(placed, (status==='preorder'?'Pre-order placed for <b>'+dayLabel(due)+', '+fmtTime(due)+'</b>':'Order placed')+' by <b>'+esc(name)+'</b>', true);
+  if(pay==='card') L(placed+20000,'Card payment of <b>'+money(total)+'</b> confirmed',true);
+  const t = m => Math.min(NOW, placed + m*60000);
+  if(['kitchen','ready','completed','refunded'].includes(status)){ o.stageAt.kitchen=t(2+Math.floor(rnd()*3)); L(o.stageAt.kitchen,'Accepted by <b>'+p.n+'</b> — order in kitchen'); }
+  if(['ready','completed','refunded'].includes(status)){ o.stageAt.ready=t(lead-8-Math.floor(rnd()*6)); L(o.stageAt.ready,'Marked <b>ready to deliver</b>'); }
+  if(['completed','refunded'].includes(status)){ o.stageAt.completed=t(lead-2+Math.floor(rnd()*8)); L(o.stageAt.completed, type==='delivery'?'Delivered to customer':'Collected by customer'); if(pay==='cash') L(o.stageAt.completed+5000,'Cash payment of <b>'+money(total)+'</b> recorded',true); }
+  if(status==='refunded'){ o.paid=true; o.refunded=total; o.reason=pick(['Missing item(s)','Late delivery','Food quality']); o.stageAt.refunded=t(lead+30); L(o.stageAt.refunded,'Full refund of <b>'+money(total)+'</b> issued — '+o.reason); }
+  if(status==='rejected'){ o.reason=opts.reason||pick(REJECT_REASONS.slice(0,4)); o.stageAt.rejected=t(3); L(o.stageAt.rejected,'Rejected by <b>'+p.n+'</b> — '+o.reason); if(pay==='card'){ o.refunded=total; L(o.stageAt.rejected+30000,'Card payment of <b>'+money(total)+'</b> refunded automatically',true);} }
+  if(status==='preorder' && opts.accepted){ o.accepted=true; L(placed+120000,'Pre-order accepted by <b>'+p.n+'</b>'); }
+  return o;
+}
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const ORDERS = [];
+[2,4,8].forEach(a=>ORDERS.push(makeOrder('new',a)));
+// pre-orders: some due later today, some tomorrow; one due soon and not accepted (needs attention)
+ORDERS.push(makeOrder('preorder',300,{dueIn:35,type:'collection'}));
+ORDERS.push(makeOrder('preorder',180,{dueIn:150,accepted:true}));
+ORDERS.push(makeOrder('preorder',90,{dueIn:60*18,type:'collection'}));
+ORDERS.push(makeOrder('preorder',60,{dueIn:60*20+15,accepted:true}));
+[6,11,17,24,52].forEach(a=>ORDERS.push(makeOrder('kitchen',a)));
+[27,33,49].forEach(a=>ORDERS.push(makeOrder('ready',a)));
+for(let k=0;k<28;k++) ORDERS.push(makeOrder('completed',60+k*19+Math.floor(rnd()*10)));
+[45,130,260].forEach(a=>ORDERS.push(makeOrder('rejected',a)));
+ORDERS.push(makeOrder('rejected',200,{name:'test',reason:'Duplicate / test order',pay:'cash',type:'collection'}));
+[150,380].forEach(a=>ORDERS.push(makeOrder('refunded',a)));
+for(let k=0;k<26;k++) ORDERS.push(makeOrder(k%9===8?'rejected':k%11===5?'refunded':'completed', 60*24+30+k*170));
+ORDERS.sort((a,b)=>b.placed-a.placed);
+
+const BOOKINGS = Array.from({length:10},(_,k)=>{ const p=pick(PARTNERS.slice(0,6)); const day=k<4?0:k<8?1:2;
+  const d=new Date(startOfDay(-day)); d.setHours(17+Math.floor(rnd()*5), pick([0,15,30,45]));
+  if(day===0 && d.getTime() < NOW + 30*60000){ d.setTime(NOW + (45 + k*25)*60000); d.setMinutes(Math.ceil(d.getMinutes()/15)*15 % 60); }
+  return {id:'TB'+(4100+k), customer:pick(NAMES), phone:'07'+String(Math.floor(100000000+rnd()*899999999)), partner:p.n, at:d.getTime(), guests:2+Math.floor(rnd()*6),
+    note:pick(['','','Birthday — window seat if possible','High chair needed','','Allergy: nuts']), status:k===2||k===6?'confirmed':k===9?'declined':k===1?'confirmed':'requested', made:NOW-(k*53+20)*60000}; });
+
+/* =========================================================
+   Derived state
+   ========================================================= */
+const S = { view:'all', tab:'all', q:'', date:'today', partners:new Set(), type:'any', pay:'any', sort:{k:'placed',d:-1}, page:1, per:10, sel:new Set(), open:null, bookTab:'requested' };
+const $ = (s,el=document)=>el.querySelector(s), $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const isActive = o => ['new','preorder','kitchen','ready'].includes(o.status);
+const dueIn = o => Math.round((o.due - Date.now())/60000); // + future, - overdue
+function late(o){
+  if(o.status==='new') return mins(o.placed) > NEW_SLA;
+  if(o.status==='preorder') return !o.accepted && dueIn(o) < 45;
+  if(o.status==='kitchen'||o.status==='ready') return dueIn(o) < 0;
+  return false;
+}
+function dueRel(o){
+  if(!isActive(o)) return '';
+  if(o.status==='new'){ const m=mins(o.placed); return `<div class="rel ${m>NEW_SLA?'late':m>3?'warn':'ok'}">${m>NEW_SLA?'<span class="ms xs fill" style="vertical-align:-3px">warning</span> ':''}waiting ${fmtDur(m)}</div>`; }
+  if(o.status==='preorder'){ const d=dueIn(o); return `<div class="rel ${late(o)?'late':'pre'}">${late(o)?'<span class="ms xs fill" style="vertical-align:-3px">warning</span> not accepted · ':o.accepted?'<span class="ms xs" style="vertical-align:-3px">check</span> accepted · ':''}in ${fmtDur(d)}</div>`; }
+  const d=dueIn(o); return d<0 ? `<div class="rel late"><span class="ms xs fill" style="vertical-align:-3px">warning</span> ${fmtDur(d)} overdue</div>` : `<div class="rel ${d<10?'warn':'ok'}">in ${fmtDur(d)}</div>`;
+}
+const statusTag = o => `<span class="tag ${STAGES[o.status].tag}">${STAGES[o.status].label}</span>`;
+const payCell = o => o.refunded ? `<span class="pay ref"><span class="ms">undo</span>${o.pay==='card'?'Card':'Cash'} · refunded</span>` : o.pay==='card' ? `<span class="pay paid"><span class="ms">credit_card</span>Card</span>` : o.paid ? `<span class="pay paid"><span class="ms">payments</span>Cash · paid</span>` : `<span class="pay cash"><span class="ms">payments</span>Cash due</span>`;
+const typeTxt = o => o.type==='delivery' ? 'Delivery' : 'Collection';
+const typeIcon = o => o.type==='delivery' ? 'delivery_dining' : 'shopping_bag';
+
+/* =========================================================
+   Filters
+   ========================================================= */
+const TABS = [
+  {k:'all',label:'All'},
+  {k:'new',label:'New'},
+  {k:'preorder',label:'Pre-orders'},
+  {k:'kitchen',label:'In Kitchen'},
+  {k:'ready',label:'Ready to Deliver'},
+  {k:'completed',label:'Completed'},
+  {k:'rejected',label:'Rejected'},
+  {k:'refunded',label:'Refunded'},
+  {k:'late',label:'Needs attention'},
+];
+const DATES = {today:'Today', yesterday:'Yesterday', '7d':'Last 7 days', all:'All time'};
+function inDate(o){
+  if(o.status==='preorder' || (isActive(o))) return true; // live & upcoming orders are always relevant
+  if(S.date==='today') return o.placed >= startOfDay();
+  if(S.date==='yesterday') return o.placed >= startOfDay(1) && o.placed < startOfDay();
+  if(S.date==='7d') return o.placed >= startOfDay(6);
+  return true;
+}
+function baseFiltered(){
+  const q = S.q.trim().toLowerCase().replace(/\s/g,'');
+  return ORDERS.filter(o=>{
+    if(!inDate(o)) return false;
+    if(S.partners.size && !S.partners.has(o.partner.n)) return false;
+    if(S.type!=='any' && o.type!==S.type) return false;
+    if(S.pay!=='any' && o.pay!==S.pay) return false;
+    if(q){ const hay=[o.id,o.customer.name,o.customer.phone,o.customer.addr,o.partner.n].join(' ').toLowerCase().replace(/\s/g,''); if(!hay.includes(q)) return false; }
+    return true; });
+}
+const tabMatch = (o,t) => t==='all' || (t==='late' ? late(o) : o.status===t);
+function filtered(){
+  const list = baseFiltered().filter(o=>tabMatch(o,S.tab));
+  const {k,d} = S.sort;
+  const val = o => k==='placed'?o.placed : k==='due'?o.due : k==='total'?o.total : k==='partner'?o.partner.n : k==='customer'?o.customer.name.toLowerCase() : o.placed;
+  return list.sort((a,b)=> (val(a)>val(b)?1:val(a)<val(b)?-1:0)*d);
+}
+
+/* =========================================================
+   Shell
+   ========================================================= */
+const TITLES = {live:'Live Orders', all:'All Orders', partners:'Partner Wise Orders', tables:'Book Table'};
+function setHead(){
+  $('#pageTitle').textContent = TITLES[S.view]; document.title = TITLES[S.view] + ' · DeliveryGuru Admin';
+  $$('#ordersSub a').forEach(a=>a.classList.toggle('sel', a.dataset.view===S.view));
+  const live = `<span class="live"><i></i><span class="clock" id="clock"></span>Live</span>`;
+  $('#headActs').innerHTML = S.view==='all'
+    ? `${live}<button class="btn btn-icon" title="Refresh" onclick="refresh()"><span class="ms">refresh</span></button>
+       <button class="btn btn-sec2" onclick="toast('Preparing print view for '+filtered().length+' orders')"><span class="ms">print</span>Print</button>
+       <button class="btn btn-primary" onclick="exportCsv()"><span class="ms">download</span>Export CSV</button>`
+    : S.view==='live' ? `${live}<button class="btn btn-sec2" onclick="go('all')"><span class="ms">table_rows</span>Open as table</button>`
+    : S.view==='partners' ? `<button class="btn btn-primary" onclick="exportPartners()"><span class="ms">download</span>Export CSV</button>`
+    : `${live}`;
+  tickClock();
+  $('#cnt-live').textContent = ORDERS.filter(o=>['new','kitchen','ready'].includes(o.status) || (o.status==='preorder' && late(o))).length;
+  $('#cnt-tbl').textContent = BOOKINGS.filter(b=>b.status==='requested').length;
+}
+function tickClock(){ const c=$('#clock'); if(!c) return; const d=new Date(); c.textContent = pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
+setInterval(tickClock, 1000);
+function go(v){ location.hash = v; }
+function route(){ const v=(location.hash||'#all').slice(1); S.view=TITLES[v]?v:'all'; S.sel.clear(); render(); }
+window.addEventListener('hashchange', route);
+
+/* =========================================================
+   KPIs + attention banner
+   ========================================================= */
+function kpis(){
+  const today = ORDERS.filter(o=>o.placed>=startOfDay() && o.status!=='preorder');
+  const yest = ORDERS.filter(o=>o.placed>=startOfDay(1) && o.placed<startOfDay());
+  const rev = today.filter(o=>!['rejected'].includes(o.status)).reduce((s,o)=>s+o.total-o.refunded,0);
+  const lateN = ORDERS.filter(late).length;
+  const pre = ORDERS.filter(o=>o.status==='preorder');
+  const rej = today.filter(o=>o.status==='rejected').length;
+  const diff = today.length - yest.length;
+  return `<div class="kpis">
+    <div class="kpi"><div class="ic"><span class="ms">receipt_long</span></div><div><div class="k">Orders today</div><div class="v">${today.length}</div><div class="d">${diff>=0?`<b class="up">▲ ${diff}</b>`:`<b class="down">▼ ${-diff}</b>`} vs yesterday</div></div></div>
+    <div class="kpi"><div class="ic green"><span class="ms">payments</span></div><div><div class="k">Net revenue today</div><div class="v">${money(rev)}</div><div class="d">after refunds &amp; rejections</div></div></div>
+    <button class="kpi ${lateN?'alert':''}" onclick="goTab('late')"><div class="ic red"><span class="ms">alarm</span></div><div><div class="k">Needs attention</div><div class="v">${lateN}</div><div class="d">waiting or overdue</div></div></button>
+    <button class="kpi" onclick="goTab('preorder')"><div class="ic" style="background:#f3f0ff;color:#6b4fd8"><span class="ms">event_upcoming</span></div><div><div class="k">Upcoming pre-orders</div><div class="v">${pre.length}</div><div class="d">${pre.filter(o=>!o.accepted).length} not accepted yet</div></div></button>
+    <div class="kpi"><div class="ic"><span class="ms">block</span></div><div><div class="k">Rejected today</div><div class="v">${rej}</div><div class="d">${today.length?(rej/today.length*100).toFixed(1):0}% of orders</div></div></div>
+  </div>`;
+}
+function lateBanner(){
+  const L = ORDERS.filter(late); if(!L.length) return '';
+  const nNew=L.filter(o=>o.status==='new').length, nPre=L.filter(o=>o.status==='preorder').length, nOver=L.length-nNew-nPre;
+  const parts=[]; if(nNew) parts.push(`<b>${nNew}</b> new order${nNew>1?'s':''} not accepted after ${NEW_SLA} min`);
+  if(nPre) parts.push(`<b>${nPre}</b> pre-order${nPre>1?'s':''} due soon but not accepted`);
+  if(nOver) parts.push(`<b>${nOver}</b> past the customer's delivery time`);
+  return `<div class="banner"><span class="ms fill">warning</span><div class="grow">${parts.join(' · ')}.</div><button class="btn btn-sm btn-danger-o" onclick="goTab('late')">Review now</button></div>`;
+}
+
+/* =========================================================
+   ALL ORDERS
+   ========================================================= */
+function renderAll(){
+  const base = baseFiltered();
+  const tabs = TABS.map(t=>{ const n=base.filter(o=>tabMatch(o,t.k)).length;
+    return `<button class="tab ${S.tab===t.k?'sel':''}" onclick="setTab('${t.k}')">${t.k==='late'?'<span class="ms sm" style="color:var(--red)">warning</span>':''}${t.label}<span class="n ${t.k==='late'&&n?'hot':''}">${n}</span></button>`; }).join('');
+  const list = filtered(); const pages = Math.max(1, Math.ceil(list.length/S.per)); if(S.page>pages) S.page=pages;
+  const rows = list.slice((S.page-1)*S.per, S.page*S.per);
+  const allSel = rows.length && rows.every(o=>S.sel.has(o.id)); const someSel = rows.some(o=>S.sel.has(o.id));
+  const th = (k,label,cls='') => `<th class="sort ${S.sort.k===k?'on':''} ${cls}" onclick="sortBy('${k}')">${label} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
+  const anyFilter = S.q || S.partners.size || S.type!=='any' || S.pay!=='any' || S.date!=='today';
+  $('#content').innerHTML = `
+    ${kpis()}
+    ${lateBanner()}
+    <section class="card">
+      <div class="tabs" role="tablist">${tabs}</div>
+      ${toolbar(anyFilter)}
+      <div class="bulk ${S.sel.size?'show':''}"><b>${S.sel.size} selected</b><span class="grow"></span>
+        <button class="btn btn-sm btn-sec2" onclick="exportCsv(true)"><span class="ms">download</span>Export selected</button>
+        <button class="btn btn-sm btn-sec2" onclick="toast('Sent '+S.sel.size+' receipts to printer')"><span class="ms">print</span>Print receipts</button>
+        <button class="btn btn-sm btn-link" onclick="S.sel.clear();render()">Clear</button></div>
+      ${rows.length ? `<div class="tblwrap"><table class="t">
+        <thead><tr>
+          <th class="w-chk"><input type="checkbox" class="cb" aria-label="Select page" ${allSel?'checked':''} onclick="event.stopPropagation();selPage(this.checked)" ${(!allSel&&someSel)?'data-ind="1"':''}></th>
+          <th>Order ID</th>${th('customer','Customer')}${th('partner','Partner')}<th>Order</th>${th('due','Delivery / due')}${th('total','Amount','num')}<th>Status</th><th style="text-align:right">Action</th>
+        </tr></thead>
+        <tbody>${rows.map(rowHtml).join('')}</tbody></table></div>
+        <div class="pager"><div class="info">Page ${S.page} of ${pages}
+          <select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50].map(n=>`<option ${S.per===n?'selected':''} value="${n}">${n} / page</option>`).join('')}</select>
+          <span>(${list.length} Records)</span></div><span class="grow"></span>
+          <div class="pages"><button class="pg nav" ${S.page<=1?'disabled':''} onclick="S.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>
+          ${pageBtns(pages)}
+          <button class="pg nav" ${S.page>=pages?'disabled':''} onclick="S.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
+      : `<div class="empty"><div class="circ"><span class="ms">manage_search</span></div><p style="color:var(--ink-2);font-weight:500">No orders match these filters</p><p>Try another status tab, widen the date range or clear the search.</p>${anyFilter?'<button class="btn btn-sec" onclick="clearFilters()">Clear all filters</button>':''}</div>`}
+    </section>`;
+  const ind = $('[data-ind]'); if(ind) ind.indeterminate = true;
+}
+function pageBtns(p){ const out=[]; const add=n=>out.push(`<button class="pg ${n===S.page?'sel':''}" onclick="S.page=${n};render()">${n}</button>`);
+  if(p<=7){ for(let n=1;n<=p;n++) add(n); } else { add(1); if(S.page>3) out.push('<span class="pg nav">…</span>'); for(let n=Math.max(2,S.page-1);n<=Math.min(p-1,S.page+1);n++) add(n); if(S.page<p-2) out.push('<span class="pg nav">…</span>'); add(p); }
+  return out.join(''); }
+function quickAction(o){
+  if(o.status==='new') return `<button class="btn btn-accept" onclick="advance('${o.id}','kitchen')">Accept</button>`;
+  if(o.status==='preorder' && !o.accepted) return `<button class="btn btn-accept" onclick="acceptPre('${o.id}')">Accept</button>`;
+  return '';
+}
+function rowHtml(o){
+  const qty = o.items.reduce((s,it)=>s+it.qty,0);
+  return `<tr class="${late(o)?'late':''} ${S.sel.has(o.id)?'sel':''}" onclick="openOrder('${o.id}')">
+    <td class="w-chk" onclick="event.stopPropagation()"><input type="checkbox" class="cb" aria-label="Select order ${o.id}" ${S.sel.has(o.id)?'checked':''} onchange="toggleSel('${o.id}',this.checked)"></td>
+    <td><div class="oid">${o.id}<button class="cp" title="Copy order ID" onclick="event.stopPropagation();copy('${o.id}')"><span class="ms xs">content_copy</span></button></div><div class="sub2">${fmtTime(o.placed)} · ${dayLabel(o.placed)}</div></td>
+    <td><div style="color:var(--ink)">${esc(o.customer.name)}</div><div class="sub2">${o.customer.phone}</div></td>
+    <td><div style="color:var(--ink)">${esc(o.partner.n)}</div><div class="sub2">${o.partner.pc}</div></td>
+    <td><span class="type"><span class="ms">${typeIcon(o)}</span>${typeTxt(o)}</span><div class="sub2">${qty} item${qty>1?'s':''}</div></td>
+    <td><div class="due">${dayLabel(o.due)} · ${fmtTime(o.due)}</div>${dueRel(o)}</td>
+    <td class="num"><div style="color:var(--ink);font-weight:500">${money(o.total)}</div><div class="sub2" style="display:flex;justify-content:flex-end">${payCell(o).replace('<span class="ms">','<span class="ms xs">')}</div></td>
+    <td>${statusTag(o)}</td>
+    <td onclick="event.stopPropagation()"><div class="inline-acts">${quickAction(o)}<button class="btn btn-sm btn-icon" aria-label="More actions" onclick="rowMenu(this,'${o.id}')"><span class="ms">more_vert</span></button></div></td>
+  </tr>`;
+}
+function toolbar(anyFilter){
+  const pLabel = S.partners.size===0 ? 'Partner' : S.partners.size===1 ? [...S.partners][0] : S.partners.size+' partners';
+  const tLabel = {any:'Order type',delivery:'Delivery',collection:'Collection'}[S.type];
+  const payLabel = {any:'Payment',card:'Card',cash:'Cash'}[S.pay];
+  const chip = (on,icon,label,menu,clear) => `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${esc(label)}</b>`:label}<span class="ms">expand_more</span>${on&&clear?`<span class="ms x" onclick="event.stopPropagation();${clear};render()">cancel</span>`:''}</button><div class="menu">${menu}</div></div>`;
+  return `<div class="toolbar">
+    <label class="search"><span class="ms">search</span><input id="q" placeholder="Order ID, customer, phone or postcode" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;renderKeepFocus()"><kbd>/</kbd></label>
+    ${chip(S.date!=='all','calendar_month',DATES[S.date], Object.entries(DATES).map(([k,v])=>`<button class="opt ${S.date===k?'sel':''}" onclick="S.date='${k}';S.page=1;render()">${v}</button>`).join('')+'<div class="sep"></div><div class="sub2" style="padding:4px 10px;white-space:normal">Live and upcoming orders always show, whatever the date.</div>')}
+    ${chip(S.partners.size,'storefront',pLabel, PARTNERS.map(p=>`<button class="opt ${S.partners.has(p.n)?'sel':''}" onclick="event.stopPropagation();togglePartner('${esc(p.n)}')"><span class="chk"><span class="ms">check</span></span>${esc(p.n)}</button>`).join(''), 'S.partners.clear()')}
+    ${chip(S.type!=='any','local_shipping',tLabel, [['any','Any type'],['delivery','Delivery'],['collection','Collection']].map(([k,v])=>`<button class="opt ${S.type===k?'sel':''}" onclick="S.type='${k}';S.page=1;render()">${v}</button>`).join(''), "S.type='any'")}
+    ${chip(S.pay!=='any','credit_card',payLabel, [['any','Any payment'],['card','Card'],['cash','Cash']].map(([k,v])=>`<button class="opt ${S.pay===k?'sel':''}" onclick="S.pay='${k}';S.page=1;render()">${v}</button>`).join(''), "S.pay='any'")}
+    ${anyFilter?`<button class="clear-all" onclick="clearFilters()">Clear all</button>`:''}
+    <span class="grow"></span>
+    <div class="seg" role="group" aria-label="View"><button class="sel" title="Table"><span class="ms">table_rows</span>Table</button><button onclick="go('live')" title="Board"><span class="ms">view_kanban</span>Board</button></div>
+  </div>`;
+}
+
+/* =========================================================
+   LIVE BOARD
+   ========================================================= */
+function renderLive(){
+  const cols = [
+    {k:'new', title:'New & pre-orders due', dot:'#0866ff', f:o=>o.status==='new' || (o.status==='preorder' && dueIn(o)<120)},
+    {k:'kitchen', title:'Order in Kitchen', dot:'#f7b731', f:o=>o.status==='kitchen'},
+    {k:'ready', title:'Ready to Deliver', dot:'#f47822', f:o=>o.status==='ready'},
+    {k:'completed', title:'Completed today', dot:'#48cb45', f:o=>o.status==='completed' && o.placed>=startOfDay()},
+  ];
+  $('#content').innerHTML = `${kpis()}${lateBanner()}
+    <div class="board">${cols.map(c=>{ let list = ORDERS.filter(c.f);
+      list = c.k==='completed' ? list.sort((a,b)=>b.stageAt.completed-a.stageAt.completed) : list.sort((a,b)=>(late(b)-late(a)) || (a.due-b.due));
+      const shown = c.k==='completed' ? list.slice(0,6) : list;
+      return `<section class="col"><div class="col-h"><span class="dot" style="background:${c.dot}"></span>${c.title}<span class="grow"></span><span class="tag grey plain">${list.length}</span></div>
+        <div class="col-b">${shown.length ? shown.map(cardHtml).join('') : `<div class="col-empty">Nothing here right now</div>`}
+        ${c.k==='completed' && list.length>6 ? `<button class="more-link" onclick="goTab('completed')">View all ${list.length} completed →</button>`:''}</div></section>`; }).join('')}</div>`;
+}
+function cardHtml(o){
+  const L=late(o);
+  return `<div class="oc ${L?'late':''}" role="button" tabindex="0" onclick="openOrder('${o.id}')" onkeydown="if(event.key==='Enter')openOrder('${o.id}')">
+    <div class="r"><span class="id">${o.id}</span>${o.status==='preorder'?'<span class="tag pre">Pre-order</span>':''}<span class="grow"></span>
+      ${isActive(o)?`<span class="sub2">due ${fmtTime(o.due)}</span>`:`<span class="sub2">${fmtTime(o.stageAt.completed)}</span>`}</div>
+    <div class="p">${esc(o.partner.n)}</div>
+    ${isActive(o)?dueRel(o):''}
+    <div class="m"><span><span class="ms">${typeIcon(o)}</span> ${typeTxt(o)}</span><span><span class="ms">person</span> ${esc(o.customer.name.split(' ')[0])}</span></div>
+    <div class="r"><span class="tot">${money(o.total)}</span><span class="grow"></span>${quickAction(o).replace('onclick="','onclick="event.stopPropagation();')}${!quickAction(o)?payCell(o).replace('class="pay','style="font-size:12px" class="pay'):''}</div>
+  </div>`;
+}
+
+/* =========================================================
+   PARTNER WISE ORDERS
+   ========================================================= */
+function renderPartners(){
+  const today = ORDERS.filter(o=>o.placed>=startOfDay() && o.status!=='preorder');
+  const rows = PARTNERS.map(p=>{ const os = today.filter(o=>o.partner.n===p.n); const all = ORDERS.filter(o=>o.partner.n===p.n);
+    return {p, n:os.length, active:all.filter(o=>['new','kitchen','ready'].includes(o.status)).length, late:all.filter(o=>o.status!=='preorder'&&late(o)).length, pre:all.filter(o=>o.status==='preorder').length, preLate:all.filter(o=>o.status==='preorder'&&late(o)).length,
+      rev:os.filter(o=>o.status!=='rejected').reduce((s,o)=>s+o.total-o.refunded,0), rej:os.filter(o=>o.status==='rejected').length,
+      avg: os.length? os.reduce((s,o)=>s+o.total,0)/os.length : 0}; }).sort((a,b)=>b.rev-a.rev);
+  const max = Math.max(...rows.map(r=>r.rev),1);
+  $('#content').innerHTML = `
+    <section class="card">
+      <div class="toolbar"><div class="sub2" style="font-size:13px">Today's orders per partner. Click a partner to see their orders.</div><span class="grow"></span>
+        <label class="search" style="width:240px"><span class="ms">search</span><input placeholder="Search partner" oninput="$$('#pbody tr').forEach(tr=>tr.classList.toggle('hide',!tr.dataset.s.includes(this.value.toLowerCase())))"></label></div>
+      <div class="tblwrap" style="margin-bottom:20px"><table class="t" style="min-width:900px"><thead><tr><th>Partner</th><th class="num">Orders today</th><th>Net revenue</th><th class="num">Avg. order</th><th class="num">Live now</th><th class="num">Pre-orders</th><th class="num">Rejected</th><th></th></tr></thead>
+      <tbody id="pbody">${rows.map(r=>`<tr data-s="${esc(r.p.n.toLowerCase())}" onclick="partnerOrders('${esc(r.p.n)}')">
+        <td><div style="color:var(--ink);font-weight:500">${esc(r.p.n)}</div><div class="sub2">${r.p.pc} · ${r.p.ph}</div></td>
+        <td class="num" style="color:var(--ink)">${r.n}</td>
+        <td><div style="display:flex;align-items:center;gap:10px"><span style="min-width:72px;color:var(--ink);font-variant-numeric:tabular-nums">${money(r.rev)}</span><span class="pw-bar"><i style="width:${(r.rev/max*100).toFixed(0)}%"></i></span></div></td>
+        <td class="num">${r.n?money(r.avg):'—'}</td>
+        <td class="num">${r.active}${r.late?` <span class="tag err" style="margin-left:4px">${r.late} late</span>`:''}</td>
+        <td class="num">${r.pre||'—'}${r.preLate?` <span class="tag err" style="margin-left:4px">${r.preLate} not accepted</span>`:''}</td>
+        <td class="num">${r.rej?`<span style="color:var(--red)">${r.rej}</span>`:'—'}</td>
+        <td style="text-align:right"><span class="ms" style="color:var(--muted)">chevron_right</span></td></tr>`).join('')}</tbody></table></div>
+    </section>`;
+}
+function partnerOrders(n){ S.partners=new Set([n]); S.tab='all'; S.page=1; go('all'); }
+function exportPartners(){ toast('Exported partner summary'); }
+
+/* =========================================================
+   BOOK TABLE
+   ========================================================= */
+function renderTables(){
+  const tabs=[['requested','Requests'],['confirmed','Confirmed'],['declined','Declined'],['all','All']];
+  const list = BOOKINGS.filter(b=>S.bookTab==='all'||b.status===S.bookTab).sort((a,b)=>a.at-b.at);
+  const bTag = s => s==='requested'?'<span class="tag warn">Awaiting reply</span>':s==='confirmed'?'<span class="tag ok">Confirmed</span>':'<span class="tag err">Declined</span>';
+  $('#content').innerHTML = `
+    <section class="card">
+      <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.bookTab===k?'sel':''}" onclick="S.bookTab='${k}';render()">${l}<span class="n ${k==='requested'&&BOOKINGS.some(b=>b.status==='requested')?'hot':''}">${k==='all'?BOOKINGS.length:BOOKINGS.filter(b=>b.status===k).length}</span></button>`).join('')}</div>
+      ${list.length?`<div class="tblwrap" style="margin:16px 20px 20px"><table class="t" style="min-width:900px"><thead><tr><th>Booking</th><th>Date &amp; time</th><th>Guests</th><th>Customer</th><th>Partner</th><th>Note</th><th>Status</th><th style="text-align:right">Action</th></tr></thead>
+      <tbody>${list.map(b=>`<tr style="cursor:default">
+        <td><div class="oid">${b.id}</div><div class="sub2">requested ${fmtDur(mins(b.made))} ago</div></td>
+        <td><div style="color:var(--ink)">${dayLabel(b.at)} · ${fmtTime(b.at)}</div></td>
+        <td><span class="type"><span class="ms">group</span>${b.guests}</span></td>
+        <td><div style="color:var(--ink)">${esc(b.customer)}</div><div class="sub2">${b.phone}</div></td>
+        <td>${esc(b.partner)}</td>
+        <td style="white-space:normal;max-width:180px;font-size:13px">${b.note?esc(b.note):'<span class="dim">—</span>'}</td>
+        <td>${bTag(b.status)}</td>
+        <td><div class="inline-acts">${b.status==='requested'?`<button class="btn btn-sm btn-danger-o" onclick="book('${b.id}','declined')">Decline</button><button class="btn btn-accept" onclick="book('${b.id}','confirmed')">Confirm</button>`:'<span class="dim">—</span>'}</div></td></tr>`).join('')}</tbody></table></div>`
+      :`<div class="empty"><div class="circ"><span class="ms">table_restaurant</span></div><p style="color:var(--ink-2);font-weight:500">No bookings here</p><p>New table requests will appear in Requests.</p></div>`}
+    </section>`;
+}
+function book(id,st){ const b=BOOKINGS.find(x=>x.id===id); const prev=b.status; b.status=st; render(); toast(`Booking ${id} ${st} — ${b.customer.split(' ')[0]} notified`, ()=>{ b.status=prev; render(); }); }
+
+/* =========================================================
+   ORDER DRAWER
+   ========================================================= */
+function openOrder(id){ closeMenus(); S.open=id; drawer(); $('#drawer').classList.add('show'); $('#scrim').classList.add('show'); setTimeout(()=>$('#drClose')&&$('#drClose').focus(),50); }
+function closeOrder(){ S.open=null; $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
+$('#scrim').onclick = closeOrder;
+function drawer(){
+  const o = ORDERS.find(x=>x.id===S.open); if(!o) return;
+  const st = STAGES[o.status];
+  const flow = (o.status==='preorder' || o.log[0].txt.startsWith('Pre-order')) ? ['preorder','kitchen','ready','completed'] : ['new','kitchen','ready','completed'];
+  const flowLbl = {preorder:'Pre-order placed',new:'Placed',kitchen:'In Kitchen',ready:'Ready to Deliver',completed:o.type==='delivery'?'Delivered':'Collected'};
+  const at = {preorder:o.placed,new:o.placed,...o.stageAt};
+  const ended = ['rejected','refunded'].includes(o.status);
+  const curIdx = flow.indexOf(o.status);
+  const stepper = o.status==='rejected'
+    ? `<div class="stepper">${[['Placed',o.placed,'done'],['Rejected',o.stageAt.rejected,'bad']].map(([l,t,c])=>`<div class="step ${c}"><span class="ind"></span><span class="sl" ${c==='bad'?'style="color:var(--red);font-weight:600"':''}>${l}</span><span class="st">${fmtTime(t)}</span></div>`).join('')}</div>`
+    : `<div class="stepper">${flow.map((s,k)=>{ const done = o.status==='completed'||o.status==='refunded' ? true : k<curIdx; const cur=k===curIdx && o.status!=='completed';
+        return `<div class="step ${done?'done':cur?'cur':''}"><span class="ind"></span><span class="sl">${flowLbl[s]}</span><span class="st">${at[s]?fmtTime(at[s]):'—'}</span></div>`; }).join('')}</div>`;
+  let primary = '';
+  if(o.status==='new') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','kitchen')"><span class="ms">check</span>Accept · send to kitchen</button>`;
+  else if(o.status==='preorder' && !o.accepted) primary = `<button class="btn btn-primary" onclick="acceptPre('${o.id}')"><span class="ms">check</span>Accept pre-order</button>`;
+  else if(o.status==='preorder') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','kitchen')"><span class="ms">skillet</span>Start now · send to kitchen</button>`;
+  else if(o.status==='kitchen') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','ready')"><span class="ms">arrow_forward</span>Mark Ready to Deliver</button>`;
+  else if(o.status==='ready') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','completed')"><span class="ms">done_all</span>Mark Completed</button>`;
+  const qty = o.items.reduce((s,it)=>s+it.qty,0);
+  const d = dueIn(o);
+  $('#drawer').innerHTML = `
+  <div class="dr-h">
+    <div class="dr-top"><h2 id="drTitle">Order ${o.id} <button class="xbtn" title="Copy order ID" onclick="copy('${o.id}')"><span class="ms xs">content_copy</span></button></h2>
+      ${statusTag(o).replace('class="tag','class="tag lg')}${late(o)?'<span class="ttag red">Needs attention</span>':''}
+      <span class="grow"></span>
+      <button class="btn btn-sm btn-icon" title="Previous order (K)" onclick="step(-1)"><span class="ms">keyboard_arrow_up</span></button>
+      <button class="btn btn-sm btn-icon" title="Next order (J)" onclick="step(1)"><span class="ms">keyboard_arrow_down</span></button>
+      <button class="xbtn" id="drClose" aria-label="Close" onclick="closeOrder()" style="width:32px;height:32px"><span class="ms">close</span></button></div>
+    <div class="dr-meta"><span><span class="ms">${typeIcon(o)}</span>${typeTxt(o)}</span>
+      <span><span class="ms">schedule</span>Placed ${fmtTime(o.placed)} · ${dayLabel(o.placed)}</span>
+      <span style="${isActive(o)&&d<0?'color:var(--red);font-weight:500':''}"><span class="ms">alarm</span>${o.type==='delivery'?'Deliver':'Collect'} by ${dayLabel(o.due)}, ${fmtTime(o.due)}${isActive(o)?` (${d<0?fmtDur(d)+' overdue':'in '+fmtDur(d)})`:''}</span>
+      <span><span class="ms">storefront</span>${esc(o.partner.n)}</span></div>
+    <div class="dr-acts">
+      ${primary}
+      ${isActive(o)?`<button class="btn btn-danger-o" onclick="rejectModal('${o.id}')"><span class="ms">block</span>Reject order</button>`:''}
+      ${o.paid && o.refunded<o.total && ['completed','ready','kitchen'].includes(o.status)?`<button class="btn btn-sec2" onclick="refundModal('${o.id}')"><span class="ms">undo</span>Refund</button>`:''}
+      <button class="btn btn-sec2" onclick="toast('Receipt sent to printer')"><span class="ms">print</span>Print</button>
+      ${isActive(o)?`<button class="btn btn-sec2" onclick="toast('Order resent to ${esc(o.partner.n)}')"><span class="ms">send</span>Resend to partner</button>`:''}
+    </div>
+  </div>
+  <div class="dr-b">
+    <section class="sec"><div class="sec-b">${stepper}${o.reason?`<div class="note" style="margin-top:14px;${o.status==='rejected'?'background:#fff6f5;border-color:#f8c5bd;color:#a3271a':'background:#eaf4ff;border-color:#c4dcf7;color:#0d4f9c'}"><span class="ms" style="color:${o.status==='rejected'?'var(--red)':'var(--blue)'}">info</span><div><b>${o.status==='rejected'?'Rejected':'Refund'} reason:</b> ${esc(o.reason)}${o.refunded?` · ${money(o.refunded)} refunded`:''}</div></div>`:''}</div></section>
+    <div class="grid2">
+      <section class="sec"><div class="sec-h"><span class="ms">person</span>${o.type==='delivery'?'Deliver to':'Customer'}</div><div class="sec-b" style="display:flex;flex-direction:column;gap:12px">
+        <div class="kv"><span class="k">Name</span><span class="v">${esc(o.customer.name)}</span></div>
+        ${o.type==='delivery'?`<div class="kv"><span class="k">Address</span><span class="v">${esc(o.customer.addr)}</span></div>`:''}
+        <div class="kv"><span class="k">Contact</span><span class="v contact"><a href="tel:${o.customer.phone}">${o.customer.phone}</a><button class="xbtn" onclick="copy('${o.customer.phone}')" title="Copy"><span class="ms xs">content_copy</span></button></span><span class="v" style="font-size:13px;color:var(--ink-3)">${esc(o.customer.email)}</span></div>
+        ${o.customer.instr?`<div class="note"><span class="ms">sticky_note_2</span><div><b>Instructions:</b> ${esc(o.customer.instr)}</div></div>`:''}
+      </div></section>
+      <section class="sec"><div class="sec-h"><span class="ms">storefront</span>Partner</div><div class="sec-b" style="display:flex;flex-direction:column;gap:12px">
+        <div class="kv"><span class="k">Restaurant</span><span class="v">${esc(o.partner.n)}</span></div>
+        <div class="kv"><span class="k">Address</span><span class="v">${esc(o.partner.addr)}</span></div>
+        <div class="kv"><span class="k">Phone</span><span class="v contact"><a href="tel:${o.partner.ph.replace(/\s/g,'')}">${o.partner.ph}</a></span></div>
+      </div></section>
+    </div>
+    <section class="sec"><div class="sec-h"><span class="ms">receipt_long</span>Items <span class="tag grey plain">${qty}</span><span class="grow"></span>${payCell(o)}</div><div class="sec-b">
+      <div class="items-l">${o.items.map(it=>{ const ap=it.addons.reduce((s,a)=>s+a[1],0); return `<div class="it"><span class="q">${it.qty}×</span><div class="nm"><b>${esc(it.name)}</b>
+        ${it.addons.length?`<div class="ad">${it.addons.map(a=>`<span>+ ${esc(a[0])}${a[1]?` <span style="color:var(--ink-2)">(${money(a[1])})</span>`:''}</span>`).join('')}</div>`:''}</div><span class="pr">${money((it.price+ap)*it.qty)}</span></div>`; }).join('')}</div>
+      <div class="sum">
+        <div class="r"><span>Subtotal</span><span>${money(o.sub)}</span></div>
+        ${o.discount?`<div class="r disc"><span class="lbl">Discount <span class="ttag green" style="height:20px;padding:2px 8px">${o.coupon.code} · ${o.coupon.pct}%</span></span><span>−${money(o.discount)}</span></div>`:''}
+        ${o.delivery?`<div class="r"><span>Delivery fee</span><span>${money(o.delivery)}</span></div>`:''}
+        <div class="r"><span>Admin &amp; carry bag fee</span><span>${money(o.fee)}</span></div>
+        <div class="r tot"><span>Total</span><span>${money(o.total)}</span></div>
+        ${o.refunded?`<div class="r" style="color:var(--blue)"><span>Refunded</span><span>−${money(o.refunded)}</span></div>`:''}
+        <div class="r" style="font-size:13px;color:var(--ink-3)"><span>Payment</span><span>${o.pay==='card'?'Card (online)':'Cash on '+(o.type==='delivery'?'delivery':'collection')}</span></div>
+      </div>
+    </div></section>
+    <section class="sec"><div class="sec-h"><span class="ms">history</span>Activity</div><div class="sec-b">
+      <div class="log">${[...o.log].sort((a,b)=>b.t-a.t).map(l=>`<div class="lg ${l.sys?'sys':''}"><i></i><div class="tx">${l.txt}</div><span class="tm">${fmtTime(l.t)}</span></div>`).join('')}</div>
+    </div></section>
+    <section class="sec"><div class="sec-h"><span class="ms">edit_note</span>Internal note <span class="sub2" style="font-weight:400">· only visible to admins</span></div><div class="sec-b" style="display:flex;flex-direction:column;gap:10px">
+      <textarea class="inp" id="noteTx" placeholder="e.g. Customer called — asked for extra sauce"></textarea>
+      <div style="display:flex;justify-content:flex-end"><button class="btn btn-sm btn-sec" onclick="addNote('${o.id}')">Add note</button></div>
+    </div></section>
+  </div>`;
+}
+function step(dir){ const list = S.view==='all' ? filtered() : ORDERS; const k = list.findIndex(o=>o.id===S.open); const n=list[k+dir]; if(n){ S.open=n.id; drawer(); } }
+function advance(id,to){ const o=ORDERS.find(x=>x.id===id); const snap=JSON.stringify({s:o.status,a:o.stageAt,l:o.log.length,p:o.paid});
+  o.status=to; o.stageAt[to]=Date.now();
+  const msg = {kitchen:'Accepted — order sent to kitchen',ready:'Marked <b>Ready to Deliver</b>',completed:o.type==='delivery'?'Marked <b>Delivered</b>':'Marked <b>Collected</b>'}[to];
+  o.log.push({t:Date.now(),txt:msg+' by Steve Harrington (admin)'});
+  if(to==='completed' && o.pay==='cash' && !o.paid){ o.paid=true; o.log.push({t:Date.now()+1,txt:'Cash payment of <b>'+money(o.total)+'</b> recorded',sys:true}); }
+  render(); if(S.open) drawer();
+  toast(`${o.id} → ${STAGES[to].label}`, ()=>{ const s=JSON.parse(snap); o.status=s.s; o.stageAt=s.a; o.log.length=s.l; o.paid=s.p; render(); if(S.open) drawer(); }); }
+function acceptPre(id){ const o=ORDERS.find(x=>x.id===id); o.accepted=true; o.log.push({t:Date.now(),txt:'Pre-order accepted by Steve Harrington (admin) for '+dayLabel(o.due)+', '+fmtTime(o.due)});
+  render(); if(S.open) drawer(); toast('Pre-order '+o.id+' accepted', ()=>{ o.accepted=false; o.log.pop(); render(); if(S.open) drawer(); }); }
+function addNote(id){ const v=$('#noteTx').value.trim(); if(!v) return; const o=ORDERS.find(x=>x.id===id); o.log.push({t:Date.now(),txt:'Note by <b>Steve Harrington</b>: '+esc(v)}); drawer(); toast('Note added'); }
+
+/* ===== Modals ===== */
+function modal(html){ $('#mdl').innerHTML=html; $('#modal').classList.add('show'); setTimeout(()=>{ const f=$('#mdl input, #mdl select'); f&&f.focus(); },30); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+function rejectModal(id){ const o=ORDERS.find(x=>x.id===id);
+  modal(`<div class="mdl-h"><h3>Reject order ${o.id}?</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b"><div style="font-size:14px">The order stops at <b>${esc(o.partner.n)}</b> and moves to Order Rejected. It stays on record.</div>
+    <div><span class="lbl12">Reason <span class="req">*</span></span><div class="radios">${REJECT_REASONS.map(r=>`<label class="rad"><input type="radio" name="cr" value="${esc(r)}">${esc(r)}</label>`).join('')}</div><div class="err-t" id="crErr">Choose a reason so partners and support can see why.</div></div>
+    <div class="swrow"><div class="tx">Notify customer<small>SMS &amp; email to ${esc(o.customer.name.split(' ')[0])}</small></div><input type="checkbox" class="sw" id="cNotify" checked></div>
+    ${o.pay==='card'?`<div class="swrow"><div class="tx">Refund ${money(o.total)} to card<small>Takes 3–5 working days to appear</small></div><input type="checkbox" class="sw" id="cRefund" checked></div>`:''}
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Keep order</button><button class="btn btn-danger" onclick="doReject('${id}')">Reject order</button></div>`); }
+function doReject(id){ const r=$('input[name=cr]:checked'); if(!r){ $('#crErr').classList.add('show'); return; }
+  const o=ORDERS.find(x=>x.id===id); o.status='rejected'; o.reason=r.value; o.stageAt.rejected=Date.now();
+  o.log.push({t:Date.now(),txt:'Rejected by <b>Steve Harrington</b> (admin) — '+esc(r.value)});
+  if($('#cRefund') && $('#cRefund').checked){ o.refunded=o.total; o.log.push({t:Date.now()+1,txt:'Full refund of <b>'+money(o.total)+'</b> issued to card',sys:true}); }
+  if($('#cNotify').checked) o.log.push({t:Date.now()+2,txt:'Customer notified by SMS & email',sys:true});
+  closeModal(); render(); drawer(); toast('Order '+o.id+' rejected'); }
+function refundModal(id){ const o=ORDERS.find(x=>x.id===id); const max=+(o.total-o.refunded).toFixed(2);
+  modal(`<div class="mdl-h"><h3>Refund order ${o.id}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b">
+    <div class="radios"><label class="rad"><input type="radio" name="rt" value="full" checked onchange="$('#ramt').disabled=true;$('#ramt').value='${max.toFixed(2)}'">Full refund · ${money(max)} <span class="sub2" style="margin-left:auto">moves to Refunded Orders</span></label>
+      <label class="rad"><input type="radio" name="rt" value="part" onchange="$('#ramt').disabled=false;$('#ramt').focus()">Partial refund</label></div>
+    <div><label class="lbl12" for="ramt">Amount (£) <span class="req">*</span></label><input class="inp" id="ramt" type="number" step="0.01" min="0.01" max="${max}" value="${max.toFixed(2)}" disabled><div class="err-t" id="rErr">Enter an amount between £0.01 and ${money(max)}.</div></div>
+    <div><label class="lbl12" for="rres">Reason <span class="req">*</span></label><select class="inp" id="rres"><option value="">Select reason</option><option>Missing item(s)</option><option>Wrong item(s)</option><option>Late delivery</option><option>Food quality</option><option>Goodwill gesture</option></select><div class="err-t" id="rrErr">Choose a reason.</div></div>
+  </div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="doRefund('${id}',${max})">Issue refund</button></div>`); }
+function doRefund(id,max){ const a=+$('#ramt').value, r=$('#rres').value;
+  $('#rErr').classList.toggle('show', !(a>0&&a<=max)); $('#rrErr').classList.toggle('show', !r); if(!(a>0&&a<=max)||!r) return;
+  const o=ORDERS.find(x=>x.id===id); o.refunded=+(o.refunded+a).toFixed(2); o.reason=r;
+  if(o.refunded>=o.total){ o.status='refunded'; o.stageAt.refunded=Date.now(); }
+  o.log.push({t:Date.now(),txt:'Refund of <b>'+money(a)+'</b> issued by Steve Harrington — '+esc(r)});
+  closeModal(); render(); drawer(); toast(money(a)+' refunded on '+o.id); }
+function deleteModal(id){ const o=ORDERS.find(x=>x.id===id); closeMenus();
+  modal(`<div class="mdl-h"><h3>Delete order ${o.id}?</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b"><div style="font-size:14px">Use this only for <b>test or duplicate</b> orders. It permanently removes the order from reports and partner statements. Real orders should be <b>rejected</b> instead.</div>
+    <div><label class="lbl12" for="delc">Type the order ID <b>${o.id}</b> to confirm</label><input class="inp" id="delc" autocomplete="off" oninput="$('#delBtn').disabled=this.value.trim()!=='${o.id}'"></div></div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="delBtn" disabled onclick="doDelete('${id}')">Delete permanently</button></div>`); }
+function doDelete(id){ const k=ORDERS.findIndex(x=>x.id===id); ORDERS.splice(k,1); S.sel.delete(id); closeModal(); if(S.open===id) closeOrder(); render(); toast('Order '+id+' deleted'); }
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+function setTab(t){ S.tab=t; S.page=1; S.sel.clear(); render(); }
+function goTab(t){ S.tab=t; S.page=1; S.sel.clear(); if(S.view==='all') render(); else go('all'); }
+function sortBy(k){ S.sort = S.sort.k===k ? {k,d:-S.sort.d} : {k,d:['placed','total'].includes(k)?-1:1}; render(); }
+function toggleSel(id,on){ on?S.sel.add(id):S.sel.delete(id); render(); }
+function selPage(on){ filtered().slice((S.page-1)*S.per,S.page*S.per).forEach(o=>on?S.sel.add(o.id):S.sel.delete(o.id)); render(); }
+function togglePartner(n){ S.partners.has(n)?S.partners.delete(n):S.partners.add(n); S.page=1; render(); const m=$$('.fchip')[1]; if(m) m.querySelector('.menu').classList.add('show'); }
+function clearFilters(){ S.q=''; S.partners.clear(); S.type='any'; S.pay='any'; S.date='today'; S.page=1; render(); }
+function toggleMenu(btn){ const m=btn.nextElementSibling; const was=m.classList.contains('show'); closeMenus(); if(!was) m.classList.add('show'); }
+function closeMenus(){ $$('.menu.show').forEach(m=>m.classList.remove('show')); }
+document.addEventListener('click',e=>{ if(!e.target.closest('.fchip')) closeMenus(); });
+window.addEventListener('scroll',()=>{ const m=$('#rowmenu'); if(m) m.classList.remove('show'); },true);
+function rowMenu(btn,id){ closeMenus(); const o=ORDERS.find(x=>x.id===id); let m=$('#rowmenu');
+  if(!m){ m=document.createElement('div'); m.id='rowmenu'; m.className='menu rowmenu'; m.style.position='fixed'; document.body.appendChild(m); }
+  const r=btn.getBoundingClientRect(); m.style.left='auto'; m.style.right=(window.innerWidth-r.right)+'px';
+  const below = window.innerHeight - r.bottom > 220; m.style.top = below ? (r.bottom+4)+'px' : 'auto'; m.style.bottom = below ? 'auto' : (window.innerHeight-r.top+4)+'px';
+  m.innerHTML = `<button class="opt" onclick="openOrder('${id}')"><span class="ms sm">visibility</span>View details</button>
+    <button class="opt" onclick="toast('Receipt sent to printer');closeMenus()"><span class="ms sm">print</span>Print receipt</button>
+    <button class="opt" onclick="copy('${id}');closeMenus()"><span class="ms sm">content_copy</span>Copy order ID</button>
+    ${isActive(o)?`<div class="sep"></div><button class="opt" style="color:var(--red)" onclick="closeMenus();rejectModal('${id}')"><span class="ms sm">block</span>Reject order</button>`:''}
+    <div class="sep"></div><button class="opt" style="color:var(--red)" onclick="deleteModal('${id}')"><span class="ms sm">delete</span>Delete test order…</button>`;
+  m.classList.add('show'); }
+function renderKeepFocus(){ const pos=$('#q').selectionStart; render(); const q=$('#q'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
+function copy(t){ navigator.clipboard && navigator.clipboard.writeText(t).catch(()=>{}); toast('Copied '+t); }
+function toast(msg,undo){ const el=document.createElement('div'); el.className='toast'; el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${msg}</span>${undo?'<button>Undo</button>':''}`;
+  if(undo) el.querySelector('button').onclick=()=>{ undo(); el.remove(); };
+  $('#toasts').appendChild(el); setTimeout(()=>el.remove(), undo?6000:3000); }
+function refresh(){ render(); toast('Orders refreshed'); }
+function exportCsv(selected){
+  const list = selected ? ORDERS.filter(o=>S.sel.has(o.id)) : filtered();
+  const rows=[['Order ID','Placed','Customer','Phone','Partner','Order','Payment','Delivery','Amount','Status']].concat(list.map(o=>[o.id,fmtDate(o.placed)+' '+fmtTime(o.placed),o.customer.name,o.customer.phone,o.partner.n,o.type.toUpperCase(),o.pay.toUpperCase(),fmtDate(o.due)+' | '+fmtTime(o.due),o.total.toFixed(2),STAGES[o.status].label]));
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='orders.csv'; a.click();
+  toast('Exported '+(rows.length-1)+' orders'); }
+
+document.addEventListener('keydown',e=>{
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(e.key==='Escape'){ if($('#modal').classList.contains('show')) closeModal(); else if(S.open) closeOrder(); else closeMenus(); }
+  if(typing) return;
+  if(e.key==='/' && S.view==='all'){ e.preventDefault(); $('#q').focus(); }
+  if(S.open && (e.key==='j'||e.key==='k')) step(e.key==='j'?1:-1);
+});
+$('#ham').onclick = () => $('#app').classList.toggle('nav-open');
+$('#ordersToggle').onclick = () => { const b=$('#ordersToggle'); const open=b.classList.toggle('open'); b.setAttribute('aria-expanded',open); $('#ordersSub').classList.toggle('hide',!open); };
+$('#notesFab').onclick = () => $('#notes').classList.toggle('show');
+$('#notesX').onclick = () => $('#notes').classList.remove('show');
+
+function render(){ setHead(); ({all:renderAll, live:renderLive, partners:renderPartners, tables:renderTables})[S.view](); }
+try { const pf = sessionStorage.getItem('dgPartner'); if(pf){ sessionStorage.removeItem('dgPartner'); if(PARTNERS.find(p=>p.n===pf)) S.partners.add(pf); else S.q = pf; } } catch(e) {}
+route();
+setInterval(()=>{ if(!document.querySelector('.menu.show') && document.activeElement.id!=='q' && !$('#modal').classList.contains('show')) render(); if(S.open) drawer(); }, 30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner List · View Partner · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ---------- Partner List — recreated from your design (unchanged) ---------- */
+.ava.photo{background:url(assets/avatar.jpg) center/cover}
+.segtabs{display:flex;border:1px solid var(--border);border-radius:6px;padding:3px;background:#fff;margin:20px 20px 0}
+.segtabs button{flex:1;height:44px;border:0;background:none;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;color:var(--ink-2);font-size:14px;position:relative}
+.segtabs button+button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--border)}
+.segtabs button .ms{font-size:20px;color:var(--ink-3)}
+.segtabs button .c{font-weight:400}
+.segtabs button.sel{background:var(--orange);color:#fff}
+.segtabs button.sel::before,.segtabs button.sel+button::before{display:none}
+.segtabs button.sel .ms{color:#fff}
+.tbar{display:flex;align-items:center;gap:12px;padding:20px}
+.tbar .grow{flex:1}
+.sel40{height:40px;border:1px solid var(--border);border-radius:5px;background:#fff;padding:0 12px;min-width:120px;color:var(--ink);font-size:14px}
+.sel40.show{border-color:var(--orange);min-width:160px}
+.pop{position:relative}
+.pop .pbtn{height:40px;border:1px solid var(--border);border-radius:5px;background:#fff;padding:0 12px;min-width:120px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:14px;color:var(--ink)}
+.pop .pbtn.on{border-color:var(--orange)}
+.pop .panel{position:absolute;right:0;top:calc(100% + 6px);width:220px;background:#fff;border-radius:8px;box-shadow:var(--shadow-md);border:1px solid var(--border);padding:6px 0 0;z-index:30;display:none}
+.pop .panel.show{display:block}
+.pop .panel label{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.pop .panel .pf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--border);margin-top:4px}
+.pop .panel .pf .btn{flex:1;height:34px}
+.srch{display:flex;height:40px;border:1px solid var(--border);border-radius:5px;overflow:hidden;background:#fff}
+.srch input{border:0;outline:0;padding:0 12px;width:150px;font-size:14px}
+.srch button{width:44px;border:0;border-left:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink-2)}
+.pl{margin:0 20px 20px;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.pl table{width:100%;border-collapse:collapse}
+.pl thead tr{background:var(--th-grad)}
+.pl th{color:#fff;font-weight:500;text-align:left;height:48px;padding:0 18px;font-size:15px;border-left:1px solid rgba(255,255,255,.25)}
+.pl th:first-child{border-left:0}
+.pl td{height:58px;padding:6px 18px;border-top:1px solid var(--border);font-size:15px;color:var(--ink);vertical-align:middle}
+.pl tbody tr:hover td{background:#fffaf6}
+.pl .url{color:var(--blue);text-decoration:none}
+.pl .url:hover{text-decoration:underline}
+.svc4{display:flex;gap:4px;margin-top:4px}
+.svc4>span{width:20px;height:20px;border:1px solid var(--border);border-radius:3px;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.svc4>span.off{opacity:.35;border-style:dashed}
+.svc4 .ms{font-size:13px}
+.stag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;font-size:12px;border:1px solid}
+.stag.active{color:#3fae3c;background:#f0fbef;border-color:#b6e6b4}
+.stag.waiting{color:#f08a3c;background:#fff6ef;border-color:#f6c9a5}
+.stag.development{color:var(--blue);background:#eef5fd;border-color:#b8d3f2}
+.stag.deactivated{color:var(--muted);background:#f2f2f2;border-color:#e0e0e0}
+.ib{width:36px;height:36px;border:1px solid var(--border);border-radius:5px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.ib:hover{border-color:var(--orange);color:var(--orange)}
+.ib .ms{font-size:22px}
+/* Beer & Batter logo = diamond frame image + wordmark (as in the .fig) */
+.bb{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.bb img{width:100%;height:100%;object-fit:contain}
+.bb i{position:absolute;font-style:normal;font-weight:700;letter-spacing:.02em;color:#181826;white-space:nowrap}
+.bb i b{color:#d9a21f;font-weight:700}
+.rn{display:flex;align-items:center;gap:12px}
+/* ---------- View Partner popup ---------- */
+.vm{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:24px;z-index:80}
+.vm.show{display:flex}
+.vbox{width:min(1240px,100%);height:calc(100vh - 48px);max-height:calc(100vh - 48px);background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05);display:flex;flex-direction:column;overflow:hidden;animation:vin .18s ease}
+@keyframes vin{from{transform:translateY(8px) scale(.99);opacity:0}}
+.vh{display:flex;align-items:center;gap:16px;padding:20px 24px 16px}
+.vh .who2{flex:1;min-width:0}
+.vh h2{margin:0;font-size:18px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vh .meta{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-3)}
+.vh .meta span{display:inline-flex;align-items:center;gap:4px}
+.vh .meta .ms{font-size:16px}
+.vh .nav{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0 24px;border:1px solid var(--border);border-radius:8px}
+.facts>div{padding:12px 16px;border-left:1px solid var(--border)}
+.facts>div:first-child{border-left:0}
+.facts .k{font-size:12px;color:var(--ink-3)}
+.facts .v{font-size:16px;font-weight:600;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.facts .icons{display:flex;gap:6px;margin-top:4px}
+.facts .icons>span{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:var(--orange-tint);color:var(--orange)}
+.facts .icons>span.off{background:var(--head);color:#cdd0d7}
+.facts .icons .ms{font-size:17px}
+.vbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;margin-top:16px;border-top:1px solid var(--border);position:relative;transition:grid-template-columns .2s ease}
+.vbody.closed{grid-template-columns:minmax(0,1fr) 48px}
+.vmain{display:flex;flex-direction:column;min-height:0;min-width:0}
+.vdr{border-left:1px solid var(--border);background:#fff;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.vdr-h{height:48px;flex:none;display:flex;align-items:center;gap:8px;padding:0 10px 0 20px;border-bottom:1px solid var(--border);background:var(--head);font-weight:600;font-size:14px;color:var(--ink-2)}
+.vdr-h .grow{flex:1}
+.vdr-h .ms.lead{font-size:18px;color:var(--orange)}
+.vdr-b{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+.vdr-b .f+.f{padding-top:20px;border-top:1px solid var(--border)}
+.rail{display:none;flex:1;width:100%;border:0;background:var(--head);flex-direction:column;align-items:center;gap:10px;padding:14px 0;color:var(--ink-2);font-size:13px;font-weight:600}
+.rail:hover{background:var(--orange-page);color:var(--orange)}
+.rail .ms{font-size:20px;color:var(--orange)}
+.rail .vt{writing-mode:vertical-rl;letter-spacing:.02em}
+.rail .n{writing-mode:horizontal-tb;font-size:11px;font-weight:600;background:var(--orange-tint);color:var(--orange);border-radius:10px;padding:1px 7px}
+.vbody.closed .vdr-h,.vbody.closed .vdr-b{display:none}
+.vbody.closed .rail{display:flex}
+.vtabs{display:flex;gap:26px;padding:0 24px;border-bottom:1px solid var(--border);flex:none}
+.vtabs button{height:48px;border:0;background:none;padding:0;font-size:14px;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.vtabs button:hover{color:var(--orange)}
+.vtabs button.sel{color:var(--orange);font-weight:600;border-bottom-color:var(--orange)}
+.vb{flex:1;overflow:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+.vs{border:1px solid var(--border);border-radius:8px;scroll-margin-top:12px}
+.vs-h{height:48px;display:flex;align-items:center;padding:12px 16px;background:var(--head);border-radius:8px 8px 0 0;font-weight:600;font-size:14px;color:var(--ink-2)}
+.vs-b{padding:16px}
+.vs-sub{font-size:16px;font-weight:500;color:var(--ink-2);margin:4px 0 14px}
+.vs-sep{height:1px;background:var(--border);margin:18px 0}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.kv2.c3{grid-template-columns:repeat(3,1fr)}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f .l{font-size:12px;color:var(--ink-3)}
+.f .v{font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;word-break:break-word}
+.f .v a{color:var(--ink);text-decoration:none}
+.f .v a.lnk{color:var(--blue)}
+.f .v a:hover{color:var(--orange)}
+.f .np{color:var(--muted);font-style:italic}
+.cp{border:0;background:none;padding:2px;border-radius:4px;color:var(--muted);display:inline-flex}
+.cp:hover{color:var(--orange);background:var(--orange-page)}
+.cp .ms{font-size:16px}
+.chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:5px;background:var(--orange-tint);color:var(--orange);font-size:13px}
+.svcl{display:flex;flex-wrap:wrap;gap:10px}
+.svcl>span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--border);font-size:14px;color:var(--ink-2)}
+.svcl>span.on{border-color:var(--orange-3);background:var(--orange-page);color:var(--ink)}
+.svcl>span .ms{font-size:18px}
+.svcl>span.on .ms{color:var(--orange)}
+.svcl>span.off{color:var(--muted)}
+.mask{font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em}
+.reveal{border:0;background:none;color:var(--orange);font-size:13px;padding:0 4px;display:inline-flex;align-items:center;gap:3px}
+.logo-box{border:1px dashed #cdd0d7;border-radius:6px;height:150px;display:flex;align-items:center;justify-content:center}
+.btabs{display:flex;gap:16px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.btabs button{height:36px;border:0;background:none;padding:0;font-size:13px;white-space:nowrap;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.btabs button.sel{color:var(--orange);border-bottom-color:var(--orange)}
+.btabs button .n{font-size:12px;color:var(--ink-3);margin-left:4px}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.thumbs button{border:0;padding:0;border-radius:6px;overflow:hidden;aspect-ratio:16/11;position:relative;background:#000;cursor:zoom-in}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs .more{position:absolute;inset:0;background:rgba(0,0,0,.55);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}
+.thumbs .more b{font-size:22px;font-weight:600}
+.thumbs .first{position:absolute;left:6px;top:6px;background:var(--orange);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px}
+.noimg{border:1px dashed #cdd0d7;border-radius:6px;padding:28px;text-align:center;color:var(--muted);font-size:13px}
+.txt{font-size:14px;color:var(--ink);line-height:1.55;white-space:pre-line}
+.vf{display:flex;align-items:center;gap:12px;padding:14px 24px;border-top:1px solid var(--border)}
+.vf .meta{flex:1;font-size:12px;color:var(--ink-3)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:95;padding:40px}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:6px}
+.lb .x{position:absolute;top:16px;right:16px;color:#fff;background:rgba(255,255,255,.12);border:0;width:40px;height:40px;border-radius:50%}
+.lb .cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:13px}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.kv2,.kv2.c3{grid-template-columns:1fr}.vtabs{overflow-x:auto}}
+@media (max-width:1100px){.vbody,.vbody.closed{grid-template-columns:minmax(0,1fr) 48px}.vbody:not(.closed) .vdr{position:absolute;right:0;top:0;bottom:0;width:min(400px,100%);box-shadow:-8px 0 24px rgba(0,0,0,.14);z-index:3;animation:dr .2s ease}}
+@keyframes dr{from{transform:translateX(24px);opacity:.4}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div><p class="grp-label">Core Management</p><div class="items">
+        <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+        <div><button class="mi open" id="navToggle"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+          <div class="sub" id="navSub"><a href="partner-view.html" class="sel">Partner List</a><a href="offers.html">Offers</a><a href="index.html#tables">Table Booking</a></div></div>
+        <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+      </div></div>
+      <div><p class="grp-label">System</p><div class="items">
+        <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+      </div></div>
+      <div><p class="grp-label">System</p><div class="items">
+        <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+      </div></div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava photo" aria-hidden="true"></div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><span class="crumb">Partner</span><span class="ms sm crumb-sep">chevron_right</span><h1>Partner List</h1></div>
+      <div class="acts"><a class="btn btn-primary" href="add-partner.html">Add Partner</a></div>
+    </div>
+    <main class="content">
+      <section class="card">
+        <div class="segtabs" id="segtabs"></div>
+        <div class="tbar">
+          <select class="sel40 show" aria-label="Rows per page"><option>Show 50</option><option>Show 25</option><option>Show 10</option></select>
+          <span class="grow"></span>
+          <div class="pop"><button class="pbtn" onclick="tog(this)">City <span class="ms sm">expand_more</span></button>
+            <div class="panel"><label><input type="checkbox" class="cb" checked> All cities</label><label><input type="checkbox" class="cb"> Glasgow</label><label><input type="checkbox" class="cb"> Edinburgh</label><div class="pf"><button class="btn btn-sec2" onclick="tog(this.closest('.pop').firstElementChild)">Cancel</button><button class="btn btn-primary" onclick="tog(this.closest('.pop').firstElementChild)">Apply</button></div></div></div>
+          <div class="pop"><button class="pbtn" onclick="tog(this)">Service <span class="ms sm">expand_more</span></button>
+            <div class="panel"><label><input type="checkbox" class="cb" checked> All Service types</label><label><input type="checkbox" class="cb"> Delivery</label><label><input type="checkbox" class="cb"> Collection</label><label><input type="checkbox" class="cb"> Take Away</label><label><input type="checkbox" class="cb"> Dine In</label><div class="pf"><button class="btn btn-sec2" onclick="tog(this.closest('.pop').firstElementChild)">Cancel</button><button class="btn btn-primary" onclick="tog(this.closest('.pop').firstElementChild)">Apply</button></div></div></div>
+          <div class="srch"><input id="q" placeholder="Search" oninput="renderList()" aria-label="Search partners"><button aria-label="Search"><span class="ms">search</span></button></div>
+        </div>
+        <div class="pl"><table>
+          <thead><tr><th>ID</th><th>Restaurant Name</th><th>URL</th><th>Contact</th><th>Post Code</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============ VIEW PARTNER POPUP ============ -->
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-labelledby="vmTitle"><div class="vbox" id="vbox"></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Image preview"><button class="x" aria-label="Close preview" onclick="closeLb()"><span class="ms">close</span></button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ---------- Data: list values exactly as in your design; detail values = what was entered on Add Partner ---------- */
+const BASE={address:'',city:'Glasgow',postcode:'G51 1BE',country:'United Kingdom',landline1:'0798765432',mobile1:'',email1:'',landline2:'',mobile2:'',email2:'',account:'',sort:'',
+  fees:{deliveryCharge:2.50,minCash:10.00,minOrderFee:2.50,minDeliveryFee:2.00,serviceCharge:2.50,carryBag:0.10,onlineFee:2.50},biz:{vat:20,commission:10,deviceCost:2.50,installs:0,minFee:2.50},
+  banners:{home:4,menu:2,offer:0},about:'',contactUs:'',maps:'',created:'12 Mar 2024',updated:'2 days ago',updatedBy:'Steve Harrington'};
+const P=[
+ {id:2601,name:'Chilli Cottage',url:'chillicottage.com',status:'active',cuisine:['Indian','Italian','Turkish'],address:'404-408 Paisley Road West',mobile1:'07544021175',email1:'owner@chillicottage.com',account:'31926819',sort:'20-45-77',svc:{delivery:1,collection:1,takeaway:1,dinein:0,online:1},banners:{home:9,menu:3,offer:1},about:'Family-run Indian & Turkish kitchen on Paisley Road West since 2009. Known for our tandoori mixed grill and homemade naan.',contactUs:'Call us 4pm – 11pm, 7 days.\nFor large orders please give 24 hours notice.',maps:'https://maps.app.goo.gl/chillicottage',created:'14 Jan 2022'},
+ {id:2602,name:'Local Shop',url:'localshop.com',status:'active',cuisine:['Convenience'],address:'4 Townhead Street',email1:'hello@localshop.com',svc:{delivery:1,collection:1,takeaway:0,dinein:0,online:1},banners:{home:2,menu:0,offer:0},fees:{...BASE.fees,serviceCharge:0,onlineFee:0.45},created:'3 Feb 2022'},
+ {id:2603,name:'Desi Handi',url:'desihand.com',status:'active',cuisine:['Indian','Pakistani'],address:'15 Govan Road',mobile1:'07700900123',email1:'desihandi@gmail.com',landline2:'0141 419 0337',account:'55123498',sort:'83-91-46',svc:{delivery:1,collection:1,takeaway:1,dinein:1,online:1},banners:{home:5,menu:2,offer:2},about:'Slow-cooked handi curries in clay pots.',maps:'https://maps.app.goo.gl/desihandi'},
+ {id:2604,name:'China Wok',url:'chinawork.com',status:'active',cuisine:['Chinese'],address:'21 Dalry Road',email1:'orders@chinawok.co.uk',svc:{delivery:1,collection:1,takeaway:1,dinein:0,online:1}},
+ {id:2605,name:'Tartan Fish and Chips',url:'tranfish.com',status:'waiting',cuisine:['Fish & Chips'],address:'420 Paisley Road West',email1:'tartanfish@outlook.com',svc:{delivery:0,collection:1,takeaway:1,dinein:0,online:1},banners:{home:0,menu:0,offer:0},biz:{...BASE.biz,installs:1},created:'21 Nov 2026',updated:'4 days ago'},
+ {id:2606,name:'Chunks Steak Box',url:'chunkbox.com',status:'active',cuisine:['Steak','Burgers'],address:'88 Copland Road',mobile1:'07459939240',email1:'chunks@steakbox.co.uk',account:'10443321',sort:'40-11-62',svc:{delivery:1,collection:1,takeaway:1,dinein:0,online:1}},
+ {id:2607,name:'Milanos',url:'milanos.com',status:'active',cuisine:['Pizza','Italian'],address:'12 Glebe Street',email1:'info@milanos.com',email2:'accounts@milanos.com',mobile2:'07413708182',svc:{delivery:1,collection:1,takeaway:1,dinein:1,online:1},banners:{home:6,menu:4,offer:3},about:'Stone-baked pizza and fresh pasta.',maps:'https://maps.app.goo.gl/milanos'},
+ {id:2608,name:'Mr Basrai Edinburgh',url:'basrai.com',status:'deactivated',cuisine:['Indian'],address:'7 Dalry Road',email1:'mrbasrai@gmail.com',svc:{delivery:1,collection:1,takeaway:0,dinein:1,online:0},banners:{home:1,menu:0,offer:0},updated:'3 months ago'},
+ {id:2609,name:'Chillies',url:'chillies.com',status:'active',cuisine:['Indian'],address:'2 Ibrox Street',email1:'chillies@gmail.com',svc:{delivery:1,collection:1,takeaway:1,dinein:0,online:1}},
+ {id:2610,name:'Marinis',url:'marinis.com',status:'active',cuisine:['Italian'],address:'30 Brand Street',email1:'marinis@marinis.com',account:'72018833',sort:'16-00-15',svc:{delivery:1,collection:0,takeaway:1,dinein:1,online:1},fees:{...BASE.fees,deliveryCharge:3.00}},
+].map(p=>({...BASE,...p,fees:{...BASE.fees,...(p.fees||{})},biz:{...BASE.biz,...(p.biz||{})},banners:{...BASE.banners,...(p.banners||{})}}));
+const STATUS={active:'Active',waiting:'Waiting',development:'Development',deactivated:'De-activated'};
+const SVC=[['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
+const TABS=[['all','All Partners',80,''],['active','Active',40,'toggle_on'],['development','Development',12,'construction'],['waiting','Waiting',12,'hourglass_empty'],['deactivated','De-activated',12,'notifications_off']];
+let tab='all', cur=null, revealed=false, btab='home';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>'£'+Number(v).toFixed(2);
+const logo=(px,font)=>`<span class="bb" style="width:${px}px;height:${px}px"><img src="assets/bb-frame.png" alt=""><i style="font-size:${font}px">BEER<b>&amp;</b>BATTER</i></span>`;
+
+/* ---------- List (your design) ---------- */
+function renderTabs(){ $('#segtabs').innerHTML=TABS.map(([k,l,n,i])=>`<button class="${tab===k?'sel':''}" onclick="tab='${k}';renderTabs();renderList()">${i?`<span class="ms">${i}</span>`:''}${l} <span class="c">(${n})</span></button>`).join(''); }
+function visible(){ const q=$('#q').value.toLowerCase(); return P.filter(p=>(tab==='all'||p.status===tab)&&(!q||(p.name+p.id+p.url).toLowerCase().includes(q))); }
+function renderList(){ $('#rows').innerHTML=visible().map(p=>`<tr>
+  <td>#${p.id}</td>
+  <td><div class="rn">${logo(44,4)}${esc(p.name)}</div></td>
+  <td><a class="url" href="https://${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}</a></td>
+  <td>${esc(p.landline1)}</td>
+  <td>${esc(p.postcode)}<div class="svc4">${SVC.slice(0,4).map(([k,i,l])=>`<span class="${p.svc[k]?'':'off'}" title="${l}: ${p.svc[k]?'Yes':'No'}"><span class="ms">${i}</span></span>`).join('')}</div></td>
+  <td><span class="stag ${p.status}">${STATUS[p.status]}</span></td>
+  <td><div style="display:flex;gap:10px"><button class="ib" aria-label="View ${esc(p.name)}" title="View details" onclick="openView(${p.id},this)"><span class="ms">visibility</span></button><a class="ib" href="add-partner.html" aria-label="Edit ${esc(p.name)}" title="Edit"><span class="ms">edit</span></a></div></td></tr>`).join('') || `<tr><td colspan="7" style="text-align:center;color:var(--muted);height:120px">No partners in this tab</td></tr>`; }
+function tog(b){ const p=b.nextElementSibling; const was=p.classList.contains('show'); $$('.pop .panel').forEach(x=>x.classList.remove('show')); $$('.pbtn').forEach(x=>x.classList.remove('on')); if(!was){ p.classList.add('show'); b.classList.add('on'); } }
+document.addEventListener('click',e=>{ if(!e.target.closest('.pop')){ $$('.pop .panel').forEach(x=>x.classList.remove('show')); $$('.pbtn').forEach(x=>x.classList.remove('on')); } });
+
+/* ---------- View popup ---------- */
+let lastFocus=null;
+function openView(id,btn){ lastFocus=btn||lastFocus; cur=id; revealed=false; btab='home'; renderView(); $('#vm').classList.add('show'); document.body.style.overflow='hidden'; setTimeout(()=>$('#vmClose').focus(),30); }
+function closeView(){ $('#vm').classList.remove('show'); document.body.style.overflow=''; cur=null; lastFocus&&lastFocus.focus(); }
+function step(d){ const l=visible(); const i=l.findIndex(p=>p.id===cur); const n=l[i+d]; if(n){ cur=n.id; revealed=false; btab='home'; renderView(); } }
+const val=(v,fmt)=>v===''||v==null?'<span class="np">Not provided</span>':(fmt?fmt(v):esc(v));
+const tel=v=>v?`<a href="tel:${esc(v.replace(/\s/g,''))}">${esc(v)}</a><button class="cp" title="Copy" aria-label="Copy ${esc(v)}" onclick="copy('${esc(v)}')"><span class="ms">content_copy</span></button>`:val('');
+const mail=v=>v?`<a href="mailto:${esc(v)}">${esc(v)}</a><button class="cp" title="Copy" aria-label="Copy ${esc(v)}" onclick="copy('${esc(v)}')"><span class="ms">content_copy</span></button>`:val('');
+const F=(l,v)=>`<div class="f"><span class="l">${l}</span><span class="v">${v}</span></div>`;
+function renderView(){
+  const p=P.find(x=>x.id===cur); const l=visible(); const idx=l.findIndex(x=>x.id===cur);
+  $('#vbox').innerHTML=`
+  <div class="vh">
+    ${logo(64,6)}
+    <div class="who2"><h2 id="vmTitle">${esc(p.name)} <span class="stag ${p.status}">${STATUS[p.status]}</span></h2>
+      <div class="meta"><span>#${p.id}</span><span><span class="ms">restaurant_menu</span>${esc(p.cuisine.join(', '))}</span><span><span class="ms">location_on</span>${esc(p.city)}, ${esc(p.postcode)}</span><a class="url" style="color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:3px" href="https://${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}<span class="ms" style="font-size:14px">open_in_new</span></a></div></div>
+    <div class="nav"><button class="btn btn-sm btn-icon" onclick="step(-1)" ${idx<=0?'disabled':''} aria-label="Previous partner" title="Previous (←)"><span class="ms">chevron_left</span></button>${idx+1} of ${l.length}<button class="btn btn-sm btn-icon" onclick="step(1)" ${idx>=l.length-1?'disabled':''} aria-label="Next partner" title="Next (→)"><span class="ms">chevron_right</span></button></div>
+    <button class="xbtn" id="vmClose" onclick="closeView()" aria-label="Close" style="width:32px;height:32px"><span class="ms">close</span></button>
+  </div>
+  <div class="facts">
+    <div><div class="k">Services</div><div class="icons">${SVC.map(([k,i,l])=>`<span class="${p.svc[k]?'':'off'}" title="${l}: ${p.svc[k]?'Yes':'No'}"><span class="ms">${i}</span></span>`).join('')}</div></div>
+    <div><div class="k">Commission</div><div class="v">${p.biz.commission}%</div></div>
+    <div><div class="k">Delivery charge</div><div class="v">${p.svc.delivery?money(p.fees.deliveryCharge):'<span style="color:var(--muted);font-weight:400;font-size:14px">No delivery</span>'}</div></div>
+    <div><div class="k">Partner since</div><div class="v">${esc(p.created)}</div></div>
+  </div>
+  <div class="vbody ${drOpen?'':'closed'}" id="vbody"><div class="vmain">
+  <div class="vtabs" role="tablist">${[['s1','Restaurant Details'],['s2','Contact Info'],['s3','Business & Pricing']].map(([k,t],i)=>`<button class="${i===0?'sel':''}" data-t="${k}" onclick="jump('${k}')">${t}</button>`).join('')}</div>
+  <div class="vb" id="vb">
+    <section class="vs" id="s1"><div class="vs-h">Restaurant Details</div><div class="vs-b">
+      <div class="kv2">
+        ${F('Restaurant Name',esc(p.name))}${F('Address',val(p.address))}
+        ${F('Restaurant Type / Cuisine',p.cuisine.map(c=>`<span class="chip">${esc(c)}</span>`).join(''))}${F('Postcode',val(p.postcode))}
+        ${F('City',val(p.city))}${F('Website URL',p.url?`<a class="lnk" href="https://${esc(p.url)}" target="_blank" rel="noopener">https://${esc(p.url)}</a><span class="ms" style="font-size:15px;color:var(--blue)">open_in_new</span>`:val(''))}
+        ${F('Country',val(p.country))}${F('Status',`<span class="stag ${p.status}">${STATUS[p.status]}</span>`)}
+      </div>
+      <div class="vs-sep"></div><p class="vs-sub">Service Available</p>
+      <div class="svcl">${SVC.map(([k,i,l])=>`<span class="${p.svc[k]?'on':'off'}"><span class="ms">${p.svc[k]?'check_circle':'remove'}</span>${l}</span>`).join('')}</div>
+    </div></section>
+
+    <section class="vs" id="s2"><div class="vs-h">Contact Info</div><div class="vs-b">
+      <p class="vs-sub">Contact Details</p>
+      <div class="kv2 c3">${F('Landline 1',tel(p.landline1))}${F('Mobile 1',tel(p.mobile1))}${F('Email 1',mail(p.email1))}${F('Landline 2',tel(p.landline2))}${F('Mobile 2',tel(p.mobile2))}${F('Email 2',mail(p.email2))}</div>
+      <div class="vs-sep"></div><p class="vs-sub">Banking Details</p>
+      <div class="kv2">${F('Bank Account Number',p.account?`<span class="mask">${revealed?esc(p.account):'•••• '+esc(p.account.slice(-4))}</span><button class="reveal" onclick="revealed=!revealed;renderKeep()"><span class="ms" style="font-size:16px">${revealed?'visibility_off':'visibility'}</span>${revealed?'Hide':'Show'}</button>`:val(''))}${F('Sort Code',p.sort?`<span class="mask">${revealed?esc(p.sort):'••-••-'+esc(p.sort.slice(-2))}</span>`:val(''))}</div>
+    </div></section>
+
+    <section class="vs" id="s3"><div class="vs-h">Business &amp; Pricing</div><div class="vs-b">
+      <p class="vs-sub">Ordering &amp; Fee</p>
+      <div class="kv2">${F('Delivery Charge (£)',money(p.fees.deliveryCharge))}${F('Minimum Cash Order (£)',money(p.fees.minCash))}${F('Minimum Order Fee (£)',money(p.fees.minOrderFee))}${F('Minimum Delivery Fee (£)',money(p.fees.minDeliveryFee))}${F('Service Charge (£)',money(p.fees.serviceCharge))}${F('Carry Bag Fee (£)',money(p.fees.carryBag))}${F('Online Order Fee (£)',money(p.fees.onlineFee))}</div>
+      <div class="vs-sep"></div><p class="vs-sub">Business Settings</p>
+      <div class="kv2">${F('VAT (%)',p.biz.vat+'%')}${F('Commission (%)',p.biz.commission+'%')}${F('Device Cost (£)',money(p.biz.deviceCost))}${F('Installations Pending',p.biz.installs)}${F('Min Fee (£)',money(p.biz.minFee))}</div>
+    </div></section>
+
+  </div></div>
+  <aside class="vdr" aria-label="Branding & Review">
+    <div class="vdr-h"><span class="ms lead">palette</span><span class="grow">Branding &amp; Review</span><button class="xbtn" onclick="setDrawer(false)" aria-label="Collapse Branding &amp; Review" title="Collapse" style="width:32px;height:32px"><span class="ms">right_panel_close</span></button></div>
+    <div class="vdr-b" id="vdrb">${drawerHTML(p)}</div>
+    <button class="rail" onclick="setDrawer(true)" aria-label="Open Branding &amp; Review"><span class="ms">right_panel_open</span><span class="vt">Branding &amp; Review</span><span class="n">${p.banners.home+p.banners.menu+p.banners.offer}</span></button>
+  </aside></div>
+  <div class="vf"><span class="meta">Created ${esc(p.created)} · Last updated ${esc(p.updated)} by ${esc(p.updatedBy)}</span>
+    <button class="btn btn-sec2" onclick="closeView()">Close</button><a class="btn btn-primary" href="add-partner.html"><span class="ms">edit</span>Edit Partner</a></div>`;
+  $('#vb').addEventListener('scroll',spy);
+}
+function drawerHTML(p){
+  const n=p.banners[btab];
+  return `<div class="f"><span class="l">Restaurant Logo</span><div class="logo-box">${logo(110,10)}</div></div>
+    <div class="f"><span class="l">Banners</span><div class="btabs" role="tablist">${[['home','Home'],['menu','Menu'],['offer','Offer']].map(([k,t])=>`<button class="${btab===k?'sel':''}" onclick="btab='${k}';renderDrawer()">${t} Banners<span class="n">${p.banners[k]}</span></button>`).join('')}</div>
+      ${n?`<div class="thumbs">${Array.from({length:Math.min(n,4)}).map((_,i)=>`<button onclick="openLb('${esc(p.name)} — ${btab} banner ${i+1} of ${n}')" aria-label="View banner ${i+1}"><img src="assets/banner.jpg" alt="">${i===0?'<span class="first">Shown first</span>':''}${i===3&&n>4?`<span class="more"><b>+${n-3}</b>More Images</span>`:''}</button>`).join('')}</div>`
+        :`<div class="noimg"><span class="ms" style="display:block;margin:0 auto 6px;font-size:28px">hide_image</span>No ${btab} banners uploaded</div>`}</div>
+    ${F('About Us',p.about?`<span class="txt">${esc(p.about)}</span>`:val(''))}
+    ${F('Contact Us',p.contactUs?`<span class="txt">${esc(p.contactUs)}</span>`:val(''))}
+    ${F('Google Maps URL',p.maps?`<a class="lnk" href="${esc(p.maps)}" target="_blank" rel="noopener">Open in Google Maps</a><span class="ms" style="font-size:15px;color:var(--blue)">open_in_new</span>`:val(''))}`;
+}
+function renderDrawer(){ const d=$('#vdrb'), t=d.scrollTop; d.innerHTML=drawerHTML(P.find(x=>x.id===cur)); d.scrollTop=t; }
+let drOpen=(()=>{ try{ const v=localStorage.getItem('dgViewDrawer'); if(v!==null) return v==='1'; }catch(e){} return matchMedia('(min-width:1101px)').matches; })();
+function setDrawer(o){ drOpen=o; $('#vbody').classList.toggle('closed',!o); try{ localStorage.setItem('dgViewDrawer',o?'1':'0'); }catch(e){} const f=o?$('.vdr-h .xbtn'):$('.rail'); f&&f.focus(); }
+function renderKeep(){ const s=$('#vb').scrollTop; renderView(); const b=$('#vb'); b.style.scrollBehavior='auto'; b.scrollTop=s; b.style.scrollBehavior=''; spy(); }
+function jump(k){ const b=$('#vb'), el=$('#'+k); b.scrollTop = el.offsetTop - b.offsetTop - 4; setSel(k); }
+function setSel(k){ $$('.vtabs button').forEach(x=>x.classList.toggle('sel',x.dataset.t===k)); }
+function spy(){ const b=$('#vb'); let curS='s1'; ['s1','s2','s3'].forEach(k=>{ if($('#'+k).offsetTop - b.offsetTop - 40 <= b.scrollTop) curS=k; }); if(b.scrollTop+b.clientHeight>=b.scrollHeight-4) curS='s3'; setSel(curS); }
+function openLb(cap){ $('#lbImg').src='assets/banner.jpg'; $('#lbCap').textContent=cap; $('#lb').classList.add('show'); }
+function closeLb(){ $('#lb').classList.remove('show'); }
+$('#vm').addEventListener('click',e=>{ if(e.target.id==='vm') closeView(); });
+$('#lb').addEventListener('click',e=>{ if(e.target.id==='lb') closeLb(); });
+document.addEventListener('keydown',e=>{
+  if($('#lb').classList.contains('show')){ if(e.key==='Escape') closeLb(); return; }
+  if(!$('#vm').classList.contains('show')) return;
+  if(e.key==='Escape'){ if(drOpen&&matchMedia('(max-width:1100px)').matches){ setDrawer(false); return; } closeView(); }
+  if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1);
+  if(e.key==='Tab'){ const f=[...$('#vbox').querySelectorAll('button:not([disabled]),a[href]')]; if(!f.length) return; if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
+});
+function copy(t){ navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}); const el=document.createElement('div'); el.className='toast'; el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">Copied ${esc(t)}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),2200); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ $('#navToggle').classList.toggle('open'); $('#navSub').classList.toggle('hide'); };
+renderTabs(); renderList();
+</script>
+</body>
+</html>

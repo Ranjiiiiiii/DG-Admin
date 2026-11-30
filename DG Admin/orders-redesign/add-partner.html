@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Partner · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* Steper (4 steps) — from the .fig */
+.wiz{background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;flex-direction:column}
+.steps{display:flex;padding:20px 20px 0}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;border:0;background:none;padding:0 4px 18px;cursor:default}
+.st::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:2px;background:#e0e0e7}
+.st:first-child::before{display:none}
+.st.done::before,.st.cur::before{background:var(--orange)}
+.st .ind{width:24px;height:24px;border-radius:50%;border:2px solid #e0e0e7;background:#fff;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#898f8f}
+.st.cur .ind{border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 4px var(--orange-tint)}
+.st.done .ind{background:var(--orange);border-color:var(--orange);color:#fff}
+.st.err .ind{border-color:var(--red);color:var(--red)}
+.st .lb{font-size:13px;color:#898f8f}
+.st.cur .lb{color:var(--orange);font-weight:600}.st.done .lb{color:var(--ink-2)}
+.st.done,.st.reach{cursor:pointer}
+.st.done:hover .lb,.st.reach:hover .lb{color:var(--orange)}
+.pane{padding:24px 20px 8px;border-top:1px solid var(--border)}
+.pane h3{margin:0 0 4px;font-size:16px;font-weight:500;color:var(--ink-2)}
+.pane .lead{margin:0 0 20px;color:var(--ink-3);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>label,.fld>.lab{font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:4px}
+.fld .req{color:var(--red)}
+.fld .opt{color:var(--ink-3);font-size:12px}
+.fld .hint{font-size:12px;color:var(--ink-3)}
+.fld .msg{font-size:12px;color:var(--red);display:none;align-items:center;gap:4px}
+.fld.bad .msg{display:flex}
+.fld.bad .box,.fld.bad .inp{border-color:var(--red)!important}
+.box{display:flex;align-items:center;height:40px;border:1px solid var(--border);border-radius:5px;background:#fff;padding:0 11px;gap:8px}
+.box:focus-within{border-color:var(--orange)}
+.box input{border:0;outline:0;flex:1;min-width:0;font-size:14px;background:none;height:100%}
+.box .pre,.box .suf{color:var(--ink-3);font-size:14px}
+.inp::placeholder,.box input::placeholder,textarea::placeholder{color:#bfbfbf}
+.ok-ic{color:#48cb45;font-size:18px;display:none}.fld.good .ok-ic{display:inline-block}
+.seg2{display:flex;background:#fafafa;border:1px solid var(--border);border-radius:5px;padding:2px;height:40px}
+.seg2 button{flex:1;border:0;background:none;border-radius:3px;font-weight:600;color:var(--ink);font-size:14px}
+.seg2 button.sel{background:var(--orange);color:#fff;box-shadow:0 1px 1px rgba(0,0,0,.04),0 1px 8px rgba(0,0,0,.12)}
+.tagsel{min-height:40px;height:auto;flex-wrap:wrap;padding:5px 8px;cursor:text;position:relative}
+.tagsel .tt{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 6px 0 10px;border-radius:5px;background:var(--orange-tint);color:var(--orange);font-size:13px}
+.tagsel .tt button{border:0;background:none;color:inherit;padding:0;display:flex}
+.tagsel input{min-width:120px;height:28px}
+.cmenu{position:absolute;left:-1px;right:-1px;top:calc(100% + 4px);background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:20;padding:6px;display:none;max-height:220px;overflow:auto}
+.cmenu.show{display:block}
+.cmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:4px;font-size:14px;color:var(--ink-2)}
+.cmenu button:hover,.cmenu button.hl{background:var(--orange-page)}
+.svcs{display:flex;flex-wrap:wrap;gap:12px}
+.svc{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:14px;color:var(--ink-2);min-width:150px}
+.svc:has(input:checked){border-color:var(--orange);background:var(--orange-page);color:var(--ink)}
+.svc .ms{font-size:20px;color:var(--ink-3)}.svc:has(input:checked) .ms{color:var(--orange)}
+.sep{height:1px;background:var(--border);margin:24px 0}
+.subh{font-size:16px;font-weight:500;color:var(--ink-2);margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.subh .opt{font-size:12px;font-weight:400;color:var(--ink-3)}
+.dup{display:none;margin-top:16px}.dup.show{display:flex}
+.foot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--border);border-radius:0 0 8px 8px;padding:14px 20px;display:flex;align-items:center;gap:10px;z-index:5}
+.foot .grow{flex:1}
+.saved{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:4px}
+.addr-list{display:none;flex-direction:column;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:6px}
+.addr-list.show{display:flex}
+.addr-list button{border:0;border-top:1px solid var(--border);background:#fff;text-align:left;padding:9px 12px;font-size:13px;color:var(--ink-2)}
+.addr-list button:first-child{border-top:0}
+.addr-list button:hover{background:var(--orange-page)}
+/* uploads (Fields / Upload box) */
+.up{border:1px dashed #cdd0d7;border-radius:5px;background:#fff;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer;position:relative;min-height:150px;justify-content:center}
+.up:hover,.up.drag{border-color:var(--orange);background:var(--orange-page)}
+.up .circ{width:40px;height:40px;border-radius:26px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.up .t1{font-size:14px;color:var(--ink-2)}.up .t1 b{color:var(--orange);font-weight:500}
+.up .t2{font-size:12px;color:var(--ink-3)}
+.up img{max-width:100%;max-height:120px;border-radius:6px;object-fit:cover}
+.up .rm{position:absolute;top:8px;right:8px;display:none}
+.up.has .rm{display:flex}
+.up input{display:none}
+.ugrid{display:grid;grid-template-columns:240px 1fr 1fr;gap:20px}
+/* review */
+.rv{border:1px solid var(--border);border-radius:8px;margin-bottom:14px}
+.rv-h{height:48px;display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--head);border-radius:8px 8px 0 0;font-weight:600;color:var(--ink-2)}
+.rv-h .grow{flex:1}
+.rv-b{padding:14px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
+.rv-b .kv .v{word-break:break-word}
+.missing{color:var(--red)}
+.empty-v{color:var(--muted)}
+/* success */
+.done-card{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.done-card .big{width:72px;height:72px;border-radius:50%;background:#edfff1;color:var(--green);display:flex;align-items:center;justify-content:center}
+.done-card .big .ms{font-size:40px}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;width:100%;max-width:760px;text-align:left}
+.next a{display:flex;gap:10px;padding:14px;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--ink-2);font-size:13px}
+.next a:hover{border-color:var(--orange-3)}
+.next a .ms{color:var(--orange)}
+.next a b{display:block;color:var(--ink);font-weight:500;font-size:14px;margin-bottom:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 16px 16px}
+.cmp div{padding:8px 12px;border-top:1px solid var(--border)}
+.cmp div:nth-child(-n+2){border-top:0;background:var(--head);font-weight:600;color:var(--ink-2)}
+.cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
+@media (max-width:900px){.grid,.ugrid{grid-template-columns:1fr}.rv-b{grid-template-columns:1fr 1fr}.next{grid-template-columns:1fr}.st .lb{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html" class="sel">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
+              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="#" onclick="toast('Opens Cuisines');return false">Cuisines</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot" style="position:static;background:none;border:0;padding:0 14px 14px;display:block"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="partners.html" onclick="return leave(event)">Partner</a><span class="ms sm crumb-sep">chevron_right</span><h1>Add Partner</h1><span class="ttag orange" id="draftTag" style="display:none">Draft</span></div>
+      <div class="acts"><button class="btn btn-sec2" onclick="leave()">Cancel</button><button class="btn btn-sec" onclick="saveDraft(true)"><span class="ms">save</span>Save draft</button></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the current screen</button>
+<div class="notes" id="notes">
+  <h4><span>Current Add Partner → redesign</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Today</div><div>Redesign</div>
+    <div>One long form, 11 fields, then the rest is scattered across Partner Profile, Delivery Charge, Service Charges…</div><div>4 steps from your Figma: Restaurant Details → Contact Info → Business &amp; Pricing → Branding &amp; Review</div>
+    <div>Partner Type is free text</div><div>Cuisine picker with tags (consistent, filterable later)</div>
+    <div>"State" field (US)</div><div>"County / region", optional</div>
+    <div>"Take Away" is a multi-select list (Ctrl+click)</div><div>Service Available checkboxes; Delivery reveals its charge field</div>
+    <div>Status defaults to <b>Active</b></div><div>Defaults to <b>Development</b> so half-set-up partners stay hidden</div>
+    <div>No validation (live data has "scdf", "Bb55BP")</div><div>UK postcode / phone / email / URL checks, inline, as you type</div>
+    <div>No duplicate check</div><div>Warns if the name or phone already exists</div>
+    <div>Submit and hope</div><div>Review screen, then "what next" links (menu, hours, go-live checklist)</div>
+    <div>Lose everything on refresh</div><div>Autosaved draft + "Save draft"; warns before leaving</div>
+  </div>
+</div>
+
+<script>
+/* ===== Reference data ===== */
+const EXISTING=[['Chilli Cottage','07544021175','G51 1BE',1],['Local Shop','07377777619','KA18 2AY',2],['Desi Handi','01414190337','G51 2UE',3],['China Wok','01316293600','EH11 1AF',4],['Tartan Fish and Chips','01413289419','G51 1BG',5],['Milanos','01413708182','PA4 8XU',7],['Mr Basrai Edinburgh','01316293400','EH11 1AF',8],['Multan Tandoori','01294473400','KA20 3HF',12]];
+const CUISINES=['Indian','Italian','Chinese','Pizza','Turkish','Kebabs','Fish & Chips','Burgers','Steak','Thai','Nepalese','Pakistani','Middle Eastern','Desserts','Convenience','Diner'];
+const SVCS=[['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
+const STEPS=['Restaurant Details','Contact Info','Business & Pricing','Branding & Review'];
+const DEF={country:'United Kingdom',status:'development',cuisine:[],svc:{delivery:true,collection:true,takeaway:false,dinein:false,online:true},
+  deliveryCharge:'2.50',minOrder:'10.00',serviceCharge:'0.00',onlineFee:'0.45',minCash:'10.00',minDelivery:'0.00',carryBag:'0.10',vat:'20',deviceCost:'0.00',minFee:'0.00',commission:'10',installs:'1',
+  images:{}};
+const STORE='dgAddPartnerDraft';
+let F; try{ F = JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ F=null; }
+const restored = !!F; if(!F) F=JSON.parse(JSON.stringify(DEF));
+let step = F._step||0, maxStep = F._max||0, dirty=false, savedAt=F._savedAt||null, done=false;
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== Validators ===== */
+const V={
+  name:v=>v.trim().length>=2||'Enter the restaurant name',
+  cuisine:v=>v.length>0||'Pick at least one cuisine',
+  city:v=>v.trim().length>=2||'Enter the city',
+  postcode:v=>/^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i.test(v.trim())||'Enter a valid UK postcode, e.g. G51 1BE',
+  address:v=>v.trim().length>=5||'Enter the street address',
+  url:v=>!v.trim()||/^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.trim())||'Start with https:// — e.g. https://chillicottage.com',
+  landline1:v=>/^(\+44\s?|0)\d[\d\s]{8,12}$/.test(v.trim())||'Enter a UK number, e.g. 0141 419 0337',
+  phoneOpt:v=>!v.trim()||/^(\+44\s?|0)\d[\d\s]{8,12}$/.test(v.trim())||'Enter a UK number',
+  email1:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Enter a valid email',
+  emailOpt:v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Enter a valid email',
+  account:v=>!v.trim()||/^\d{8}$/.test(v.replace(/\s/g,''))||'Account numbers are 8 digits',
+  sort:v=>!v.trim()||/^\d{2}-?\d{2}-?\d{2}$/.test(v.trim())||'Sort codes look like 12-34-56',
+  money:v=>v===''||(/^\d+(\.\d{1,2})?$/.test(v)&&+v<1000)||'Enter an amount like 2.50',
+  pct:v=>v===''||(/^\d+(\.\d+)?$/.test(v)&&+v<=100)||'Enter 0–100',
+  int:v=>v===''||/^\d+$/.test(v)||'Whole number',
+  mapsUrl:v=>!v.trim()||/^https?:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(v.trim())||'Paste a Google Maps link',
+};
+const REQ={0:[['name','name'],['cuisine','cuisine'],['city','city'],['postcode','postcode'],['address','address'],['url','url']],1:[['landline1','landline1'],['email1','email1'],['mobile1','phoneOpt'],['landline2','phoneOpt'],['mobile2','phoneOpt'],['email2','emailOpt'],['account','account'],['sort','sort']],
+  2:[['deliveryCharge','money'],['minOrder','money'],['serviceCharge','money'],['onlineFee','money'],['minCash','money'],['minDelivery','money'],['carryBag','money'],['vat','pct'],['deviceCost','money'],['minFee','money'],['commission','pct'],['installs','int']],3:[['maps','mapsUrl']]};
+function check(key,rule){ const r=V[rule](F[key]??''); const el=$(`[data-f="${key}"]`); if(el){ el.classList.toggle('bad',r!==true); el.classList.toggle('good',r===true&&String(F[key]??'').trim()!==''&&rule!=='money'&&rule!=='pct'&&rule!=='int'); const m=el.querySelector('.msg span:last-child'); if(m&&r!==true) m.textContent=r; } return r===true; }
+function stepValid(s,show){ return (REQ[s]||[]).map(([k,r])=>{ if(!show){ return V[r](F[k]??'')===true; } return check(k,r); }).every(Boolean); }
+
+/* ===== Field builders ===== */
+const msg='<span class="msg"><span class="ms xs fill">error</span><span></span></span>';
+function inp(key,label,{req,opt,ph='',type='text',pre,suf,hint,full,rule,mode}={}){
+  return `<div class="fld ${full?'full':''}" data-f="${key}"><label for="f-${key}">${label}${req?' <span class="req">*</span>':''}${opt?' <span class="opt">(optional)</span>':''}<span class="ms ok-ic">check_circle</span></label>
+    <div class="box">${pre?`<span class="pre">${pre}</span>`:''}<input id="f-${key}" type="${type}" ${mode?`inputmode="${mode}"`:''} placeholder="${esc(ph)}" value="${esc(F[key]??'')}" oninput="upd('${key}',this.value,'${rule||''}')" onblur="${rule?`check('${key}','${rule}')`:''};blurFmt('${key}',this)">${suf?`<span class="suf">${suf}</span>`:''}</div>
+    ${hint?`<span class="hint">${hint}</span>`:''}${msg}</div>`; }
+function upd(k,v,rule){ F[k]=v; dirty=true; schedSave(); if(rule && $(`[data-f="${k}"]`).classList.contains('bad')) check(k,rule); if(k==='name'||k==='landline1'||k==='postcode') dupCheck(); }
+function blurFmt(k,el){ if(k==='postcode'&&F.postcode){ let v=F.postcode.toUpperCase().replace(/\s+/g,''); if(v.length>3) v=v.slice(0,-3)+' '+v.slice(-3); F.postcode=v; el.value=v; check('postcode','postcode'); }
+  if(k==='sort'&&F.sort){ const d=F.sort.replace(/\D/g,''); if(d.length===6){ F.sort=d.replace(/(\d{2})(\d{2})(\d{2})/,'$1-$2-$3'); el.value=F.sort; } }
+  if(['deliveryCharge','minOrder','serviceCharge','onlineFee','minCash','minDelivery','carryBag','deviceCost','minFee'].includes(k) && F[k]!=='' && !isNaN(+F[k])){ F[k]=(+F[k]).toFixed(2); el.value=F[k]; }
+  if(k==='url'&&F.url&&!/^https?:\/\//i.test(F.url)&&/\./.test(F.url)){ F.url='https://'+F.url.trim(); el.value=F.url; check('url','url'); } }
+
+/* ===== Steps ===== */
+function s0(){ return `<h3>Restaurant Details</h3><p class="lead">The basics customers will see. Fields marked <span style="color:var(--red)">*</span> are required.</p>
+  <div class="grid">
+    ${inp('name','Restaurant Name',{req:1,ph:'e.g. Chilli Cottage',rule:'name'})}
+    <div class="fld" data-f="cuisine"><span class="lab">Restaurant Type / Cuisine <span class="req">*</span></span>
+      <div class="box tagsel" onclick="$('#cuIn').focus()">${F.cuisine.map(c=>`<span class="tt">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}" onclick="event.stopPropagation();rmCu('${esc(c)}')"><span class="ms xs">close</span></button></span>`).join('')}
+        <input id="cuIn" placeholder="${F.cuisine.length?'Add another…':'Type or pick, e.g. Indian'}" onfocus="cuMenu()" oninput="cuMenu()" onkeydown="cuKey(event)" autocomplete="off" aria-label="Add cuisine">
+        <div class="cmenu" id="cuMenu"></div></div>
+      <span class="hint">Pick all that apply — used for customer search filters</span>${msg}</div>
+    ${inp('postcode','Postcode',{req:1,ph:'G51 1BE',rule:'postcode',hint:'We\'ll format it for you'})}
+    <div class="fld"><span class="lab">&nbsp;</span><button class="btn btn-sec" style="align-self:flex-start" onclick="lookup()"><span class="ms">search</span>Look up address</button><div class="addr-list" id="addrList"></div></div>
+    ${inp('address','Address',{req:1,ph:'Street and number',rule:'address',full:1})}
+    ${inp('city','City / Town',{req:1,ph:'e.g. Glasgow',rule:'city'})}
+    ${inp('county','County / Region',{opt:1,ph:'e.g. Lanarkshire'})}
+    <div class="fld"><label for="f-country">Country <span class="req">*</span></label><select class="inp" id="f-country" onchange="F.country=this.value;schedSave()">${['United Kingdom','Ireland'].map(c=>`<option ${F.country===c?'selected':''}>${c}</option>`).join('')}</select></div>
+    ${inp('url','Website URL',{opt:1,ph:'https://',rule:'url',type:'url'})}
+    <div class="fld full"><span class="lab">Status <span class="req">*</span></span>
+      <div class="seg2" role="radiogroup" aria-label="Status" style="max-width:520px">${[['development','Development'],['waiting','Waiting'],['active','Active']].map(([k,l])=>`<button type="button" role="radio" aria-checked="${F.status===k}" class="${F.status===k?'sel':''}" onclick="F.status='${k}';schedSave();render()">${l}</button>`).join('')}</div>
+      <span class="hint">${F.status==='active'?'<span style="color:#b99726"><span class="ms xs fill" style="vertical-align:-3px">warning</span> Active partners are visible to customers straight away. Only choose this if menu, hours and payments are ready.</span>':'Recommended: the partner stays hidden from customers until you make it Active from the go-live checklist.'}</span></div>
+  </div>
+  <div class="note dup" id="dupBox"><span class="ms">content_copy</span><div id="dupTx"></div></div>
+  <div class="sep"></div>
+  <p class="subh">Service Available</p>
+  <div class="svcs">${SVCS.map(([k,i,l])=>`<label class="svc"><input type="checkbox" class="cb" ${F.svc[k]?'checked':''} onchange="F.svc['${k}']=this.checked;schedSave();render()"><span class="ms">${i}</span>${l}</label>`).join('')}</div>
+  ${F.svc.delivery?`<div class="grid" style="margin-top:16px">${inp('deliveryCharge','Delivery Charge',{pre:'£',ph:'2.50',rule:'money',mode:'decimal',hint:'Flat fee. Set postcode / mileage rules later in Delivery & Charges.'})}</div>`:''}
+  ${!Object.values(F.svc).some(Boolean)?'<div class="note" style="margin-top:14px"><span class="ms">warning</span><div>Pick at least one service, or customers won\'t be able to order.</div></div>':''}`; }
+function s1(){ const two=F.showContact2||F.landline2||F.mobile2||F.email2; return `<h3>Contact Info</h3><p class="lead">How we and customers reach the restaurant.</p>
+  <p class="subh">Contact Details</p>
+  <div class="grid">
+    ${inp('landline1','Landline 1',{req:1,ph:'0141 419 0337',rule:'landline1',type:'tel',mode:'tel'})}
+    ${inp('mobile1','Mobile 1',{opt:1,ph:'07…',rule:'phoneOpt',type:'tel',mode:'tel'})}
+    ${inp('email1','Email 1',{req:1,ph:'owner@restaurant.co.uk',rule:'email1',type:'email',hint:'Order notifications and invoices go here'})}
+  </div>
+  ${two?`<div class="grid" style="margin-top:20px">${inp('landline2','Landline 2',{opt:1,rule:'phoneOpt',type:'tel',mode:'tel'})}${inp('mobile2','Mobile 2',{opt:1,rule:'phoneOpt',type:'tel',mode:'tel'})}${inp('email2','Email 2',{opt:1,rule:'emailOpt',type:'email'})}</div>`
+    :`<button class="btn btn-link" style="margin-top:12px;padding-left:0;color:var(--orange)" onclick="F.showContact2=true;render()"><span class="ms">add</span>Add a second contact</button>`}
+  <div class="sep"></div>
+  <p class="subh">Banking Details <span class="opt">(optional now — needed before go-live)</span></p>
+  <div class="grid">
+    ${inp('account','Bank Account Number',{ph:'8 digits',rule:'account',mode:'numeric'})}
+    ${inp('sort','Sort Code',{ph:'12-34-56',rule:'sort',mode:'numeric'})}
+  </div>
+  <div class="note" style="margin-top:14px;background:var(--head);border-color:var(--border);color:var(--ink-2)"><span class="ms" style="color:var(--ink-3)">lock</span><div>Bank details are only shown masked after saving (•••• 5678).</div></div>`; }
+function s2(){ return `<h3>Business &amp; Pricing</h3><p class="lead">Pre-filled with DeliveryGuru defaults — change only what's different for this partner.</p>
+  <p class="subh">Ordering &amp; Fee</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    ${F.svc.delivery?inp('deliveryCharge','Delivery Charge',{pre:'£',rule:'money',mode:'decimal'}):''}
+    ${inp('minOrder','Minimum Order Fee',{pre:'£',rule:'money',mode:'decimal'})}
+    ${inp('serviceCharge','Service Charge',{pre:'£',rule:'money',mode:'decimal'})}
+    ${inp('onlineFee','Online Order Fee',{pre:'£',rule:'money',mode:'decimal'})}
+    ${inp('minCash','Minimum Cash Order',{pre:'£',rule:'money',mode:'decimal'})}
+    ${F.svc.delivery?inp('minDelivery','Minimum Delivery Fee',{pre:'£',rule:'money',mode:'decimal'}):''}
+    ${inp('carryBag','Carry Bag Fee',{pre:'£',rule:'money',mode:'decimal'})}
+  </div>
+  <div class="sep"></div>
+  <p class="subh">Business Settings</p>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    ${inp('commission','Commission',{suf:'%',rule:'pct',mode:'decimal',hint:'DeliveryGuru\'s share of each order'})}
+    ${inp('vat','VAT',{suf:'%',rule:'pct',mode:'decimal'})}
+    ${inp('deviceCost','Device Cost',{pre:'£',rule:'money',mode:'decimal'})}
+    ${inp('minFee','Min Fee',{pre:'£',rule:'money',mode:'decimal'})}
+    ${inp('installs','Installations Pending',{rule:'int',mode:'numeric'})}
+  </div>
+  <div class="preview" style="margin-top:20px;border:1px solid var(--orange-3);background:var(--orange-page);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--ink-2)">
+    <b style="color:var(--ink)">Example £20.00 ${F.svc.delivery?'delivery':'collection'} order:</b> customer pays ${money(20+(F.svc.delivery?+F.deliveryCharge||0:0)+(+F.serviceCharge||0)+(+F.onlineFee||0)+(+F.carryBag||0))}
+    · DeliveryGuru commission ${money(20*(+F.commission||0)/100)} · partner receives ~${money(20-20*(+F.commission||0)/100)} (before VAT &amp; card fees).</div>`; }
+function upBox(k,label,sub,req){ const img=F.images[k]; return `<div class="fld"><span class="lab">${label}${req?' <span class="req">*</span>':' <span class="opt">(optional)</span>'}</span>
+  <label class="up ${img?'has':''}" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="dropImg(event,'${k}')">
+    <input type="file" accept="image/png,image/jpeg" onchange="pickImg(this.files[0],'${k}')">
+    ${img?`<img src="${img}" alt="${label} preview">`:`<span class="circ"><span class="ms">upload</span></span><span class="t1"><b>Browse</b> or drag &amp; drop</span><span class="t2">${sub}</span>`}
+    <button type="button" class="btn btn-sm btn-icon rm" aria-label="Remove image" onclick="event.preventDefault();delete F.images['${k}'];schedSave();render()"><span class="ms">delete</span></button>
+  </label></div>`; }
+function s3(){ return `<h3>Branding &amp; Review</h3><p class="lead">Add images now or later — the partner can't go live without a logo.</p>
+  <div class="ugrid">${upBox('logo','Restaurant Logo','Square, PNG / JPG up to 10MB')}${upBox('home','Home Banner','1280 × 300, up to 10MB')}${upBox('menu','Menu Banner','1280 × 400, up to 10MB')}</div>
+  <div class="grid" style="margin-top:20px">
+    ${inp('maps','Google Maps URL',{opt:1,ph:'https://maps.app.goo.gl/…',rule:'mapsUrl',full:1})}
+    <div class="fld"><label for="f-about">About Us <span class="opt">(optional)</span></label><textarea class="inp" id="f-about" rows="4" maxlength="600" placeholder="A short story about the restaurant" oninput="F.about=this.value;schedSave();$('#abc').textContent=this.value.length">${esc(F.about||'')}</textarea><span class="hint"><span id="abc">${(F.about||'').length}</span>/600</span></div>
+    <div class="fld"><label for="f-contact">Contact Us <span class="opt">(optional)</span></label><textarea class="inp" id="f-contact" rows="4" maxlength="400" placeholder="Shown on the restaurant's contact page" oninput="F.contactUs=this.value;schedSave()">${esc(F.contactUs||'')}</textarea></div>
+  </div>
+  <div class="sep"></div>
+  <p class="subh">Review before creating</p>
+  ${review()}`; }
+const money=v=>'£'+Number(v||0).toFixed(2);
+function rv(label,val,miss){ return `<div class="kv"><span class="k">${label}</span><span class="v ${miss?'missing':''}">${val===''||val==null?'<span class="empty-v">—</span>':val}</span></div>`; }
+function review(){ const ok0=stepValid(0), ok1=stepValid(1), ok2=stepValid(2);
+  const mask=a=>a?'•••• '+a.replace(/\s/g,'').slice(-4):'';
+  return `<div class="rv"><div class="rv-h"><span class="ms" style="color:${ok0?'#48cb45':'var(--red)'}">${ok0?'check_circle':'error'}</span>Restaurant Details<span class="grow"></span><button class="btn btn-sm btn-link" style="color:var(--orange)" onclick="go(0)">Edit</button></div><div class="rv-b">
+      ${rv('Name',esc(F.name),!F.name)}${rv('Cuisine',esc(F.cuisine.join(', ')),!F.cuisine.length)}${rv('Status',{development:'Development',waiting:'Waiting',active:'Active'}[F.status])}
+      ${rv('Address',esc([F.address,F.city,F.county,F.postcode].filter(Boolean).join(', ')),!F.address||!F.postcode)}${rv('Website',esc(F.url||''))}${rv('Services',SVCS.filter(([k])=>F.svc[k]).map(s=>s[2]).join(', '))}</div></div>
+    <div class="rv"><div class="rv-h"><span class="ms" style="color:${ok1?'#48cb45':'var(--red)'}">${ok1?'check_circle':'error'}</span>Contact Info<span class="grow"></span><button class="btn btn-sm btn-link" style="color:var(--orange)" onclick="go(1)">Edit</button></div><div class="rv-b">
+      ${rv('Landline 1',esc(F.landline1||''),!F.landline1)}${rv('Email 1',esc(F.email1||''),!F.email1)}${rv('Mobile 1',esc(F.mobile1||''))}${rv('Bank account',mask(F.account||'')||'<span class="empty-v">Add before go-live</span>')}${rv('Sort code',esc(F.sort||''))}</div></div>
+    <div class="rv"><div class="rv-h"><span class="ms" style="color:${ok2?'#48cb45':'var(--red)'}">${ok2?'check_circle':'error'}</span>Business &amp; Pricing<span class="grow"></span><button class="btn btn-sm btn-link" style="color:var(--orange)" onclick="go(2)">Edit</button></div><div class="rv-b">
+      ${rv('Commission',F.commission+'%')}${rv('VAT',F.vat+'%')}${F.svc.delivery?rv('Delivery charge',money(F.deliveryCharge)):''}${rv('Minimum order',money(F.minOrder))}${rv('Carry bag fee',money(F.carryBag))}${rv('Device cost',money(F.deviceCost))}</div></div>`; }
+
+/* ===== Render ===== */
+function render(){
+  if(done) return;
+  const errs = [0,1,2].map(s=>s<maxStep && !stepValid(s));
+  $('#content').innerHTML = `${restored&&!window._restoredShown?`<div class="banner" style="border-color:var(--orange-3);background:var(--orange-page)"><span class="ms" style="color:var(--orange)">history</span><div class="grow">Restored your unsaved draft${F.name?` for <b>${esc(F.name)}</b>`:''}.</div><button class="btn btn-sm btn-sec2" onclick="discard()">Start over</button></div>`:''}
+  <section class="wiz">
+    <div class="steps">${STEPS.map((l,i)=>`<button class="st ${i<step?'done':''} ${i===step?'cur':''} ${i>step&&i<=maxStep?'reach':''} ${errs[i]&&i!==step?'err':''}" ${i<=maxStep&&i!==step?`onclick="go(${i})"`:'tabindex="-1"'} aria-current="${i===step?'step':'false'}"><span class="ind">${i<step&&!errs[i]?'<span class="ms xs">check</span>':errs[i]&&i!==step?'!':i+1}</span><span class="lb">${l}</span></button>`).join('')}</div>
+    <div class="pane">${[s0,s1,s2,s3][step]()}</div>
+    <div class="foot">
+      ${step>0?`<button class="btn btn-sec2" onclick="go(${step-1})"><span class="ms">arrow_back</span>Back</button>`:''}
+      <span class="saved" id="saved">${savedAt?'<span class="ms xs">cloud_done</span>Draft saved '+ago(savedAt):''}</span>
+      <span class="grow"></span><span class="sub2">Step ${step+1} of 4</span>
+      ${step<3?`<button class="btn btn-primary" onclick="next()">Continue<span class="ms">arrow_forward</span></button>`:`<button class="btn btn-primary" onclick="create()"><span class="ms">check</span>Create partner</button>`}
+    </div>
+  </section>`;
+  $('#draftTag').style.display = (F.name||dirty)?'inline-flex':'none';
+  if(step===0) dupCheck();
+}
+function ago(t){ const s=Math.floor((Date.now()-t)/1000); return s<10?'just now':s<60?s+'s ago':Math.floor(s/60)+' min ago'; }
+function next(){ if(!stepValid(step,true) || (step===0 && !Object.values(F.svc).some(Boolean))){ const b=$('.fld.bad'); if(b){ b.scrollIntoView({block:'center',behavior:'smooth'}); const i=b.querySelector('input,select,textarea'); i&&i.focus(); } toast('Fix the highlighted fields to continue','err'); return; }
+  go(step+1); }
+function go(s){ step=s; maxStep=Math.max(maxStep,s); F._step=step; F._max=maxStep; window._restoredShown=true; schedSave(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function create(){ const bad=[0,1,2,3].find(s=>!stepValid(s)); if(bad!==undefined){ go(bad); setTimeout(()=>stepValid(bad,true),30); toast('Some required details are missing in '+STEPS[bad],'err'); return; }
+  if(F.status==='active' && !F.images.logo){ toast('Add a logo before making the partner Active — or set status to Development','err'); return; }
+  done=true; const id=183+Math.floor(Math.random()*20);
+  try{ localStorage.setItem('dgNewPartner',JSON.stringify({id,name:F.name,phone:F.landline1,pc:F.postcode,cuisine:F.cuisine.join(', '),city:F.city,addr:[F.address,F.city,F.postcode].filter(Boolean).join(', '),url:F.url||null,email:F.email1,status:F.status,commission:+F.commission,svc:F.svc,
+    steps:{profile:!!F.images.logo,menu:false,hours:false,delivery:!!F.svc.delivery,bank:!!F.account,device:false}})); localStorage.removeItem(STORE); }catch(e){}
+  dirty=false; $('#draftTag').style.display='none'; $('.bodyhead .acts').style.display='none';
+  $('#content').innerHTML=`<section class="card"><div class="done-card"><span class="big"><span class="ms">check</span></span>
+    <h2 style="margin:6px 0 0;font-size:20px">${esc(F.name)} has been added</h2>
+    <p style="margin:0;color:var(--ink-3)">Partner #${id} · status <span class="tag ${F.status==='active'?'ok':F.status==='waiting'?'warn':'info'}">${{development:'Development',waiting:'Waiting',active:'Active'}[F.status]}</span>${F.status!=='active'?' — hidden from customers until it goes live.':''}</p>
+    <div class="next">
+      <a href="#" onclick="toast('Opens Products (Items) for ${esc(F.name).replace(/'/g,'')}');return false"><span class="ms">menu_book</span><span><b>Add the menu</b>Categories, items and add-on groups</span></a>
+      <a href="#" onclick="toast('Opens Opening Hours');return false"><span class="ms">schedule</span><span><b>Set opening hours</b>Including delivery &amp; collection times</span></a>
+      <a href="partners.html"><span class="ms">checklist</span><span><b>Go-live checklist</b>See what's left before it can go Active</span></a>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:18px"><a class="btn btn-sec2" href="add-partner.html">Add another partner</a><a class="btn btn-primary" href="partners.html">Go to Partner List</a></div>
+  </div></section>`; window.scrollTo({top:0}); }
+
+/* ===== Cuisine picker ===== */
+function cuMenu(){ const q=$('#cuIn').value.trim().toLowerCase(); const opts=CUISINES.filter(c=>!F.cuisine.includes(c)&&c.toLowerCase().includes(q));
+  const m=$('#cuMenu'); m.innerHTML = opts.map((c,i)=>`<button type="button" class="${i===0?'hl':''}" onmousedown="event.preventDefault();addCu('${esc(c)}')">${esc(c)}</button>`).join('') + (q && !CUISINES.some(c=>c.toLowerCase()===q) ? `<button type="button" onmousedown="event.preventDefault();addCu('${esc($('#cuIn').value.trim().replace(/'/g,''))}')"><span class="ms xs" style="vertical-align:-3px">add</span> Add “${esc($('#cuIn').value.trim())}”</button>`:'');
+  m.classList.toggle('show', !!m.innerHTML); }
+function cuKey(e){ if(e.key==='Enter'){ e.preventDefault(); const f=$('#cuMenu button'); if(f) f.dispatchEvent(new Event('mousedown')); } if(e.key==='Backspace'&&!e.target.value&&F.cuisine.length){ F.cuisine.pop(); render(); $('#cuIn').focus(); } if(e.key==='Escape') $('#cuMenu').classList.remove('show'); }
+function addCu(c){ if(!F.cuisine.includes(c)) F.cuisine.push(c); dirty=true; schedSave(); render(); check('cuisine','cuisine'); $('#cuIn').focus(); }
+function rmCu(c){ F.cuisine=F.cuisine.filter(x=>x!==c); schedSave(); render(); }
+document.addEventListener('focusout',e=>{ if(e.target.id==='cuIn') setTimeout(()=>{ const m=$('#cuMenu'); m&&m.classList.remove('show'); },120); });
+
+/* ===== Address lookup (demo) ===== */
+function lookup(){ if(V.postcode(F.postcode||'')!==true){ check('postcode','postcode'); $('#f-postcode').focus(); return; }
+  const pc=F.postcode.toUpperCase(); const area={G:'Glasgow',EH:'Edinburgh',KA:'Kilmarnock',PA:'Paisley',ML:'Motherwell',FK:'Falkirk',AB:'Aberdeen'}[pc.replace(/\d.*/,'')]||'Glasgow';
+  const list=$('#addrList'); list.innerHTML=['12 Main Street','14 Main Street','Unit 3, 20 Station Road','404 Paisley Road West'].map(a=>`<button type="button" onclick="pickAddr('${a}','${area}')">${a}, ${area}, ${pc}</button>`).join('')+`<button type="button" style="color:var(--ink-3)" onclick="$('#addrList').classList.remove('show');$('#f-address').focus()">Enter address manually</button>`;
+  list.classList.add('show'); }
+function pickAddr(a,c){ F.address=a; F.city=c; schedSave(); render(); check('address','address'); check('city','city'); }
+
+/* ===== Duplicate check ===== */
+function dupCheck(){ const box=$('#dupBox'); if(!box) return; const n=(F.name||'').trim().toLowerCase(), ph=(F.landline1||'').replace(/\D/g,''), pc=(F.postcode||'').replace(/\s/g,'').toUpperCase();
+  const hit=EXISTING.find(e=> (n.length>3 && e[0].toLowerCase()===n) || (pc && e[2].replace(/\s/g,'')===pc && n.length>3 && e[0].toLowerCase().startsWith(n.slice(0,4))) || (ph.length>9 && e[1]===ph));
+  box.classList.toggle('show',!!hit); if(hit) $('#dupTx').innerHTML=`Possible duplicate: <b>${esc(hit[0])}</b> (#${hit[3]}, ${hit[2]}) already exists. <a href="partners.html" style="color:var(--orange)">View it</a> or carry on if this is a new branch.`; }
+
+/* ===== Images ===== */
+function pickImg(file,k){ if(!file) return; if(!/image\/(png|jpe?g)/.test(file.type)){ toast('Use a PNG or JPG image','err'); return; } if(file.size>10*1024*1024){ toast('Image is over 10MB','err'); return; }
+  const r=new FileReader(); r.onload=()=>{ F.images[k]=r.result; schedSave(); render(); }; r.readAsDataURL(file); }
+function dropImg(e,k){ e.preventDefault(); e.currentTarget.classList.remove('drag'); pickImg(e.dataTransfer.files[0],k); }
+
+/* ===== Draft / leave ===== */
+let tmr; function schedSave(){ dirty=true; clearTimeout(tmr); tmr=setTimeout(()=>saveDraft(false),800); }
+function saveDraft(manual){ try{ const copy={...F,_step:step,_max:maxStep,_savedAt:Date.now()}; localStorage.setItem(STORE,JSON.stringify(copy)); savedAt=copy._savedAt; const s=$('#saved'); if(s) s.innerHTML='<span class="ms xs">cloud_done</span>Draft saved just now'; if(manual) toast('Draft saved — you can come back to it any time'); }catch(e){ if(manual) toast('Draft too large to save locally (images)','err'); } }
+function discard(){ try{ localStorage.removeItem(STORE);}catch(e){} F=JSON.parse(JSON.stringify(DEF)); step=0; maxStep=0; savedAt=null; dirty=false; window._restoredShown=true; render(); }
+function leave(e){ if(e) e.preventDefault(); if(!F.name && !dirty){ location.href='partners.html'; return false; }
+  modal(`<div class="mdl-h"><h3>Leave without creating the partner?</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+    <div class="mdl-b"><div>Your draft is saved, so you can finish it later from <b>Add Partner</b>.</div></div>
+    <div class="mdl-f"><button class="btn btn-danger-o" onclick="discard();location.href='partners.html'">Discard draft</button><button class="btn btn-sec2" onclick="closeModal()">Keep editing</button><button class="btn btn-primary" onclick="saveDraft();location.href='partners.html'">Save &amp; leave</button></div>`); return false; }
+window.addEventListener('beforeunload',e=>{ if(dirty&&!done){ saveDraft(false); } });
+
+/* ===== Generic ===== */
+function modal(h){ $('#mdl').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+function toast(msg,kind){ const el=document.createElement('div'); el.className='toast'; if(kind==='err') el.style.borderLeftColor='var(--red)'; el.innerHTML=`<span class="ms fill" style="${kind==='err'?'color:var(--red)':''}">${kind==='err'?'error':'check_circle'}</span><span class="grow">${msg}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show');
+$('#notesX').onclick=()=>$('#notes').classList.remove('show');
+setInterval(()=>{ const s=$('#saved'); if(s&&savedAt) s.innerHTML='<span class="ms xs">cloud_done</span>Draft saved '+ago(savedAt); }, 15000);
+render();
+</script>
+</body>
+</html>
