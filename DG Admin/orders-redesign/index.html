@@ -32,6 +32,72 @@
 .cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
 .notes .cmp{margin:12px 16px 0}
 .notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
+/* Table booking */
+.dstrip{display:flex;align-items:center;gap:8px;padding:14px 20px}
+.dsc{flex:1;min-width:0;display:flex;align-items:stretch;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.dmon{flex:none;align-self:center;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--orange);writing-mode:vertical-rl;transform:rotate(180deg);padding:0 2px}
+.dchip{flex:1 0 60px;max-width:84px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:6px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+.dchip:hover{border-color:var(--orange-3)}
+.dchip .dw{font-size:11px;color:var(--ink-3)}
+.dchip .dn{font-size:18px;font-weight:600;color:var(--ink);line-height:1.2}
+.dchip .dc{font-size:12px;display:inline-flex;gap:3px;align-items:center;color:#06861f;background:#e9f7ec;border-radius:9px;padding:0 7px;height:20px;margin-top:2px;font-variant-numeric:tabular-nums}
+.dchip .dc .ms{font-size:14px}
+.dchip .dc.zero{color:var(--muted);background:var(--g100)}
+.dchip.past{background:#fafafa}.dchip.past .dn{color:var(--ink-3)}
+.dchip.today .dw{color:var(--orange);font-weight:600}
+.dchip.sel{border-color:var(--orange);background:var(--orange-page);box-shadow:0 0 0 1px var(--orange)}
+.dchip .rq{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.tbgrid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.tbh{display:flex;align-items:center;gap:10px;padding:14px 16px;flex-wrap:wrap;justify-content:space-between}
+.tbh h3{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.bklist{display:flex;flex-direction:column;gap:10px;padding:0 16px 16px;max-height:calc(100vh - 300px);overflow:auto}
+.bk{border:1px solid var(--border);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bk:first-child{border-color:var(--orange-3);box-shadow:inset 3px 0 0 var(--orange)}
+.bk-h{display:flex;align-items:center;gap:8px}.bk-h b{flex:1;font-size:15px;font-weight:600;color:var(--ink)}
+.bk-id{font-size:12px;font-weight:500;color:var(--orange);background:var(--orange-tint);border-radius:5px;padding:2px 7px}
+.bk-r{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-2);border:0;background:none;padding:0;text-align:left}
+.bk-r .ms{font-size:16px;color:var(--ink-3)}
+.bk-when{color:var(--orange);font-weight:500}.bk-when .ms{color:var(--orange)}.bk-when:hover{text-decoration:underline}
+.bk-adv{margin-left:auto;font-weight:500;color:var(--ink)}
+.bk-note{font-size:13px;color:var(--ink-3);font-style:italic;white-space:normal}
+.bk-f{display:flex;align-items:center;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid var(--border-2)}.bk-f .grow{flex:1}
+table.t.tbt{min-width:640px}.tbt td{height:52px}
+.t .w-x{width:44px;padding-right:0}
+.xbtn3{width:28px;height:28px;border:1px solid var(--border);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink-2);padding:0}
+.xbtn3 .ms{font-size:20px}
+.t tbody tr.xo td{background:var(--orange-page)}
+.t tbody tr.xo .xbtn3{border-color:var(--orange-3);color:var(--orange)}
+.tno{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:5px;background:var(--g100);color:var(--ink);font-weight:500;font-size:13px}
+.t tbody tr.tbx{cursor:default}.t tbody tr.tbx td,.t tbody tr.tbx:hover td{background:#fcfaf7;height:auto;padding:0;white-space:normal;border-top:0}
+.tbx-in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding:14px 16px 4px 55px}
+.tbx-in .v{font-size:13px}
+.tbx-a{display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:10px 16px 14px}
+.tbsum{background:var(--head);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:13px;color:var(--ink-2);line-height:1.6}.tbsum b{color:var(--ink)}
+.ferr{color:var(--red);font-size:12px;margin-top:4px;display:block}.ferr:empty{display:none}
+.inp.bad{border-color:var(--red)!important}
+table.t.tbl2{min-width:1180px}table.t.tbl2.nar{min-width:1040px}.tbl2 td{font-size:13px}.tbl2 thead th{font-size:13px}
+.tel{color:var(--ink-2);text-decoration:none;white-space:nowrap}.tel:hover{color:var(--orange)}
+.tbl2 .stk{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 0 var(--border)}.tbl2 th.stk{background:#f47822}
+.nt{font-size:16px;color:var(--orange);cursor:help}
+.tbshow{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.tbshow select{height:38px;border:1px solid var(--border-3);border-radius:6px;padding:0 8px;background:#fff}
+.seg.dis{opacity:.55}
+.tbdate{height:38px;display:flex;align-items:center;gap:6px;padding:0 6px 0 10px;border:1px solid var(--border-3);border-radius:6px;background:#fff}
+.tbdate.on{border-color:var(--orange);background:var(--orange-page)}.tbdate>.ms{font-size:18px;color:var(--g600)}
+.tbdate input{border:0;outline:0;background:none;font-size:14px;color:var(--ink-2)}
+.tbdate .xbtn{width:24px;height:24px}
+.pgin{width:56px;height:32px;text-align:center;border:1px solid var(--border);border-radius:5px;font-variant-numeric:tabular-nums}
+.pgof{color:var(--ink-3);font-size:14px;margin:0 4px}
+.pages{display:flex;align-items:center;gap:6px}
+.rlist{border:1px solid var(--border);border-radius:8px;overflow:hidden;max-height:300px;overflow-y:auto}
+.rlist.bad{border-color:var(--red)}
+.ropt{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid var(--border-2);cursor:pointer;font-size:14px;color:var(--ink-2)}
+.ropt:first-child{border-top:0}.ropt:hover{background:var(--head)}
+.ropt input[type=radio]{accent-color:var(--orange);margin:0;flex:none}
+.ropt:has(input:checked){background:var(--orange-tint);color:var(--ink);font-weight:500;box-shadow:inset 3px 0 0 var(--orange)}
+.rin{flex:1;min-width:0;border:0;outline:0;background:none;font-size:14px;padding:0}
+@media (max-width:1100px){.tbgrid{grid-template-columns:minmax(0,1fr)}.bklist{max-height:none}}
+@media (max-width:720px){.tbx-in{grid-template-columns:1fr 1fr;padding-left:16px}.dstrip{padding:12px}}
 </style>
 </head>
 <body>
@@ -54,7 +120,7 @@
               <a href="#live" data-view="live">Live Orders <span class="cnt" id="cnt-live">0</span></a>
               <a href="#all" data-view="all">All Orders</a>
               <a href="#partners" data-view="partners">Partner Wise Orders</a>
-              <a href="#tables" data-view="tables">Book Table <span class="cnt" id="cnt-tbl">0</span></a>
+              <a href="#tables" data-view="tables">Table Booking <span class="cnt" id="cnt-tbl">0</span></a>
             </div>
           </div>
           <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
@@ -63,9 +129,9 @@
       <div>
         <p class="grp-label">System</p>
         <div class="items">
-          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
-          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
         </div>
       </div>
@@ -137,7 +203,7 @@
     <li><b>Due-time countdown</b> from the existing Delivery column ("in 12 min" / "8 min overdue").</li>
     <li><b>Clear next step</b>: one main button per order (Accept → Ready to Deliver → Completed), with Undo.</li>
     <li><b>Bulk export / print</b> and CSV export of the filtered list.</li>
-    <li><b>Book Table</b> gets Confirm / Decline right in the list.</li>
+    <li><b>Table Booking</b>: new requests sit beside the chosen day's accepted bookings, with a 2-week date strip. Accepting asks for a free table; reject and cancel ask for a reason.</li>
   </ol>
 </div>
 
@@ -245,16 +311,39 @@ ORDERS.push(makeOrder('rejected',200,{name:'test',reason:'Duplicate / test order
 for(let k=0;k<26;k++) ORDERS.push(makeOrder(k%9===8?'rejected':k%11===5?'refunded':'completed', 60*24+30+k*170));
 ORDERS.sort((a,b)=>b.placed-a.placed);
 
-const BOOKINGS = Array.from({length:10},(_,k)=>{ const p=pick(PARTNERS.slice(0,6)); const day=k<4?0:k<8?1:2;
-  const d=new Date(startOfDay(-day)); d.setHours(17+Math.floor(rnd()*5), pick([0,15,30,45]));
-  if(day===0 && d.getTime() < NOW + 30*60000){ d.setTime(NOW + (45 + k*25)*60000); d.setMinutes(Math.ceil(d.getMinutes()/15)*15 % 60); }
-  return {id:'TB'+(4100+k), customer:pick(NAMES), phone:'07'+String(Math.floor(100000000+rnd()*899999999)), partner:p.n, at:d.getTime(), guests:2+Math.floor(rnd()*6),
-    note:pick(['','','Birthday — window seat if possible','High chair needed','','Allergy: nuts']), status:k===2||k===6?'confirmed':k===9?'declined':k===1?'confirmed':'requested', made:NOW-(k*53+20)*60000}; });
+/* ---------- Table bookings ----------
+   status: new (waiting for the restaurant) → accepted (table given) | rejected
+           accepted → deleted
+   day = start of the booked day (ms); from/to = minutes after midnight */
+const TB_RESTS = ['Chilli Cottage','Milanos','Multan Tandoori','Tasty Bite','Desi Handi'];
+const TB_TABLES = Array.from({length:30},(_,i)=>'T-'+(i+1));
+const TB_NOTES = ['','','','','Birthday celebration, window table preferred','High chair needed','Allergy: nuts','Anniversary dinner','Wheelchair access please','Quiet table if possible'];
+const TB_REJECT = ['No tables available at that time','Restaurant closed that day','Party too large','Customer cancelled the booking'];
+const TB_DELETE = ['Customer cancelled the booking','Issue from restaurant side','Restaurant closed that day','Customer did not turn up'];
+const TBK = [];
+let tbSeq = 55800;
+const tbClash = (b,x) => x.id!==b.id && x.status==='accepted' && x.rest===b.rest && x.day===b.day && x.table && x.from<b.to && x.to>b.from;
+const tbFree = (b) => TB_TABLES.filter(t=>!TBK.some(x=>tbClash(b,x)&&x.table===t));
+function mkBooking(dayOff,status,o={}){
+  const guests = o.guests || 1+Math.floor(rnd()*6), from = o.from ?? (pick([12,13,17,18,18,19,19,20,21])*60 + pick([0,0,30]));
+  const day = startOfDay(-dayOff);
+  const b = {id:++tbSeq, rest:o.rest||pick(TB_RESTS), name:o.name||pick(NAMES), phone:'+44 7'+String(Math.floor(100+rnd()*899))+' '+String(Math.floor(100000+rnd()*899999)),
+    day, from, to:from+(guests>4?90:60), guests, kids:o.kids ?? (guests>2&&rnd()<.4 ? 1+Math.floor(rnd()*(guests-2)) : 0), table:null, deposit:o.deposit ?? pick([0,0,0,10,10,20]), notes:o.notes ?? pick(TB_NOTES),
+    created: status==='new' ? NOW-(o.ago||30)*60000 : Math.min(NOW,day)-(1+Math.floor(rnd()*6))*86400000-Math.floor(rnd()*600)*60000, status};
+  if(status!=='new'&&status!=='rejected'){ b.table = pick(tbFree(b).slice(0,12)); }
+  if(status==='rejected'){ b.reason = o.reason||pick(TB_REJECT); b.when = b.created+(20+Math.floor(rnd()*90))*60000; }
+  if(status==='deleted'){ b.reason = o.reason||pick(TB_DELETE.slice(0,2)); b.when = Math.min(NOW,day)-Math.floor(rnd()*48)*3600000; b.refunded = b.deposit>0; }
+  TBK.push(b); return b; }
+for(let d=-10; d<=21; d++){ const n = d===0 ? 9 : rnd()<.18 ? 0 : d>14 ? Math.floor(rnd()*3) : 1+Math.floor(rnd()*6); for(let k=0;k<n;k++) mkBooking(d,'accepted'); }
+mkBooking(0,'accepted',{rest:'Chilli Cottage',name:'Liam Johnson',guests:4,kids:2,from:19*60,deposit:100,notes:'Birthday celebration, window table preferred'});
+[[1,25,5,10],[2,70,4,0],[4,140,4,10],[6,260,2,0],[9,410,6,20]].forEach(([d,ago,guests,deposit])=>mkBooking(d,'new',{ago,guests,deposit}));
+[-3,-2,1,3].forEach(d=>mkBooking(d,'rejected'));
+mkBooking(-5,'deleted',{deposit:20}); mkBooking(-1,'deleted',{reason:'Restaurant closed that day'}); mkBooking(2,'deleted',{guests:4,kids:2,deposit:30}); mkBooking(1,'deleted'); mkBooking(-2,'deleted');
 
 /* =========================================================
    Derived state
    ========================================================= */
-const S = { view:'all', tab:'all', q:'', date:'today', partners:new Set(), type:'any', pay:'any', sort:{k:'placed',d:-1}, page:1, per:10, sel:new Set(), open:null, bookTab:'requested' };
+const S = { view:'all', tab:'all', q:'', date:'today', partners:new Set(), type:'any', pay:'any', sort:{k:'placed',d:-1}, page:1, per:10, sel:new Set(), open:null, tbTab:'new', tbRest:'', tbDay:startOfDay(), tbFrom:startOfDay(3), tbOpen:null, tbQ:'', tbWhen:'upcoming', tbDate:'', tbPer:25, tbPage:1 };
 const $ = (s,el=document)=>el.querySelector(s), $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const isActive = o => ['new','preorder','kitchen','ready'].includes(o.status);
 const dueIn = o => Math.round((o.due - Date.now())/60000); // + future, - overdue
@@ -318,7 +407,7 @@ function filtered(){
 /* =========================================================
    Shell
    ========================================================= */
-const TITLES = {live:'Live Orders', all:'All Orders', partners:'Partner Wise Orders', tables:'Book Table'};
+const TITLES = {live:'Live Orders', all:'All Orders', partners:'Partner Wise Orders', tables:'Table Booking'};
 function setHead(){
   $('#pageTitle').textContent = TITLES[S.view]; document.title = TITLES[S.view] + ' · DeliveryGuru Admin';
   $$('#ordersSub a').forEach(a=>a.classList.toggle('sel', a.dataset.view===S.view));
@@ -329,10 +418,11 @@ function setHead(){
        <button class="btn btn-primary" onclick="exportCsv()"><span class="ms">download</span>Export CSV</button>`
     : S.view==='live' ? `${live}<button class="btn btn-sec2" onclick="go('all')"><span class="ms">table_rows</span>Open as table</button>`
     : S.view==='partners' ? `<button class="btn btn-primary" onclick="exportPartners()"><span class="ms">download</span>Export CSV</button>`
+    : S.view==='tables' ? tbHeadActs()
     : `${live}`;
   tickClock();
   $('#cnt-live').textContent = ORDERS.filter(o=>['new','kitchen','ready'].includes(o.status) || (o.status==='preorder' && late(o))).length;
-  $('#cnt-tbl').textContent = BOOKINGS.filter(b=>b.status==='requested').length;
+  $('#cnt-tbl').textContent = TBK.filter(b=>b.status==='new').length;
 }
 function tickClock(){ const c=$('#clock'); if(!c) return; const d=new Date(); c.textContent = pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); }
 setInterval(tickClock, 1000);
@@ -505,29 +595,201 @@ function partnerOrders(n){ S.partners=new Set([n]); S.tab='all'; S.page=1; go('a
 function exportPartners(){ toast('Exported partner summary'); }
 
 /* =========================================================
-   BOOK TABLE
+   TABLE BOOKING
+   Bookings tab: new requests on the left, the chosen day's accepted bookings on the right.
+   Accepted / Rejected / Deleted tabs: every booking with that status, searchable.
    ========================================================= */
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtM = m => { let h=Math.floor(m/60), ap=h>=12?'pm':'am'; h=h%12||12; return h+':'+pad(m%60)+' '+ap; };
+const fmtSpan = b => { const a=fmtM(b.from), z=fmtM(b.to); return a.slice(-2)===z.slice(-2) ? a.slice(0,-3)+' – '+z : a+' – '+z; };
+const dShort = t => { const d=new Date(t); return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]; };
+const dLong = t => { const d=new Date(t); return DOWL[d.getDay()]+' '+d.getDate()+' '+MONL[d.getMonth()]+' '+d.getFullYear(); };
+const dRel = t => t===startOfDay() ? 'Today' : t===startOfDay(-1) ? 'Tomorrow' : t===startOfDay(1) ? 'Yesterday' : dShort(t);
+const tbIn = b => !S.tbRest || b.rest===S.tbRest;
+const tbOf = st => TBK.filter(b=>b.status===st && tbIn(b));
+const tbGet = id => TBK.find(b=>b.id===id);
+const gbp0 = v => '£'+Number(v).toFixed(2);
+const toMin = s => { const [h,m]=s.split(':').map(Number); return h*60+m; };
+const toHM = m => pad(Math.floor(m/60))+':'+pad(m%60);
+const isoDay = t => { const d=new Date(t); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+
+function tbHeadActs(){
+  return `<select class="inp" style="width:220px;height:36px" aria-label="Restaurant" onchange="S.tbRest=this.value;S.tbOpen=null;S.tbPage=1;render()">
+    <option value="">All restaurants</option>${TB_RESTS.map(r=>`<option ${S.tbRest===r?'selected':''}>${esc(r)}</option>`).join('')}</select>`; }
+
 function renderTables(){
-  const tabs=[['requested','Requests'],['confirmed','Confirmed'],['declined','Declined'],['all','All']];
-  const list = BOOKINGS.filter(b=>S.bookTab==='all'||b.status===S.bookTab).sort((a,b)=>a.at-b.at);
-  const bTag = s => s==='requested'?'<span class="tag warn">Awaiting reply</span>':s==='confirmed'?'<span class="tag ok">Confirmed</span>':'<span class="tag err">Declined</span>';
+  const nNew=tbOf('new').length;
+  const tabs=[['new','Bookings',nNew],['accepted','Accepted',tbOf('accepted').length],['rejected','Rejected',tbOf('rejected').length],['deleted','Deleted',tbOf('deleted').length]];
   $('#content').innerHTML = `
     <section class="card">
-      <div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${S.bookTab===k?'sel':''}" onclick="S.bookTab='${k}';render()">${l}<span class="n ${k==='requested'&&BOOKINGS.some(b=>b.status==='requested')?'hot':''}">${k==='all'?BOOKINGS.length:BOOKINGS.filter(b=>b.status===k).length}</span></button>`).join('')}</div>
-      ${list.length?`<div class="tblwrap" style="margin:16px 20px 20px"><table class="t" style="min-width:900px"><thead><tr><th>Booking</th><th>Date &amp; time</th><th>Guests</th><th>Customer</th><th>Partner</th><th>Note</th><th>Status</th><th style="text-align:right">Action</th></tr></thead>
-      <tbody>${list.map(b=>`<tr style="cursor:default">
-        <td><div class="oid">${b.id}</div><div class="sub2">requested ${fmtDur(mins(b.made))} ago</div></td>
-        <td><div style="color:var(--ink)">${dayLabel(b.at)} · ${fmtTime(b.at)}</div></td>
-        <td><span class="type"><span class="ms">group</span>${b.guests}</span></td>
-        <td><div style="color:var(--ink)">${esc(b.customer)}</div><div class="sub2">${b.phone}</div></td>
-        <td>${esc(b.partner)}</td>
-        <td style="white-space:normal;max-width:180px;font-size:13px">${b.note?esc(b.note):'<span class="dim">—</span>'}</td>
-        <td>${bTag(b.status)}</td>
-        <td><div class="inline-acts">${b.status==='requested'?`<button class="btn btn-sm btn-danger-o" onclick="book('${b.id}','declined')">Decline</button><button class="btn btn-accept" onclick="book('${b.id}','confirmed')">Confirm</button>`:'<span class="dim">—</span>'}</div></td></tr>`).join('')}</tbody></table></div>`
-      :`<div class="empty"><div class="circ"><span class="ms">table_restaurant</span></div><p style="color:var(--ink-2);font-weight:500">No bookings here</p><p>New table requests will appear in Requests.</p></div>`}
-    </section>`;
-}
-function book(id,st){ const b=BOOKINGS.find(x=>x.id===id); const prev=b.status; b.status=st; render(); toast(`Booking ${id} ${st} — ${b.customer.split(' ')[0]} notified`, ()=>{ b.status=prev; render(); }); }
+      <div class="tabs">${tabs.map(([k,l,n])=>`<button class="tab ${S.tbTab===k?'sel':''}" onclick="S.tbTab='${k}';S.tbOpen=null;S.tbPage=1;render()">${l}<span class="n ${k==='new'&&n?'hot':''}">${n}</span></button>`).join('')}</div>
+      ${S.tbTab==='new' ? tbStrip() : ''}
+    </section>
+    ${S.tbTab==='new' ? tbBoard() : tbList()}`;
+  const sel=$('.dchip.sel'); if(sel) sel.scrollIntoView({block:'nearest',inline:'nearest'}); }
+
+/* ---- date strip: 14 days, count = accepted bookings, red dot = a new request is waiting ---- */
+function tbStrip(){
+  const days=Array.from({length:14},(_,i)=>S.tbFrom+i*86400000), today=startOfDay(); let lastM=-1;
+  const chips=days.map(t=>{ const d=new Date(t), n=TBK.filter(b=>b.day===t&&b.status==='accepted'&&tbIn(b)).length, rq=TBK.some(b=>b.day===t&&b.status==='new'&&tbIn(b));
+    const mon=d.getMonth()!==lastM?`<span class="dmon">${MON[d.getMonth()]}</span>`:''; lastM=d.getMonth();
+    return `${mon}<button class="dchip ${t===S.tbDay?'sel':''} ${t<today?'past':''} ${t===today?'today':''}" onclick="tbDay(${t})" aria-pressed="${t===S.tbDay}" aria-label="${dLong(t)}: ${n} accepted booking${n===1?'':'s'}${rq?', new request waiting':''}">
+      ${rq?'<i class="rq" title="New request waiting"></i>':''}<span class="dw">${t===today?'Today':DOW[d.getDay()]}</span><span class="dn">${d.getDate()}</span>
+      <span class="dc ${n?'':'zero'}"><span class="ms">table_restaurant</span>${n}</span></button>`; }).join('');
+  return `<div class="dstrip"><button class="btn btn-sec2 btn-icon" aria-label="Earlier days" onclick="S.tbFrom-=7*86400000;render()"><span class="ms">chevron_left</span></button>
+    <div class="dsc">${chips}</div>
+    <button class="btn btn-sec2 btn-icon" aria-label="Later days" onclick="S.tbFrom+=7*86400000;render()"><span class="ms">chevron_right</span></button>
+    <button class="btn btn-sec2" onclick="tbDay(${today})" ${S.tbDay===today&&S.tbFrom===today-3*86400000?'disabled':''}>Today</button></div>`; }
+function tbDay(t){ S.tbDay=t; S.tbOpen=null; if(t<S.tbFrom||t>=S.tbFrom+14*86400000) S.tbFrom=t-3*86400000; render(); }
+
+/* ---- Bookings tab ---- */
+function tbBoard(){
+  const reqs=tbOf('new').sort((a,b)=>a.day-b.day||a.from-b.from), all=!S.tbRest;
+  const list=TBK.filter(b=>b.day===S.tbDay&&b.status==='accepted'&&tbIn(b)).sort((a,b)=>a.from-b.from||a.table.localeCompare(b.table,'en',{numeric:true}));
+  const guests=list.reduce((a,b)=>a+b.guests,0);
+  return `<div class="tbgrid">
+    <section class="card"><div class="tbh"><h3>New requests <span class="tag ${reqs.length?'err':'grey'}" style="margin-left:6px">${reqs.length}</span></h3></div>
+      <div class="bklist">${reqs.map(b=>`<article class="bk">
+        <div class="bk-h"><b>${esc(b.name)}</b><span class="bk-id">#${b.id}</span></div>
+        ${all?`<div class="bk-r"><span class="ms">storefront</span>${esc(b.rest)}</div>`:''}
+        <button class="bk-r bk-when" onclick="tbDay(${b.day})" title="Show this day's bookings"><span class="ms">event</span>${dRel(b.day)} · ${fmtSpan(b)}</button>
+        <div class="bk-r"><span class="ms">group</span>${b.guests} guest${b.guests>1?'s':''}${b.deposit?`<span class="bk-adv">${gbp0(b.deposit)} deposit paid</span>`:''}</div>
+        <div class="bk-r"><span class="ms">call</span>${b.phone}</div>
+        ${b.notes?`<div class="bk-note">"${esc(b.notes)}"</div>`:''}
+        <div class="bk-f"><span class="sub2">Requested ${fmtDur(mins(b.created))} ago</span><span class="grow"></span>
+          <button class="btn btn-sm btn-danger-o" onclick="tbReject(${b.id})">Reject</button><button class="btn btn-accept" onclick="tbAccept(${b.id})">Accept</button></div>
+      </article>`).join('') || `<div class="empty" style="padding:40px 16px"><div class="circ"><span class="ms">done_all</span></div><p style="color:var(--ink-2);font-weight:500">All caught up</p><p>New table requests will appear here.</p></div>`}</div></section>
+    <section class="card"><div class="tbh"><h3>${dLong(S.tbDay)}${S.tbDay===startOfDay()?' <span class="tag info">Today</span>':''}</h3><span class="sub2" style="margin:0">Accepted bookings <b style="color:var(--ink)">${list.length}</b>${list.length?` · ${guests} guests`:''}</span></div>
+      ${list.length?`<div class="tblwrap" style="margin:0 16px 16px"><table class="t tbt"><thead><tr><th class="w-x"></th><th>Booking ID</th><th>Table</th><th>Customer</th>${all?'<th>Restaurant</th>':''}<th class="num">Guests</th><th>From</th><th>To</th></tr></thead>
+        <tbody>${list.map(b=>tbRow(b,all,false)).join('')}</tbody></table></div>`
+      :`<div class="empty"><div class="circ"><span class="ms">table_restaurant</span></div><p style="color:var(--ink-2);font-weight:500">No accepted bookings on this day</p><p>Pick another day above, or accept a request.</p></div>`}
+    </section></div>`; }
+
+/* one accepted-booking row + its expandable details */
+function tbRow(b,all,withDate){ const open=S.tbOpen===b.id, past=b.day<startOfDay();
+  const cols=6+(all?1:0)+(withDate?1:0)+1;
+  return `<tr class="${open?'xo':''}" onclick="S.tbOpen=${open?'null':b.id};render()">
+    <td class="w-x"><button class="xbtn3" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} details for booking ${b.id}"><span class="ms">${open?'expand_less':'expand_more'}</span></button></td>
+    <td><div class="oid">#${b.id}</div></td>${withDate?`<td>${dShort(b.day)}</td>`:''}<td><span class="tno">${b.table}</span></td><td style="color:var(--ink)">${esc(b.name)}</td>${all?`<td>${esc(b.rest)}</td>`:''}
+    <td class="num">${b.guests}</td><td>${fmtM(b.from)}</td><td>${fmtM(b.to)}</td></tr>
+    ${open?`<tr class="tbx"><td colspan="${cols}"><div class="tbx-in">
+      <div class="kv"><span class="k">Created on</span><span class="v">${dShort(b.created)} ${new Date(b.created).getFullYear()}, ${fmtTime(b.created)}</span></div>
+      <div class="kv"><span class="k">Guests</span><span class="v">Adults: ${b.guests-b.kids} · Kids: ${b.kids}</span></div>
+      <div class="kv"><span class="k">Booking notes</span><span class="v">${b.notes?esc(b.notes):'<span class="dim">None</span>'}</span></div>
+      <div class="kv"><span class="k">Contact number</span><span class="v"><a href="tel:${b.phone.replace(/\s/g,'')}">${b.phone}</a></span></div>
+      <div class="kv"><span class="k">Deposit</span><span class="v">${b.deposit?gbp0(b.deposit)+' paid':'None'}</span></div></div>
+      <div class="tbx-a">${past?'<span class="sub2">This booking has passed.</span>':`<button class="btn btn-sm btn-danger-o" onclick="event.stopPropagation();tbDelete(${b.id})"><span class="ms">delete</span>Delete booking</button><button class="btn btn-sm btn-sec" onclick="event.stopPropagation();tbEdit(${b.id})"><span class="ms">edit</span>Edit booking</button>`}</div></td></tr>`:''}`; }
+
+/* ---- Accepted / Rejected / Deleted tabs ---- */
+const guestTxt = b => b.kids ? `${b.guests-b.kids} adult${b.guests-b.kids>1?'s':''}, ${b.kids} kid${b.kids>1?'s':''}` : '';
+const dMid = t => { const d=new Date(t); return d.getDate()+' '+MON[d.getMonth()]+', '+fmtTime(t); };
+function tbList(){ const st=S.tbTab, all=!S.tbRest, q=S.tbQ.trim().toLowerCase(), today=startOfDay();
+  const nq=q.replace(/^#/,''), ns=nq.replace(/\s/g,'');
+  const tq=/^t-?\d+$/.test(ns)?'t-'+ns.replace(/^t-?/,''):null;
+  let list=tbOf(st).filter(b=>{ if(!nq) return true; if(tq) return (b.table||'').toLowerCase()===tq; const h=(b.name+' '+b.id+' '+b.phone+' '+b.rest+' '+(b.table||'')).toLowerCase(); return h.includes(nq)||h.replace(/\s/g,'').includes(ns); });
+  if(S.tbDate) list=list.filter(b=>isoDay(b.day)===S.tbDate);
+  else if(st==='accepted') list=list.filter(b=>S.tbWhen==='upcoming'?b.day>=today:b.day<today);
+  const up=st==='accepted'&&S.tbWhen==='upcoming'&&!S.tbDate;
+  list.sort((a,b)=>(up?1:-1)*(a.day-b.day||a.from-b.from));
+  const pages=Math.max(1,Math.ceil(list.length/S.tbPer)); if(S.tbPage>pages) S.tbPage=pages;
+  const shown=list.slice((S.tbPage-1)*S.tbPer, S.tbPage*S.tbPer);
+  const rest = all?'<th>Restaurant</th>':'';
+  const head = st==='accepted'
+    ? `<th>Booking ID</th><th>Table</th><th>Customer</th><th>Contact</th>${rest}<th class="num">Guests</th><th class="num">Deposit</th><th>Reservation date</th><th>From</th><th>To</th><th>Created at</th><th class="stk" style="text-align:right">Actions</th>`
+    : `${st==='deleted'?'<th class="w-x"></th>':''}<th>Booking ID</th><th>Customer</th><th>Contact</th>${rest}<th>${st==='rejected'?'Reason for rejection':'Deleted reason'}</th><th class="num">Guests</th><th>Reservation date</th><th>From</th><th>To</th><th>Created at</th>`;
+  const cols = head.split('<th').length-1;
+  const cust = b => `<td><div style="color:var(--ink);display:flex;align-items:center;gap:4px">${esc(b.name)}${b.notes?`<span class="ms nt" title="${esc(b.notes)}" aria-label="Note: ${esc(b.notes)}">sticky_note_2</span>`:''}</div></td><td><a class="tel" href="tel:${b.phone.replace(/\s/g,'')}" onclick="event.stopPropagation()">${b.phone}</a></td>${all?`<td>${esc(b.rest)}</td>`:''}`;
+  const when = b => `<td>${dShort(b.day)}</td><td>${fmtM(b.from)}</td><td>${fmtM(b.to)}</td><td class="sub2" style="font-size:13px">${dMid(b.created)}</td>`;
+  const gst = b => `<td class="num">${b.guests}${b.kids?`<div class="sub2">${b.kids} kid${b.kids>1?'s':''}</div>`:''}</td>`;
+  const row = b => {
+    if(st==='accepted'){ const past=b.day<today;
+      return `<tr style="cursor:default"><td><div class="oid">#${b.id}</div></td><td><span class="tno">${b.table}</span></td>${cust(b)}${gst(b)}<td class="num">${b.deposit?gbp0(b.deposit):'<span class="dim">—</span>'}</td>${when(b)}
+        <td class="stk"><div class="inline-acts">${past?'<span class="dim" style="font-size:13px">Passed</span>':`<button class="btn btn-sm btn-sec" onclick="tbEdit(${b.id})"><span class="ms">edit</span>Edit</button><button class="btn btn-sm btn-danger-o" onclick="tbDelete(${b.id})"><span class="ms">delete</span>Delete</button>`}</div></td></tr>`; }
+    const why = `<td style="white-space:normal;min-width:170px;max-width:230px;color:var(--ink)">${esc(b.reason)}<div class="sub2" style="white-space:normal">${st==='rejected'?'Rejected':'Deleted'} ${dMid(b.when)}${b.deposit&&(st==='rejected'||b.refunded)?` · ${gbp0(b.deposit)} refunded`:''}</div></td>`;
+    if(st==='rejected') return `<tr style="cursor:default"><td><div class="oid">#${b.id}</div></td>${cust(b)}${why}${gst(b)}${when(b)}</tr>`;
+    const open=S.tbOpen===b.id;
+    return `<tr class="${open?'xo':''}" onclick="S.tbOpen=${open?'null':b.id};render()"><td class="w-x"><button class="xbtn3" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} details for booking ${b.id}"><span class="ms">${open?'expand_less':'expand_more'}</span></button></td>
+      <td><div class="oid">#${b.id}</div></td>${cust(b)}${why}${gst(b)}${when(b)}</tr>
+      ${open?`<tr class="tbx"><td colspan="${cols}"><div class="tbx-in" style="padding-bottom:16px">
+        <div class="kv"><span class="k">Guests</span><span class="v">Adults: ${b.guests-b.kids}<br>Kids: ${b.kids}</span></div>
+        <div class="kv"><span class="k">Table number</span><span class="v">${b.table||'—'}</span></div>
+        <div class="kv"><span class="k">Deposit</span><span class="v">${b.deposit?gbp0(b.deposit)+(b.refunded?' <span class="tag ref">Refunded</span>':' <span class="tag grey">Kept</span>'):'None'}</span></div>
+        <div class="kv"><span class="k">Booking notes</span><span class="v">${b.notes?esc(b.notes):'<span class="dim">None</span>'}</span></div></div></td></tr>`:''}`; };
+  const pg = (n,ic,lbl,dis) => `<button class="pg nav" ${dis?'disabled':''} onclick="S.tbPage=${n};render()" aria-label="${lbl}"><span class="ms">${ic}</span></button>`;
+  return `<section class="card" style="margin-top:16px"><div class="toolbar tbtool">
+      <label class="tbshow">Show <select aria-label="Rows per page" onchange="S.tbPer=+this.value;S.tbPage=1;render()">${[10,25,50,100].map(n=>`<option ${S.tbPer===n?'selected':''}>${n}</option>`).join('')}</select></label>
+      ${st==='accepted'?`<div class="seg ${S.tbDate?'dis':''}"><button class="${S.tbWhen==='upcoming'?'sel':''}" onclick="S.tbWhen='upcoming';S.tbDate='';S.tbPage=1;render()">Upcoming</button><button class="${S.tbWhen==='past'?'sel':''}" onclick="S.tbWhen='past';S.tbDate='';S.tbPage=1;render()">Past</button></div>`:''}
+      <span class="grow"></span>
+      <label class="tbdate ${S.tbDate?'on':''}"><span class="ms">calendar_month</span><input type="date" aria-label="Reservation date" value="${S.tbDate}" onchange="S.tbDate=this.value;S.tbPage=1;render()">${S.tbDate?`<button class="xbtn" aria-label="Clear date" onclick="event.preventDefault();S.tbDate='';S.tbPage=1;render()"><span class="ms sm">close</span></button>`:''}</label>
+      <label class="search" style="width:300px"><span class="ms">search</span><input id="tbq" placeholder="Search table, customer, phone or ID" value="${esc(S.tbQ)}" oninput="S.tbQ=this.value;S.tbPage=1;tbKeep()"></label></div>
+    ${list.length?`<div class="tblwrap" style="margin:0 20px"><table class="t tbt tbl2 ${st==='accepted'?'':'nar'}"><thead><tr>${head}</tr></thead><tbody>${shown.map(row).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">${(S.tbPage-1)*S.tbPer+1}–${Math.min(list.length,S.tbPage*S.tbPer)} of ${list.length} booking${list.length===1?'':'s'}</div><span class="grow"></span>
+        <div class="pages">${pg(1,'keyboard_double_arrow_left','First page',S.tbPage<=1)}${pg(S.tbPage-1,'chevron_left','Previous page',S.tbPage<=1)}
+          <input class="pgin" type="number" min="1" max="${pages}" value="${S.tbPage}" aria-label="Page" onchange="S.tbPage=Math.min(${pages},Math.max(1,+this.value||1));render()"><span class="pgof">/ ${pages}</span>
+          ${pg(S.tbPage+1,'chevron_right','Next page',S.tbPage>=pages)}${pg(pages,'keyboard_double_arrow_right','Last page',S.tbPage>=pages)}</div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">table_restaurant</span></div><p style="color:var(--ink-2);font-weight:500">${q||S.tbDate?'No bookings match':'No bookings here'}</p>${q||S.tbDate?`<button class="btn btn-sec" onclick="S.tbQ='';S.tbDate='';render()">Clear search and date</button>`:''}</div>`}</section>`; }
+function tbKeep(){ const pos=$('#tbq').selectionStart; render(); const q=$('#tbq'); q.focus(); q.setSelectionRange(pos,pos); }
+
+/* ---- actions ---- */
+const mdlHead = t => `<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>`;
+const tbSum = b => `<div class="tbsum"><b>${esc(b.name)}</b> · ${b.guests} guest${b.guests>1?'s':''}${b.kids?` (${guestTxt(b)})`:''}${b.table?` · ${b.table}`:''}<br>${dLong(b.day)}, ${fmtSpan(b)}${!S.tbRest?`<br>${esc(b.rest)}`:''}</div>`;
+function tableOpts(b,cur){ const free=tbFree(b); return TB_TABLES.map(t=>`<option value="${t}" ${t===cur?'selected':''} ${free.includes(t)?'':'disabled'}>${t}${free.includes(t)?'':' (booked)'}</option>`).join(''); }
+function tbAccept(id){ const b=tbGet(id), free=tbFree(b);
+  modal(`${mdlHead('Accept booking #'+b.id)}<div class="mdl-b">${tbSum(b)}
+    <div><label class="lbl12" for="tbTable">Table <span class="req">*</span></label><select class="inp" id="tbTable">${tableOpts(b,free[0])}</select>
+    <div class="sub2" style="white-space:normal;margin-top:6px">${free.length} of ${TB_TABLES.length} tables free at that time. Booked tables are greyed out.</div></div>
+    <div class="sub2" style="white-space:normal;margin:0">${esc(b.name.split(' ')[0])} gets a confirmation text with the table number.</div></div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="tbDoAccept(${id})" ${free.length?'':'disabled'}><span class="ms">check</span>Accept booking</button></div>`); }
+function tbDoAccept(id){ const b=tbGet(id), t=$('#tbTable').value; b.status='accepted'; b.table=t; closeModal(); render();
+  toast(`Booking #${id} accepted · ${t} on ${dShort(b.day)}. ${esc(b.name.split(' ')[0])} notified`, ()=>{ b.status='new'; b.table=null; render(); }); }
+/* reason picker: a list to tap, plus a row to type a new reason (kept in the list for next time) */
+function reasonFld(list){ return `<div><span class="lbl12" id="whyL">Reason <span class="req">*</span></span>
+  <div class="rlist" role="radiogroup" aria-labelledby="whyL">${list.map(r=>`<label class="ropt"><input type="radio" name="why" value="${esc(r)}" onchange="tbWhyOk()"><span>${esc(r)}</span></label>`).join('')}
+    <label class="ropt rnew"><input type="radio" name="why" value="" id="whyNew" onchange="tbWhyOk();$('#tbWhyO').focus()"><input class="rin" id="tbWhyO" placeholder="Add a new reason…" maxlength="120" oninput="$('#whyNew').checked=true;tbWhyOk()"></label></div>
+  <span class="ferr" id="er_why"></span></div>`; }
+function tbWhyOk(){ $('#er_why').textContent=''; $('.rlist').classList.remove('bad'); }
+function readReason(list){ const c=$('input[name=why]:checked'); if(!c){ $('#er_why').textContent='Choose a reason, or add a new one.'; $('.rlist').classList.add('bad'); return null; }
+  if(c.value) return c.value; const o=$('#tbWhyO').value.trim(); if(!o){ $('#er_why').textContent='Write the new reason.'; $('#tbWhyO').focus(); return null; }
+  if(!list.some(r=>r.toLowerCase()===o.toLowerCase())) list.push(o); return o; }
+function tbReject(id){ const b=tbGet(id);
+  modal(`${mdlHead('Reason to reject · <span style="color:var(--orange)">#'+b.id+'</span>')}<div class="mdl-b">${tbSum(b)}${reasonFld(TB_REJECT)}
+    ${b.deposit?`<div class="note" style="margin:0"><span class="ms">info</span><div>The <b>${gbp0(b.deposit)}</b> deposit is refunded to the customer.</div></div>`:''}</div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Close</button><button class="btn btn-danger" onclick="tbDoReject(${id})">Reject booking</button></div>`); }
+function tbDoReject(id){ const r=readReason(TB_REJECT); if(r===null) return; const b=tbGet(id); b.status='rejected'; b.reason=r; b.when=Date.now(); closeModal(); render();
+  toast(`Booking #${id} rejected. ${esc(b.name.split(' ')[0])} notified`, ()=>{ b.status='new'; delete b.reason; render(); }); }
+function tbDelete(id){ const b=tbGet(id);
+  modal(`${mdlHead('Reason to delete · <span style="color:var(--orange)">#'+b.id+'</span>')}<div class="mdl-b">${tbSum(b)}${reasonFld(TB_DELETE)}
+    ${b.deposit?`<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="tbRef" checked style="accent-color:var(--orange)"> Refund the ${gbp0(b.deposit)} deposit</label>`:''}
+    <div class="sub2" style="white-space:normal;margin:0">Table ${b.table} becomes free again and the booking moves to Deleted.</div></div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Close</button><button class="btn btn-danger" onclick="tbDoDelete(${id})">Delete booking</button></div>`); }
+function tbDoDelete(id){ const r=readReason(TB_DELETE); if(r===null) return; const b=tbGet(id), ref=$('#tbRef'); b.status='deleted'; b.reason=r; b.when=Date.now(); b.refunded=!!(ref&&ref.checked); S.tbOpen=null; closeModal(); render();
+  toast(`Booking #${id} deleted${b.refunded?`, ${gbp0(b.deposit)} refunded`:''}. ${esc(b.name.split(' ')[0])} notified`, ()=>{ b.status='accepted'; b.refunded=false; render(); }); }
+function tbEdit(id){ const b=tbGet(id);
+  modal(`${mdlHead('Edit booking #'+b.id)}<div class="mdl-b">
+    <div class="grid2"><div><label class="lbl12" for="eDay">Date</label><input type="date" class="inp" id="eDay" value="${isoDay(b.day)}" min="${isoDay(startOfDay())}" onchange="tbEditTables(${id})"></div>
+      <div><label class="lbl12" for="eTab">Table</label><select class="inp" id="eTab">${tableOpts(b,b.table)}</select></div>
+      <div><label class="lbl12" for="eF">From</label><input type="time" class="inp" id="eF" step="900" value="${toHM(b.from)}" onchange="tbEditTables(${id})"></div>
+      <div><label class="lbl12" for="eT">To</label><input type="time" class="inp" id="eT" step="900" value="${toHM(b.to)}" onchange="tbEditTables(${id})"></div>
+      <div><label class="lbl12" for="eA">Adults</label><input type="number" class="inp" id="eA" min="1" max="30" value="${b.guests-b.kids}"></div>
+      <div><label class="lbl12" for="eK">Kids</label><input type="number" class="inp" id="eK" min="0" max="20" value="${b.kids}"></div></div>
+    <span class="ferr" id="er_time" style="margin-top:-8px"></span>
+    <div><label class="lbl12" for="eN">Booking notes</label><textarea class="inp" id="eN" maxlength="200">${esc(b.notes)}</textarea></div>
+    <div class="sub2" style="white-space:normal;margin:0">${esc(b.name.split(' ')[0])} gets a text if the date, time, table or party size changes.</div></div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="tbDoEdit(${id})">Save changes</button></div>`); }
+function tbDraft(id){ const b=tbGet(id), dv=$('#eDay').value; if(!dv) return null; const [y,m,d]=dv.split('-').map(Number); return {...b, day:startOfDay(Math.round((startOfDay()-new Date(y,m-1,d).getTime())/86400000)), from:toMin($('#eF').value||'00:00'), to:toMin($('#eT').value||'00:00')}; }
+function tbEditTables(id){ const n=tbDraft(id); if(!n) return; const cur=$('#eTab').value; $('#eTab').innerHTML=tableOpts(n,cur); }
+function tbDoEdit(id){ const b=tbGet(id), n=tbDraft(id); $('#er_time').textContent='';
+  if(!n){ $('#er_time').textContent='Choose a date.'; return; }
+  if(n.to<=n.from){ $('#er_time').textContent='The end time must be after the start time.'; return; }
+  const a=Math.max(0,Math.round(+$('#eA').value||0)), k=Math.max(0,Math.round(+$('#eK').value||0));
+  if(a<1){ $('#er_time').textContent='At least 1 adult.'; return; }
+  const t=$('#eTab').value; if(TBK.some(x=>tbClash(n,x)&&x.table===t)){ $('#er_time').textContent=`${t} is already booked at that time. Choose another table.`; return; }
+  const prev={...b}, changed=n.day!==b.day||n.from!==b.from||n.to!==b.to||t!==b.table||a+k!==b.guests||k!==b.kids;
+  Object.assign(b,{day:n.day,from:n.from,to:n.to,table:t,guests:a+k,kids:k,notes:$('#eN').value.trim()}); closeModal();
+  if(S.tbTab==='new'&&b.day!==prev.day) tbDay(b.day); else render();
+  toast(`Booking #${id} updated${changed?`. ${esc(b.name.split(' ')[0])} notified`:''}`, ()=>{ Object.assign(b,prev); render(); }); }
 
 /* =========================================================
    ORDER DRAWER
@@ -716,7 +978,7 @@ $('#notesX').onclick = () => $('#notes').classList.remove('show');
 function render(){ setHead(); ({all:renderAll, live:renderLive, partners:renderPartners, tables:renderTables})[S.view](); }
 try { const pf = sessionStorage.getItem('dgPartner'); if(pf){ sessionStorage.removeItem('dgPartner'); if(PARTNERS.find(p=>p.n===pf)) S.partners.add(pf); else S.q = pf; } } catch(e) {}
 route();
-setInterval(()=>{ if(!document.querySelector('.menu.show') && document.activeElement.id!=='q' && !$('#modal').classList.contains('show')) render(); if(S.open) drawer(); }, 30000);
+setInterval(()=>{ if(!document.querySelector('.menu.show') && !['q','tbq'].includes(document.activeElement.id) && !$('#modal').classList.contains('show')) render(); if(S.open) drawer(); }, 30000);
 </script>
 </body>
 </html>

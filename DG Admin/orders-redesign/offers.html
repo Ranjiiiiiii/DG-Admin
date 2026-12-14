@@ -46,6 +46,26 @@
 .cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
 .notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
 .mdl.wide{width:600px}
+.ostat{display:flex;gap:6px;flex-wrap:wrap;padding:16px 20px 0}
+.ostat button{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:16px;background:#fff;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.ostat button span{font-size:12px;color:var(--ink-3)}
+.ostat button.sel{background:var(--orange);border-color:var(--orange);color:#fff}.ostat button.sel span{color:#fff}
+.ostat button.fix{border-color:#f8c6bf;color:#a8281a}.ostat button.fix.sel{background:var(--red);border-color:var(--red);color:#fff}
+.oname{color:var(--ink);font-weight:500;text-decoration:none}.oname:hover{color:var(--orange);text-decoration:underline}
+.linkb{border:0;background:none;padding:0;color:var(--orange);font-weight:500;cursor:pointer;font-size:13px;text-decoration:none}.linkb:hover{text-decoration:underline}
+tr.flash td{animation:fl 2.4s ease-out}@keyframes fl{0%,40%{background:#fff3e8}100%{background:transparent}}
+a.opt{text-decoration:none}
+.xbtn2{width:28px;height:28px;border:0;background:none;border-radius:6px;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:transform .15s}
+.xbtn2:hover{background:var(--head);color:var(--orange)}.xbtn2.open{transform:rotate(90deg);color:var(--orange)}
+.ocell{display:flex;gap:6px;align-items:flex-start}
+.cchips{display:flex;flex-wrap:wrap;gap:4px;max-width:240px}.cchip{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--head);border:1px solid var(--border-2);color:var(--ink-2);white-space:nowrap}
+.cchip.off{text-decoration:line-through;color:var(--muted)}
+tr.subr>td,.t tbody tr.subr:hover>td{background:#fcfcfd!important;padding:0 16px 14px 50px!important}
+.lt{width:100%;border-collapse:collapse;font-size:13px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+.t .lt th,.lt th{background:var(--head);border:0;text-transform:none;letter-spacing:0;height:auto;font-weight:500;color:var(--ink-3);text-align:left;padding:7px 12px;font-size:12px}
+.t .lt td,.lt td{height:auto;padding:8px 12px;border-top:1px solid var(--border-2);color:var(--ink-2);vertical-align:middle}
+.lt tfoot td{background:#fff}
+.t .lt thead tr{background:var(--head)}.t .lt thead th{color:var(--ink-3);height:34px;font-size:12px;padding:6px 12px}.t .lt td{height:44px;font-size:13px}.t .lt tbody tr:hover td{background:#fffaf6}
 </style>
 </head>
 <body>
@@ -66,6 +86,7 @@
               <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
               <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
               <a href="#" onclick="toast('Opens Cuisines');return false">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
             </div>
           </div>
           <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
@@ -77,9 +98,9 @@
       <div>
         <p class="grp-label">System</p>
         <div class="items">
-          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
-          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
         </div>
       </div>
@@ -134,13 +155,14 @@
   </div>
   <h5>Tabs</h5>
   <ol>
-    <li><b>Partner discounts</b>: the current Offers page.</li>
+    <li><b>Offers</b>: replaces Offer Category + View Offer Category + View Offer. One <b>Create offer</b> page: restaurant + offer category name, discount type (Buy X get Y / Spend &amp; save), then any number of item categories, each with its own items, dates and on/off. Expand a row to see its item categories.</li>
+    <li><b>Restaurant discount</b>: the current Offers page (flat % per restaurant).</li>
     <li><b>Coupons</b>: replaces Coupon (create + list), with usage and expiry.</li>
-    <li><b>Category deals</b>: replaces Offer Category / View Offer Category ("Click Deal ON" per menu category).</li>
-    <li><b>Redemptions</b>: replaces View Offer (orders that used an offer or coupon).</li>
+    <li><b>Redemptions</b>: orders that used an offer or coupon.</li>
   </ol>
 </div>
 
+<script src="offers-data.js"></script>
 <script>
 /* ================= Mock data (partners + values mirror the live Offers page) ================= */
 let seed = 31; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -166,7 +188,7 @@ const RED = Array.from({length:24},(_,k)=>{ const p=pick(P.filter(x=>x.disc)); c
   return {order:String(10000000+Math.floor(rnd()*89999999)), partner:cp&&cp.partner!=='All partners'?cp.partner:p.name, src: cp? 'Coupon '+cp.code : 'Partner discount '+p.disc+'%', amount:amt, disc:+Math.min(d,amt).toFixed(2), at:NOW-Math.floor(k*170+rnd()*120)*60000}; });
 
 /* ================= State / helpers ================= */
-const S={tab:'discounts', q:'', has:'any', open:'any', sort:{k:'id',d:1}, page:1, per:10, sel:new Set(), editing:null, cq:'', cstatus:'any', catPartner:1};
+const S={tab:['offers','discounts','coupons','redemptions'].includes(location.hash.slice(1))?location.hash.slice(1):'offers', oq:'', orid:'any', otype:'any', ost:'all', oexp:new Set(), q:'', has:'any', open:'any', sort:{k:'id',d:1}, page:1, per:10, sel:new Set(), editing:null, cq:'', cstatus:'any', catPartner:1};
 const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=v=>'£'+Number(v).toFixed(2);
@@ -177,12 +199,12 @@ const ago=t=>{ const m=Math.floor((Date.now()-t)/60000); return m<1?'just now':m
 const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const schedTxt=s=>s.t==='always'?'Always on':s.t==='until'?(s.d<NOW?'<span style="color:var(--red)">Ended '+fmtD(s.d)+'</span>':'Until '+fmtD(s.d)):s.days.map(d=>DOW[d]).join(', ')+' · '+s.from+'–'+s.to;
 const appliesTxt=a=>a==='both'?'Delivery & collection':a==='collection'?'Collection only':'Delivery only';
-const TABS=[['discounts','Partner discounts','percent'],['coupons','Coupons','confirmation_number'],['categories','Category deals','category'],['redemptions','Redemptions','receipt_long']];
+const TABS=[['offers','Offers','sell'],['discounts','Restaurant discount','percent'],['coupons','Coupons','confirmation_number'],['redemptions','Redemptions','receipt_long']];
 
 function setHead(){
   const a = {discounts:`<button class="btn btn-sec2" onclick="exportCsv()"><span class="ms">download</span>Export</button><button class="btn btn-primary" onclick="bulkModal([])"><span class="ms">percent</span>Set discount</button>`,
     coupons:`<button class="btn btn-primary" onclick="couponModal()"><span class="ms">add</span>Create coupon</button>`,
-    categories:`<button class="btn btn-primary" onclick="saveCats()"><span class="ms">save</span>Save deals</button>`,
+    offers:`<a class="btn btn-primary" href="offer-new.html"><span class="ms">add</span>Create offer</a>`,
     redemptions:`<button class="btn btn-sec2" onclick="toast('Exported redemptions')"><span class="ms">download</span>Export</button>`}[S.tab];
   $('#headActs').innerHTML=a;
 }
@@ -197,8 +219,8 @@ function kpis(){
     <button class="kpi" onclick="S.tab='coupons';render()"><div class="ic blue"><span class="ms">confirmation_number</span></div><div><div class="k">Active coupons</div><div class="v">${activeC}</div><div class="d">${expiring} expiring this week</div></div></button>
   </div>`;
 }
-function render(){ setHead(); const body={discounts:rDiscounts,coupons:rCoupons,categories:rCategories,redemptions:rRedemptions}[S.tab]();
-  $('#content').innerHTML = kpis()+`<section class="card"><div class="tabs">${TABS.map(([k,l,i])=>`<button class="tab ${S.tab===k?'sel':''}" onclick="S.tab='${k}';S.sel.clear();render()"><span class="ms sm">${i}</span>${l}${k==='coupons'?`<span class="n">${C.length}</span>`:''}</button>`).join('')}</div>${body}</section>`;
+function render(){ setHead(); const body={offers:rOffers,discounts:rDiscounts,coupons:rCoupons,redemptions:rRedemptions}[S.tab]();
+  $('#content').innerHTML = kpis()+`<section class="card"><div class="tabs">${TABS.map(([k,l,i])=>`<button class="tab ${S.tab===k?'sel':''}" onclick="S.tab='${k}';S.sel.clear();history.replaceState(null,'','#${k}');render()"><span class="ms sm">${i}</span>${l}${k==='coupons'?`<span class="n">${C.length}</span>`:k==='offers'?`<span class="n">${OFFERS.length}</span>`:''}</button>`).join('')}</div>${body}</section>`;
   const ind=$('[data-ind]'); if(ind) ind.indeterminate=true; if(S.editing){ const i=$('#inl'); if(i){ i.focus(); i.select(); } } }
 function chip(on,icon,label,menu,clear){ return `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${esc(label)}</b>`:label}<span class="ms">expand_more</span>${on?`<span class="ms x" onclick="event.stopPropagation();${clear};render()">cancel</span>`:''}</button><div class="menu">${menu}</div></div>`; }
 function pager(n){ const pages=Math.max(1,Math.ceil(n/S.per)); if(S.page>pages) S.page=pages; const b=[]; for(let i=1;i<=pages;i++) b.push(`<button class="pg ${i===S.page?'sel':''}" onclick="S.page=${i};render()">${i}</button>`);
@@ -333,17 +355,65 @@ function saveCoupon(id){ const code=$('#cc').value.trim().toUpperCase(), partner
   const d={code,partner,type:$('#ct').value,val:+$('#cv').value,usage:$('#cu').value,until:new Date($('#cd').value+'T23:59').getTime(),minOrder:+$('#cm').value||0};
   if(id) Object.assign(C.find(x=>x.id===id),d); else C.unshift({id:C.length+100,used:0,status:'active',...d}); closeModal(); S.tab='coupons'; render(); toast(`Coupon ${code} ${id?'saved':'created'}`); }
 
-/* ================= Tab 3: Category deals ================= */
-function rCategories(){ const p=P.find(x=>x.id===S.catPartner); const cats=CATDEALS[p.id];
-  return `<div class="selp"><label class="lbl12" style="margin:0" for="cpk">Partner</label><select class="inp" id="cpk" onchange="S.catPartner=+this.value;render()" style="width:280px">${P.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>
-      <span class="sub2">Whole-menu discount: <b style="color:var(--orange)">${p.disc?p.disc+'% off':'none'}</b></span>
-      <span class="grow"></span><button class="btn btn-sm btn-sec2" onclick="CATDEALS[${p.id}].forEach(c=>c.on=false);render()">Turn all off</button></div>
-    <div class="tblwrap" style="margin:16px 20px 20px"><table class="t" style="min-width:640px"><thead><tr><th>Menu category</th><th>Deal</th><th>Category discount</th><th>Customers see</th></tr></thead>
-    <tbody>${cats.map((c,i)=>`<tr style="cursor:default"><td style="color:var(--ink)">${esc(c.name)}</td>
-      <td><label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer"><input type="checkbox" class="sw" ${c.on?'checked':''} onchange="CATDEALS[${p.id}][${i}].on=this.checked;render()"><span class="${c.on?'deal-on':''}">${c.on?'Deal on':'Off'}</span></label></td>
-      <td><div class="inl"><input type="number" min="0" max="50" value="${c.disc}" ${c.on?'':'disabled'} style="${c.on?'':'border-color:var(--border);background:var(--head)'}" onchange="CATDEALS[${p.id}][${i}].disc=+this.value;render()" aria-label="${esc(c.name)} discount"><span>%</span></div></td>
-      <td>${c.on&&c.disc?`<span class="ttag orange">${c.disc}% off ${esc(c.name)}</span>`:c.on?'<span class="tag warn">Deal on but 0%</span>':'<span style="color:var(--muted)">—</span>'}</td></tr>`).join('')}</tbody></table></div>`; }
-function saveCats(){ toast('Category deals saved for '+P.find(x=>x.id===S.catPartner).name); }
+/* ================= Tab 1: Offers (replaces Offer Category + View Offer Category + View Offer) ================= */
+let OFFERS=loadOffers(), flashId=null;
+try{ const f=JSON.parse(sessionStorage.getItem('dgOfferFlash')); sessionStorage.removeItem('dgOfferFlash'); if(f){ flashId=f.id; S.oexp.add(f.id); setTimeout(()=>toast(esc(f.msg)),300); } }catch(e){}
+const OST=[['all','All'],['live','Live'],['scheduled','Scheduled'],['paused','Paused'],['draft','Drafts'],['ended','Ended'],['fix','Needs a restaurant']];
+function oMatch(o,st){ return st==='all'||(st==='fix'?!o.rid:offerState(o)[0]===st); }
+function oList(){ const q=S.oq.toLowerCase().trim(); return OFFERS.filter(o=>(!q||(o.name+' '+(restName(o.rid)||'')+' '+ruleTxt(o)+' '+o.lines.map(l=>l.cat).join(' ')).toLowerCase().includes(q))&&(S.orid==='any'||String(o.rid)===S.orid)&&(S.otype==='any'||o.type===S.otype)&&oMatch(o,S.ost)); }
+function rel(o){ const st=offerState(o)[0], dd=t=>Math.max(1,Math.round(Math.abs(t-Date.now())/DAY));
+  return st==='ended'?`Ended ${dd(o.end)} day${dd(o.end)>1?'s':''} ago`:st==='scheduled'?`Starts in ${dd(o.start)} day${dd(o.start)>1?'s':''}`:o.end-Date.now()<3*DAY?`<span style="color:#b99726">Ends in ${dd(o.end)} day${dd(o.end)>1?'s':''}</span>`:`Ends in ${dd(o.end)} days`; }
+function rOffers(){ const l=oList(), view=l.slice((S.page-1)*S.per,S.page*S.per), fix=OFFERS.filter(o=>!o.rid).length;
+  const anyF=S.oq||S.orid!=='any'||S.otype!=='any';
+  const used=[...new Set(OFFERS.map(o=>o.rid).filter(Boolean))].sort((a,b)=>restName(a).localeCompare(restName(b)));
+  return `${fix?`<div class="note" style="margin:16px 20px 0"><span class="ms">link_off</span><div><b>${fix} offers aren't linked to a restaurant</b>, so customers never see them (this is the "Warning: Trying to access array offset" error on the current View Offer page). <button class="linkb" onclick="S.ost='fix';S.page=1;render()">Show them</button></div></div>`:''}
+    <div class="ostat">${OST.map(([k,lb])=>{ const n=OFFERS.filter(o=>oMatch(o,k)).length; return k==='fix'&&!n?'':`<button class="${S.ost===k?'sel':''} ${k==='fix'?'fix':''}" onclick="S.ost='${k}';S.page=1;render()">${lb}<span>${n}</span></button>`; }).join('')}</div>
+    <div class="toolbar">
+      <label class="search"><span class="ms">search</span><input id="oq" placeholder="Offer or restaurant" value="${esc(S.oq)}" oninput="S.oq=this.value;S.page=1;keepO()"></label>
+      ${chip(S.orid!=='any','storefront',S.orid==='any'?'Restaurant':restName(+S.orid),`<button class="opt ${S.orid==='any'?'sel':''}" onclick="S.orid='any';S.page=1;render()">All restaurants</button>`+used.map(r=>`<button class="opt ${S.orid===String(r)?'sel':''}" onclick="S.orid='${r}';S.page=1;render()">${esc(restName(r))}</button>`).join(''),"S.orid='any'")}
+      ${chip(S.otype!=='any','category',S.otype==='any'?'Type':S.otype==='bxgy'?'Buy X get Y':'Spend & save',[['any','All types'],['bxgy','Buy X, get Y free'],['spend','Spend & save']].map(([k,v])=>`<button class="opt ${S.otype===k?'sel':''}" onclick="S.otype='${k}';S.page=1;render()">${v}</button>`).join(''),"S.otype='any'")}
+      ${anyF?`<button class="clear-all" onclick="S.oq='';S.orid='any';S.otype='any';render()">Clear all</button>`:''}
+    </div>
+    ${l.length?`<div class="tblwrap" style="margin:0 20px 8px"><table class="t" style="min-width:980px"><thead><tr><th>Offer category</th><th>Restaurant</th><th>Item categories</th><th>Runs</th><th style="text-align:right">Used</th><th>Status</th><th>On / off</th><th></th></tr></thead><tbody>
+      ${view.map(o=>{ const [st,lb,tg]=offerState(o), canTog=st!=='ended'&&st!=='draft';
+        const open=S.oexp.has(o.id);
+        return `<tr class="${o.id===flashId?'flash':''}" style="cursor:default">
+        <td><div class="ocell"><button class="xbtn2 ${open?'open':''}" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} item categories of ${esc(o.name)}" onclick="togExp(${o.id})"><span class="ms">chevron_right</span></button><div><a class="oname" href="offer-new.html?view=${o.id}">${esc(o.name)}</a> <span class="ttag ${o.type==='bxgy'?'orange':'blue'}" style="margin-left:4px">${o.type==='bxgy'?'Buy X get Y':'Spend &amp; save'}</span><div class="sub2" style="white-space:normal">${esc(ruleTxt(o))}</div></div></div></td>
+        <td>${o.rid?esc(restName(o.rid)):`<span class="tag err plain">No restaurant</span> <a class="linkb" href="offer-new.html?id=${o.id}">Link</a>`}</td>
+        <td><div class="cchips">${o.lines.slice(0,3).map(l=>`<span class="cchip ${l.on?'':'off'}">${esc(catName(l.cat))}</span>`).join('')}${o.lines.length>3?`<button class="linkb" style="font-size:12px" onclick="togExp(${o.id})">+${o.lines.length-3} more</button>`:''}</div></td>
+        <td style="white-space:nowrap">${odD(o.start)} – ${odD(o.end)}<div class="sub2">${rel(o)}</div></td>
+        <td style="text-align:right;font-variant-numeric:tabular-nums">${o.uses}<div class="sub2">orders</div></td>
+        <td><span class="tag ${tg}">${lb}</span></td>
+        <td>${st==='draft'?`<button class="btn btn-sm btn-sec" onclick="publish(${o.id})">Publish</button>`:`<input type="checkbox" class="sw" ${o.status==='active'?'checked':''} ${canTog?'':'disabled title="Ended. Edit the dates to run it again"'} onchange="togOffer(${o.id},this)" aria-label="${esc(o.name)} on or off">`}</td>
+        <td><button class="btn btn-sm btn-icon" aria-label="More actions for ${esc(o.name)}" onclick="oMenu(event,${o.id})"><span class="ms">more_vert</span></button></td></tr>${open?subRows(o):''}`; }).join('')}
+    </tbody></table></div>${pager(l.length)}`
+    :`<div class="empty"><div class="circ"><span class="ms">sell</span></div><p style="color:var(--ink)">${OFFERS.length?'No offers match':'No offers yet'}</p><p>${OFFERS.length?'Try another filter.':'Create a Buy X get Y or Spend & save offer for a restaurant.'}</p>${OFFERS.length?`<button class="btn btn-sec2" onclick="S.oq='';S.orid='any';S.otype='any';S.ost='all';render()">Clear filters</button>`:`<a class="btn btn-primary" href="offer-new.html"><span class="ms">add</span>Create offer</a>`}</div>`}`; }
+function togExp(id){ S.oexp.has(id)?S.oexp.delete(id):S.oexp.add(id); render(); }
+/* Expanded row = the old "View Offer Category" table for this offer */
+function subRows(o){ return `<tr class="subr"><td colspan="8"><table class="lt"><thead><tr><th>Item category</th><th>Items</th><th>Days</th><th>Start</th><th>End</th><th>Status</th><th>On / off</th></tr></thead><tbody>
+  ${o.lines.map((l,i)=>{ const [st,lb,tg]=lineState(o,l); return `<tr><td style="color:var(--ink);font-weight:500">${esc(catName(l.cat))}</td><td>${esc(lineTxt(l))}</td><td style="white-space:nowrap">${esc(daysTxt(l.days))}</td><td style="white-space:nowrap">${odDT(l.start)}</td><td style="white-space:nowrap">${odDT(l.end)}</td><td><span class="tag ${tg}">${lb}</span></td>
+    <td>${o.status==='draft'?'<span class="sub2">Publish the offer first</span>':`<input type="checkbox" class="sw" ${l.on?'checked':''} onchange="togLine(${o.id},${i},this)" aria-label="${esc(catName(l.cat))} on or off">`}</td></tr>`; }).join('')}
+  </tbody><tfoot><tr><td colspan="7"><a class="linkb" href="offer-new.html?id=${o.id}#cats"><span class="ms sm" style="vertical-align:-3px">add</span> Add or edit item categories</a></td></tr></tfoot></table></td></tr>`; }
+function togLine(id,i,cb){ const o=OFFERS.find(x=>x.id===id), l=o.lines[i];
+  if(cb.checked&&!o.rid){ cb.checked=false; toast(`Link "${esc(o.name)}" to a restaurant first`); return; }
+  l.on=cb.checked; span(o); saveOffers(OFFERS); render();
+  toast(`${esc(catName(l.cat))} ${l.on?'added back to':'taken out of'} "${esc(o.name)}"`,()=>{ l.on=!l.on; span(o); saveOffers(OFFERS); render(); }); }
+function keepO(){ const pos=$('#oq').selectionStart; render(); const q=$('#oq'); q.focus(); q.setSelectionRange(pos,pos); }
+function togOffer(id,cb){ const o=OFFERS.find(x=>x.id===id);
+  if(cb.checked&&!o.rid){ cb.checked=false; toast(`Link "${esc(o.name)}" to a restaurant before turning it on`); return; }
+  const prev=o.status; o.status=cb.checked?'active':'paused'; saveOffers(OFFERS); render();
+  toast(`"${esc(o.name)}" ${cb.checked?(offerState(o)[0]==='scheduled'?'scheduled':'is live'):'paused'}`,()=>{ o.status=prev; saveOffers(OFFERS); render(); }); }
+function publish(id){ const o=OFFERS.find(x=>x.id===id); if(!o.rid){ toast('Link a restaurant first'); return; } if(o.end<Date.now()){ toast('The end date has passed. Edit the dates first'); return; }
+  o.status='active'; saveOffers(OFFERS); render(); toast(`"${esc(o.name)}" ${offerState(o)[0]==='scheduled'?'scheduled':'is live'}`,()=>{ o.status='draft'; saveOffers(OFFERS); render(); }); }
+function oMenu(e,id){ e.stopPropagation(); closeMenus(); const o=OFFERS.find(x=>x.id===id); let m=$('#omenu'); if(!m){ m=document.createElement('div'); m.id='omenu'; m.className='menu'; m.style.position='fixed'; document.body.appendChild(m); }
+  const r=e.currentTarget.getBoundingClientRect(); m.style.left='auto'; m.style.right=(innerWidth-r.right)+'px'; const below=innerHeight-r.bottom>180; m.style.top=below?(r.bottom+4)+'px':'auto'; m.style.bottom=below?'auto':(innerHeight-r.top+4)+'px';
+  m.innerHTML=`<a class="opt" href="offer-new.html?view=${id}"><span class="ms sm">visibility</span>View</a><a class="opt" href="offer-new.html?id=${id}"><span class="ms sm">edit</span>Edit</a><a class="opt" href="offer-new.html?dup=${id}"><span class="ms sm">content_copy</span>Duplicate</a><div class="sep"></div><button class="opt" style="color:var(--red)" onclick="closeMenus();delOffer(${id})"><span class="ms sm">delete</span>Delete</button>`; m.classList.add('show'); }
+function delOffer(id){ const o=OFFERS.find(x=>x.id===id);
+  modal(`<div class="mdl-h"><h3>Delete "${esc(o.name)}"?</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${o.uses?`It has been used on <b>${o.uses} orders</b>. Those orders keep their discount; the offer just stops for new orders.`:'It has never been used.'} ${offerState(o)[0]==='live'?'<div class="note"><span class="ms">info</span><div>It\'s live now. To stop it for a while, turn it <b>off</b> instead.</div></div>':''}</div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="doDel(${id})">Delete offer</button></div>`); }
+function doDel(id){ const i=OFFERS.findIndex(x=>x.id===id), o=OFFERS[i]; OFFERS.splice(i,1); saveOffers(OFFERS); closeModal(); render(); toast(`"${esc(o.name)}" deleted`,()=>{ OFFERS.splice(i,0,o); saveOffers(OFFERS); render(); }); }
+window.addEventListener('scroll',()=>{ const m=$('#omenu'); if(m) m.classList.remove('show'); },true);
+document.addEventListener('click',e=>{ if(!e.target.closest('#omenu')&&!e.target.closest('.fchip')) closeMenus(); });
 
 /* ================= Tab 4: Redemptions ================= */
 function rRedemptions(){ const tot=RED.reduce((s,r)=>s+r.disc,0);

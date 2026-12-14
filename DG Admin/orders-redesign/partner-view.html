@@ -73,7 +73,7 @@
 .vh .meta span{display:inline-flex;align-items:center;gap:4px}
 .vh .meta .ms{font-size:16px}
 .vh .nav{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0 24px;border:1px solid var(--border);border-radius:8px}
+.facts{display:grid;grid-template-columns:1.3fr repeat(4,1fr);margin:0 24px;border:1px solid var(--border);border-radius:8px}
 .facts>div{padding:12px 16px;border-left:1px solid var(--border)}
 .facts>div:first-child{border-left:0}
 .facts .k{font-size:12px;color:var(--ink-3)}
@@ -149,6 +149,103 @@
 .lb img{max-width:100%;max-height:100%;border-radius:6px}
 .lb .x{position:absolute;top:16px;right:16px;color:#fff;background:rgba(255,255,255,.12);border:0;width:40px;height:40px;border-radius:50%}
 .lb .cap{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:13px}
+.vs-h .grow{flex:1}
+.ebtn{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:4px;background:#fff;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ebtn:hover{border-color:var(--orange-3);color:var(--orange)}.ebtn .ms{font-size:16px}
+.vs.editing{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange-tint)}
+.vs.editing .vs-h{background:var(--orange-page);color:var(--orange);border-bottom:1px solid var(--orange-3)}
+.vs.saved{animation:sv 1.6s ease-out}
+@keyframes sv{0%{box-shadow:0 0 0 3px rgba(72,203,69,.55);border-color:#48cb45}100%{box-shadow:0 0 0 3px rgba(72,203,69,0)}}
+.ei{height:40px;border:1px solid var(--border);border-radius:5px;padding:0 11px;width:100%;font-size:14px;outline:0;background:#fff;color:var(--ink)}
+.ei:focus{border-color:var(--orange)}.ei.bad{border-color:var(--red)}
+textarea.ei{height:auto;min-height:84px;padding:8px 11px;resize:vertical;line-height:1.5}
+.ferr{color:var(--red);font-size:12px}.ferr:empty{display:none}
+.f .l .req{color:var(--red)}
+.f .l{display:flex;align-items:center;gap:4px}
+.pen{border:0;background:none;padding:0 2px;color:var(--muted);opacity:0;display:inline-flex;border-radius:3px}
+.pen .ms{font-size:15px}.f:hover .pen,.pen:focus{opacity:1}.pen:hover{color:var(--orange)}
+.vs-f{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--orange-3);background:#fff;border-radius:0 0 8px 8px;position:sticky;bottom:-24px;z-index:2}
+.vs-f .grow{flex:1;font-size:12px;color:var(--ink-3)}
+.kbd{font:11px var(--font);border:1px solid var(--border);border-radius:3px;padding:0 4px;color:var(--ink-3)}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:5px;background:#fff;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:4px}
+.pick button.on{background:var(--orange-tint);border-color:var(--orange-3);color:var(--orange)}.pick .ms{font-size:15px}
+.svcl>button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--border);font-size:14px;color:var(--muted);background:#fff}
+.svcl>button.on{border-color:var(--orange-3);background:var(--orange-page);color:var(--ink)}
+.svcl>button .ms{font-size:18px}.svcl>button.on .ms{color:var(--orange)}
+.lockf{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
+.bedit{position:relative}
+.bedit .del{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:flex;align-items:center;justify-content:center;padding:0}
+.bedit .del .ms{font-size:16px}
+.thumbs .up{background:#fff;border:1px dashed #cdd0d7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink-3);font-size:12px;cursor:pointer;aspect-ratio:16/11;border-radius:6px}
+.thumbs .up:hover{border-color:var(--orange);color:var(--orange)}.thumbs .up .ms{font-size:24px;color:var(--orange)}
+.vdr-b.editing{background:var(--orange-page)}
+.vdr-f{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--orange-3);background:#fff;flex:none}
+.vdr-f .grow{flex:1;font-size:12px;color:var(--ink-3);display:flex;align-items:center}
+.cf{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:90;padding:16px}
+.cf.show{display:flex}
+.cfb{width:440px;max-width:100%;background:#fff;border-radius:8px;box-shadow:var(--shadow-md);padding:20px 24px}
+.cfb h3{margin:0 0 8px;font-size:16px;font-weight:600}.cfb p{margin:0 0 18px;color:var(--ink-2);font-size:14px}
+.cff{display:flex;justify-content:flex-end;gap:10px}
+.dirtyd{width:8px;height:8px;border-radius:50%;background:#f7b731;display:inline-block;margin-right:6px}
+.vacts{display:flex;gap:12px;flex-wrap:wrap;padding:0 24px 16px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.vacts .btn .ms{font-size:18px}
+.split{position:relative;display:inline-flex}
+.split>.btn:first-child{border-radius:4px 0 0 4px}
+.split .sp{width:40px;padding:0;border-radius:0 4px 4px 0;border-left:1px solid rgba(255,255,255,.45)}
+.omenu{position:absolute;top:calc(100% + 6px);left:0;min-width:220px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);padding:6px;z-index:5;display:none}
+.omenu.show{display:block}
+.omenu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:4px;text-align:left;font-size:14px;color:var(--ink-2)}
+.omenu button:hover{background:var(--orange-page)}.omenu .ms{font-size:18px;color:var(--orange)}
+.vf .btn-primary .ms{font-size:18px}
+.vs-h .ms.hi{font-size:18px;color:var(--ink-3);margin-right:8px}
+.vs-h .open{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:400;color:#3fae3c;margin-left:12px}
+.vs-h .open i{width:6px;height:6px;border-radius:50%;background:#48cb45}
+.mtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mtiles button{height:48px;border:1px solid var(--orange-3);border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.mtiles button:hover{background:var(--orange-page);color:var(--orange)}.mtiles .ms{font-size:18px;color:var(--ink-3)}
+.cbl{display:flex;flex-wrap:wrap;gap:14px 34px}
+.cbx{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-3);border:0;background:none;padding:0;cursor:default}
+.cbx .bx{width:18px;height:18px;border-radius:3px;border:1.5px solid #c4c4c4;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.cbx .bx .ms{font-size:15px;color:#fff;font-variation-settings:"wght" 700}
+.cbx.on .bx{background:#b3b3b3;border-color:#b3b3b3}
+.cbx.ed{cursor:pointer;color:var(--ink-2)}
+.cbx.ed.on .bx{background:var(--orange);border-color:var(--orange)}
+.cbx.ed:hover .bx{border-color:var(--orange)}
+.cbx.ed:focus-visible{outline:2px solid var(--orange-3);outline-offset:3px;border-radius:3px}
+.edl{font-size:12px;font-weight:500;color:var(--orange);background:var(--orange-tint);border-radius:4px;padding:2px 8px;margin-left:8px}
+.eacts{display:flex;align-items:center;gap:8px}
+.eacts .unsaved{font-size:12px;font-weight:400;color:var(--ink-3);display:flex;align-items:center}
+.vdr-h.editing{background:var(--orange-page);color:var(--orange);border-bottom-color:var(--orange-3)}
+.vdr-h .unsaved{font-size:0}.vdr-h .unsaved .dirtyd{margin:0 2px 0 0}
+.vdr-h .nar{display:none}
+@media (max-width:1100px){.vdr-h .nar{display:flex}}
+.hib{width:28px;height:28px;border-radius:5px;background:#fff;display:inline-flex;align-items:center;justify-content:center;margin-right:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.hib .ms{font-size:17px;color:var(--ink-3)}
+.vs.editing .hib .ms{color:var(--orange)}
+.edtag{font-size:13px;font-weight:500;color:var(--orange)}
+.vs-f .btn,.vdr-f .btn{height:40px}
+.vdr-f{position:static;border-radius:0}
+.msel{position:relative}
+.mbox{min-height:40px;border:1px solid var(--border);border-radius:5px;background:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 34px 5px 8px;cursor:pointer;position:relative;outline:0}
+.mbox:focus,.msel.open .mbox{border-color:var(--orange)}
+.mbox .caret{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--ink-3);font-size:22px}
+.mbox .ph{color:var(--placeholder);padding-left:4px}
+.ctag{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 4px 0 10px;border-radius:4px;background:var(--orange-tint);color:var(--orange);font-size:13px}
+.ctag button{border:0;background:none;color:var(--orange);width:20px;height:20px;border-radius:3px;display:flex;align-items:center;justify-content:center;padding:0}
+.ctag button:hover{background:rgba(244,120,34,.15)}.ctag .ms{font-size:15px}
+.mpop{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--border);border-radius:6px;box-shadow:var(--shadow-md);z-index:6;padding:6px}
+.msrch{display:flex;align-items:center;gap:6px;height:36px;border:1px solid var(--border);border-radius:5px;padding:0 8px;margin-bottom:6px}
+.msrch:focus-within{border-color:var(--orange)}.msrch .ms{font-size:18px;color:var(--ink-3)}
+.msrch input{border:0;outline:0;flex:1;font-size:14px;background:none}
+.mlist{max-height:200px;overflow:auto;display:flex;flex-direction:column}
+.mlist button{display:flex;align-items:center;gap:10px;padding:8px;border:0;background:none;border-radius:4px;text-align:left;font-size:14px;color:var(--ink-2)}
+.mlist button:hover{background:var(--orange-page)}
+.mlist .bx{width:16px;height:16px;border:1.5px solid #c4c4c4;border-radius:3px;display:flex;align-items:center;justify-content:center;flex:none}
+.mlist button.on .bx{background:var(--orange);border-color:var(--orange)}.mlist .bx .ms{font-size:13px;color:#fff;font-variation-settings:"wght" 700}
+.mlist .none{padding:8px;color:var(--muted);font-size:13px}
+.hint{display:flex;gap:6px;align-items:flex-start;font-size:12px;margin-top:2px}.hint .ms{font-size:15px}
+.hint.ok{color:#0a4f9e}.hint.warn{color:#a8281a}
 @media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.kv2,.kv2.c3{grid-template-columns:1fr}.vtabs{overflow-x:auto}}
 @media (max-width:1100px){.vbody,.vbody.closed{grid-template-columns:minmax(0,1fr) 48px}.vbody:not(.closed) .vdr{position:absolute;right:0;top:0;bottom:0;width:min(400px,100%);box-shadow:-8px 0 24px rgba(0,0,0,.14);z-index:3;animation:dr .2s ease}}
 @keyframes dr{from{transform:translateX(24px);opacity:.4}}
@@ -162,15 +259,15 @@
       <div><p class="grp-label">Core Management</p><div class="items">
         <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
         <div><button class="mi open" id="navToggle"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
-          <div class="sub" id="navSub"><a href="partner-view.html" class="sel">Partner List</a><a href="offers.html">Offers</a><a href="index.html#tables">Table Booking</a></div></div>
+          <div class="sub" id="navSub"><a href="partner-view.html" class="sel">Partner List</a><a href="offers.html">Offers</a><a href="index.html#tables">Table Booking</a><a href="faqs.html">FAQs</a></div></div>
         <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
         <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
         <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
       </div></div>
       <div><p class="grp-label">System</p><div class="items">
-        <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
         <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
-        <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+        <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
         <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
       </div></div>
       <div><p class="grp-label">Users</p><div class="items">
@@ -221,7 +318,9 @@
 <div class="vm" id="vm" role="dialog" aria-modal="true" aria-labelledby="vmTitle"><div class="vbox" id="vbox"></div></div>
 <div class="lb" id="lb" role="dialog" aria-label="Image preview"><button class="x" aria-label="Close preview" onclick="closeLb()"><span class="ms">close</span></button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
 <div class="toasts" id="toasts"></div>
+<div class="cf" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="cfb"><h3 id="cfT"></h3><p id="cfM"></p><div class="cff"><button class="btn btn-sec2" id="cfNo"></button><button class="btn btn-primary" id="cfYes"></button></div></div></div>
 
+<script src="partner-edit.js" defer></script>
 <script>
 /* ---------- Data: list values exactly as in your design; detail values = what was entered on Add Partner ---------- */
 const BASE={address:'',city:'Glasgow',postcode:'G51 1BE',country:'United Kingdom',landline1:'0798765432',mobile1:'',email1:'',landline2:'',mobile2:'',email2:'',account:'',sort:'',
@@ -238,7 +337,7 @@ const P=[
  {id:2608,name:'Mr Basrai Edinburgh',url:'basrai.com',status:'deactivated',cuisine:['Indian'],address:'7 Dalry Road',email1:'mrbasrai@gmail.com',svc:{delivery:1,collection:1,takeaway:0,dinein:1,online:0},banners:{home:1,menu:0,offer:0},updated:'3 months ago'},
  {id:2609,name:'Chillies',url:'chillies.com',status:'active',cuisine:['Indian'],address:'2 Ibrox Street',email1:'chillies@gmail.com',svc:{delivery:1,collection:1,takeaway:1,dinein:0,online:1}},
  {id:2610,name:'Marinis',url:'marinis.com',status:'active',cuisine:['Italian'],address:'30 Brand Street',email1:'marinis@marinis.com',account:'72018833',sort:'16-00-15',svc:{delivery:1,collection:0,takeaway:1,dinein:1,online:1},fees:{...BASE.fees,deliveryCharge:3.00}},
-].map(p=>({...BASE,...p,fees:{...BASE.fees,...(p.fees||{})},biz:{...BASE.biz,...(p.biz||{})},banners:{...BASE.banners,...(p.banners||{})}}));
+].map(p=>({...BASE,ordersToday:3+p.id%11,rev30:1200+(p.id%7)*480,rating:(4+(p.id%9)/10).toFixed(1),lastOrder:['2 mins ago','14 mins ago','1 hour ago','35 mins ago'][p.id%4],...p,fees:{...BASE.fees,...(p.fees||{})},biz:{...BASE.biz,...(p.biz||{})},banners:{...BASE.banners,...(p.banners||{})}}));
 const STATUS={active:'Active',waiting:'Waiting',development:'Development',deactivated:'De-activated'};
 const SVC=[['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
 const TABS=[['all','All Partners',80,''],['active','Active',40,'toggle_on'],['development','Development',12,'construction'],['waiting','Waiting',12,'hourglass_empty'],['deactivated','De-activated',12,'notifications_off']];
@@ -264,94 +363,91 @@ document.addEventListener('click',e=>{ if(!e.target.closest('.pop')){ $$('.pop .
 
 /* ---------- View popup ---------- */
 let lastFocus=null;
-function openView(id,btn){ lastFocus=btn||lastFocus; cur=id; revealed=false; btab='home'; renderView(); $('#vm').classList.add('show'); document.body.style.overflow='hidden'; setTimeout(()=>$('#vmClose').focus(),30); }
-function closeView(){ $('#vm').classList.remove('show'); document.body.style.overflow=''; cur=null; lastFocus&&lastFocus.focus(); }
-function step(d){ const l=visible(); const i=l.findIndex(p=>p.id===cur); const n=l[i+d]; if(n){ cur=n.id; revealed=false; btab='home'; renderView(); } }
+function openView(id,btn){ lastFocus=btn||lastFocus; ed=null; E=null; edDirty=false; cur=id; revealed=false; btab='home'; renderView(); $('#vm').classList.add('show'); document.body.style.overflow='hidden'; setTimeout(()=>$('#vmClose').focus(),30); }
+function closeView(){ if(!leaveOk(closeView)) return; ed=null; E=null; $('#vm').classList.remove('show'); document.body.style.overflow=''; cur=null; lastFocus&&lastFocus.focus(); }
+function step(d){ if(!leaveOk(()=>step(d))) return; ed=null; E=null; const l=visible(); const i=l.findIndex(p=>p.id===cur); const n=l[i+d]; if(n){ cur=n.id; revealed=false; btab='home'; renderView(); } }
 const val=(v,fmt)=>v===''||v==null?'<span class="np">Not provided</span>':(fmt?fmt(v):esc(v));
 const tel=v=>v?`<a href="tel:${esc(v.replace(/\s/g,''))}">${esc(v)}</a><button class="cp" title="Copy" aria-label="Copy ${esc(v)}" onclick="copy('${esc(v)}')"><span class="ms">content_copy</span></button>`:val('');
 const mail=v=>v?`<a href="mailto:${esc(v)}">${esc(v)}</a><button class="cp" title="Copy" aria-label="Copy ${esc(v)}" onclick="copy('${esc(v)}')"><span class="ms">content_copy</span></button>`:val('');
-const F=(l,v)=>`<div class="f"><span class="l">${l}</span><span class="v">${v}</span></div>`;
+const F=(l,v,sec,fk)=>`<div class="f"><span class="l">${l}${sec&&ed!==sec?`<button class="pen" title="Edit ${l}" aria-label="Edit ${l}" onclick="startEdit('${sec}','${fk}')"><span class="ms">edit</span></button>`:''}</span><span class="v">${v}</span></div>`;
 function renderView(){
   const p=P.find(x=>x.id===cur); const l=visible(); const idx=l.findIndex(x=>x.id===cur);
   $('#vbox').innerHTML=`
   <div class="vh">
     ${logo(64,6)}
     <div class="who2"><h2 id="vmTitle">${esc(p.name)} <span class="stag ${p.status}">${STATUS[p.status]}</span></h2>
-      <div class="meta"><span>#${p.id}</span><span><span class="ms">restaurant_menu</span>${esc(p.cuisine.join(', '))}</span><span><span class="ms">location_on</span>${esc(p.city)}, ${esc(p.postcode)}</span><a class="url" style="color:var(--blue);text-decoration:none;display:inline-flex;align-items:center;gap:3px" href="https://${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url)}<span class="ms" style="font-size:14px">open_in_new</span></a></div></div>
-    <div class="nav"><button class="btn btn-sm btn-icon" onclick="step(-1)" ${idx<=0?'disabled':''} aria-label="Previous partner" title="Previous (←)"><span class="ms">chevron_left</span></button>${idx+1} of ${l.length}<button class="btn btn-sm btn-icon" onclick="step(1)" ${idx>=l.length-1?'disabled':''} aria-label="Next partner" title="Next (→)"><span class="ms">chevron_right</span></button></div>
-    <button class="xbtn" id="vmClose" onclick="closeView()" aria-label="Close" style="width:32px;height:32px"><span class="ms">close</span></button>
+      <div class="meta"><span>#${p.id}</span><span>${esc(p.cuisine.join(', '))}</span><span><span class="ms">location_on</span>${esc(p.city)}, ${esc(p.postcode)}</span></div></div>
+    <button class="xbtn" id="vmClose" onclick="closeView()" aria-label="Close" style="width:32px;height:32px;align-self:flex-start"><span class="ms">close</span></button>
+  </div>
+  <div class="vacts">
+    <div class="split"><a class="btn btn-primary" href="index.html#all" onclick="return goOrders('all')">View Orders</a><button class="btn btn-primary sp" aria-label="More order views" aria-haspopup="menu" onclick="event.stopPropagation();$('#ordMenu').classList.toggle('show')"><span class="ms">expand_more</span></button>
+      <div class="omenu" id="ordMenu" role="menu"><button role="menuitem" onclick="goOrders('live')"><span class="ms">bolt</span>Live orders</button><button role="menuitem" onclick="goOrders('all')"><span class="ms">receipt_long</span>All orders</button><button role="menuitem" onclick="goOrders('partners')"><span class="ms">bar_chart</span>Partner-wise orders</button></div></div>
+    <button class="btn btn-sec2" onclick="goOrders('tables')"><span class="ms">event_seat</span>Bookings</button>
+    <button class="btn btn-sec2" onclick="toast('Order invoice for ${esc(p.name).replace(/'/g,'')} (this month) downloaded · demo')"><span class="ms">receipt</span>Order invoice</button>
+    <button class="btn btn-sec2" onclick="toast('Book table invoice for ${esc(p.name).replace(/'/g,'')} (this month) downloaded · demo')"><span class="ms">table_restaurant</span>Book table invoice</button>
   </div>
   <div class="facts">
-    <div><div class="k">Services</div><div class="icons">${SVC.map(([k,i,l])=>`<span class="${p.svc[k]?'':'off'}" title="${l}: ${p.svc[k]?'Yes':'No'}"><span class="ms">${i}</span></span>`).join('')}</div></div>
-    <div><div class="k">Commission</div><div class="v">${p.biz.commission}%</div></div>
-    <div><div class="k">Delivery charge</div><div class="v">${p.svc.delivery?money(p.fees.deliveryCharge):'<span style="color:var(--muted);font-weight:400;font-size:14px">No delivery</span>'}</div></div>
-    <div><div class="k">Partner since</div><div class="v">${esc(p.created)}</div></div>
+    <div><div class="k">Services</div><div class="icons">${SVC.slice(0,4).map(([k,i,l])=>`<span class="${p.svc[k]?'':'off'}" title="${l}: ${p.svc[k]?'Yes':'No'}"><span class="ms">${i}</span></span>`).join('')}</div></div>
+    <div><div class="k">Orders Today</div><div class="v">${p.status==='active'?p.ordersToday:'—'}</div></div>
+    <div><div class="k">Revenue (30 days)</div><div class="v">${p.status==='active'?'£'+p.rev30.toLocaleString('en-GB'):'—'}</div></div>
+    <div><div class="k">Rating</div><div class="v">${p.status==='active'?p.rating:'—'}</div></div>
+    <div><div class="k">Last order</div><div class="v">${p.status==='active'?esc(p.lastOrder):'—'}</div></div>
   </div>
-  <div class="vbody ${drOpen?'':'closed'}" id="vbody"><div class="vmain">
-  <div class="vtabs" role="tablist">${[['s1','Restaurant Details'],['s2','Contact Info'],['s3','Business & Pricing']].map(([k,t],i)=>`<button class="${i===0?'sel':''}" data-t="${k}" onclick="jump('${k}')">${t}</button>`).join('')}</div>
+  <div class="vbody ${(drOpen||wideNow())?'':'closed'}" id="vbody"><div class="vmain">
+  <div class="vtabs" role="tablist">${[['s1','Restaurant Details'],['s2','Contact Info'],['sm','Manage']].map(([k,t],i)=>`<button class="${i===0?'sel':''}" data-t="${k}" onclick="jump('${k}')">${t}</button>`).join('')}</div>
   <div class="vb" id="vb">
-    <section class="vs" id="s1"><div class="vs-h">Restaurant Details</div><div class="vs-b">
-      <div class="kv2">
-        ${F('Restaurant Name',esc(p.name))}${F('Address',val(p.address))}
-        ${F('Restaurant Type / Cuisine',p.cuisine.map(c=>`<span class="chip">${esc(c)}</span>`).join(''))}${F('Postcode',val(p.postcode))}
-        ${F('City',val(p.city))}${F('Website URL',p.url?`<a class="lnk" href="https://${esc(p.url)}" target="_blank" rel="noopener">https://${esc(p.url)}</a><span class="ms" style="font-size:15px;color:var(--blue)">open_in_new</span>`:val(''))}
-        ${F('Country',val(p.country))}${F('Status',`<span class="stag ${p.status}">${STATUS[p.status]}</span>`)}
-      </div>
-      <div class="vs-sep"></div><p class="vs-sub">Service Available</p>
-      <div class="svcl">${SVC.map(([k,i,l])=>`<span class="${p.svc[k]?'on':'off'}"><span class="ms">${p.svc[k]?'check_circle':'remove'}</span>${l}</span>`).join('')}</div>
-    </div></section>
-
-    <section class="vs" id="s2"><div class="vs-h">Contact Info</div><div class="vs-b">
-      <p class="vs-sub">Contact Details</p>
-      <div class="kv2 c3">${F('Landline 1',tel(p.landline1))}${F('Mobile 1',tel(p.mobile1))}${F('Email 1',mail(p.email1))}${F('Landline 2',tel(p.landline2))}${F('Mobile 2',tel(p.mobile2))}${F('Email 2',mail(p.email2))}</div>
-      <div class="vs-sep"></div><p class="vs-sub">Banking Details</p>
-      <div class="kv2">${F('Bank Account Number',p.account?`<span class="mask">${revealed?esc(p.account):'•••• '+esc(p.account.slice(-4))}</span><button class="reveal" onclick="revealed=!revealed;renderKeep()"><span class="ms" style="font-size:16px">${revealed?'visibility_off':'visibility'}</span>${revealed?'Hide':'Show'}</button>`:val(''))}${F('Sort Code',p.sort?`<span class="mask">${revealed?esc(p.sort):'••-••-'+esc(p.sort.slice(-2))}</span>`:val(''))}</div>
-    </div></section>
-
-    <section class="vs" id="s3"><div class="vs-h">Business &amp; Pricing</div><div class="vs-b">
-      <p class="vs-sub">Ordering &amp; Fee</p>
-      <div class="kv2">${F('Delivery Charge (£)',money(p.fees.deliveryCharge))}${F('Minimum Cash Order (£)',money(p.fees.minCash))}${F('Minimum Order Fee (£)',money(p.fees.minOrderFee))}${F('Minimum Delivery Fee (£)',money(p.fees.minDeliveryFee))}${F('Service Charge (£)',money(p.fees.serviceCharge))}${F('Carry Bag Fee (£)',money(p.fees.carryBag))}${F('Online Order Fee (£)',money(p.fees.onlineFee))}</div>
-      <div class="vs-sep"></div><p class="vs-sub">Business Settings</p>
-      <div class="kv2">${F('VAT (%)',p.biz.vat+'%')}${F('Commission (%)',p.biz.commission+'%')}${F('Device Cost (£)',money(p.biz.deviceCost))}${F('Installations Pending',p.biz.installs)}${F('Min Fee (£)',money(p.biz.minFee))}</div>
-    </div></section>
+    ${secHTML(p,'s1')}
+    ${secHTML(p,'s2')}
+    <section class="vs" id="sm"><div class="vs-h"><span class="ms hi">tune</span>Manage</div><div class="vs-b"><div class="mtiles">
+      ${[['local_offer','Offers & Coupons'],['schedule','Opening Hours'],['local_shipping','Delivery Charges']].map(([i,l])=>`<button onclick="toast('Opens ${l} for ${esc(p.name).replace(/'/g,'')} · built in partners.html → Manage')"><span class="ms">${i}</span>${l}</button>`).join('')}
+    </div></div></section>
 
   </div></div>
   <aside class="vdr" aria-label="Branding & Review">
-    <div class="vdr-h"><span class="ms lead">palette</span><span class="grow">Branding &amp; Review</span><button class="xbtn" onclick="setDrawer(false)" aria-label="Collapse Branding &amp; Review" title="Collapse" style="width:32px;height:32px"><span class="ms">right_panel_close</span></button></div>
-    <div class="vdr-b" id="vdrb">${drawerHTML(p)}</div>
+    <div class="vdr-h ${ed==='br'?'editing':''}"><span class="ms lead">${ed==='br'?'edit':'star'}</span><span class="grow" style="white-space:nowrap">Branding &amp; Review</span>${ed==='br'?'<span class="edtag">Editing</span>':`<button class="ebtn" onclick="startEdit('br')" aria-label="Edit Branding &amp; Review"><span class="ms">edit</span>Edit</button>`}<button class="xbtn nar" onclick="setDrawer(false)" aria-label="Collapse Branding &amp; Review" title="Collapse" style="width:32px;height:32px"><span class="ms">right_panel_close</span></button></div>
+    <div class="vdr-b ${ed==='br'?'editing':''}" id="vdrb">${drawerHTML(p)}</div>${ed==='br'?editFoot().replace('class="vs-f"','class="vs-f vdr-f"'):''}
     <button class="rail" onclick="setDrawer(true)" aria-label="Open Branding &amp; Review"><span class="ms">right_panel_open</span><span class="vt">Branding &amp; Review</span><span class="n">${p.banners.home+p.banners.menu+p.banners.offer}</span></button>
   </aside></div>
-  <div class="vf"><span class="meta">Created ${esc(p.created)} · Last updated ${esc(p.updated)} by ${esc(p.updatedBy)}</span>
-    <button class="btn btn-sec2" onclick="closeView()">Close</button><a class="btn btn-primary" href="add-partner.html"><span class="ms">edit</span>Edit Partner</a></div>`;
+  <div class="vf"><span class="meta">Created ${esc(p.created)} · Last updated ${esc(p.updated)}${p.updated==='just now'?' by '+esc(p.updatedBy):''}</span>
+    <button class="btn btn-sec2" onclick="closeView()">Close</button><a class="btn btn-primary" href="add-partner.html" onclick="return leaveOk(()=>location.href='add-partner.html')">Open Full Edit Form<span class="ms">open_in_new</span></a></div>`;
   $('#vb').addEventListener('scroll',spy);
 }
 function drawerHTML(p){
+  if(ed==='br') return brandEditHTML(p);
   const n=p.banners[btab];
-  return `<div class="f"><span class="l">Restaurant Logo</span><div class="logo-box">${logo(110,10)}</div></div>
+  return `<div class="f"><span class="l">Restaurant Logo</span><div class="logo-box">${p.logoSrc?`<img src="${p.logoSrc}" alt="Logo" style="max-width:80%;max-height:80%">`:logo(110,10)}</div></div>
     <div class="f"><span class="l">Banners</span><div class="btabs" role="tablist">${[['home','Home'],['menu','Menu'],['offer','Offer']].map(([k,t])=>`<button class="${btab===k?'sel':''}" onclick="btab='${k}';renderDrawer()">${t} Banners<span class="n">${p.banners[k]}</span></button>`).join('')}</div>
-      ${n?`<div class="thumbs">${Array.from({length:Math.min(n,4)}).map((_,i)=>`<button onclick="openLb('${esc(p.name)} — ${btab} banner ${i+1} of ${n}')" aria-label="View banner ${i+1}"><img src="assets/banner.jpg" alt="">${i===0?'<span class="first">Shown first</span>':''}${i===3&&n>4?`<span class="more"><b>+${n-3}</b>More Images</span>`:''}</button>`).join('')}</div>`
+      ${n?`<div class="thumbs">${Array.from({length:Math.min(n,4)}).map((_,i)=>`<button onclick="openLb('${esc(p.name)} — ${btab} banner ${i+1} of ${n}')" aria-label="View banner ${i+1}"><img src="${(p.bannerSrc&&p.bannerSrc[btab]&&p.bannerSrc[btab][i])||'assets/banner.jpg'}" alt="">${i===0?'<span class="first">Shown first</span>':''}${i===3&&n>4?`<span class="more"><b>+${n-3}</b>More Images</span>`:''}</button>`).join('')}</div>`
         :`<div class="noimg"><span class="ms" style="display:block;margin:0 auto 6px;font-size:28px">hide_image</span>No ${btab} banners uploaded</div>`}</div>
-    ${F('About Us',p.about?`<span class="txt">${esc(p.about)}</span>`:val(''))}
-    ${F('Contact Us',p.contactUs?`<span class="txt">${esc(p.contactUs)}</span>`:val(''))}
-    ${F('Google Maps URL',p.maps?`<a class="lnk" href="${esc(p.maps)}" target="_blank" rel="noopener">Open in Google Maps</a><span class="ms" style="font-size:15px;color:var(--blue)">open_in_new</span>`:val(''))}`;
+    ${F('About Us',p.about?`<span class="txt">${esc(p.about)}</span>`:val(''),'br','about')}
+    ${F('Contact Us',p.contactUs?`<span class="txt">${esc(p.contactUs)}</span>`:val(''),'br','contactUs')}
+    ${F('Google Maps URL',p.maps?`<a class="lnk" href="${esc(p.maps)}" target="_blank" rel="noopener">Open in Google Maps</a><span class="ms" style="font-size:15px;color:var(--blue)">open_in_new</span>`:val(''),'br','maps')}`;
 }
 function renderDrawer(){ const d=$('#vdrb'), t=d.scrollTop; d.innerHTML=drawerHTML(P.find(x=>x.id===cur)); d.scrollTop=t; }
 let drOpen=(()=>{ try{ const v=localStorage.getItem('dgViewDrawer'); if(v!==null) return v==='1'; }catch(e){} return matchMedia('(min-width:1101px)').matches; })();
+const wideNow=()=>matchMedia('(min-width:1101px)').matches;
+function goOrders(v){ if(!leaveOk(()=>goOrders(v))) return false; sessionStorage.setItem('dgPartner',P.find(x=>x.id===cur).name); location.href='index.html#'+v; return false; }
+document.addEventListener('click',()=>{ const m=document.getElementById('ordMenu'); m&&m.classList.remove('show'); });
 function setDrawer(o){ drOpen=o; $('#vbody').classList.toggle('closed',!o); try{ localStorage.setItem('dgViewDrawer',o?'1':'0'); }catch(e){} const f=o?$('.vdr-h .xbtn'):$('.rail'); f&&f.focus(); }
 function renderKeep(){ const s=$('#vb').scrollTop; renderView(); const b=$('#vb'); b.style.scrollBehavior='auto'; b.scrollTop=s; b.style.scrollBehavior=''; spy(); }
 function jump(k){ const b=$('#vb'), el=$('#'+k); b.scrollTop = el.offsetTop - b.offsetTop - 4; setSel(k); }
 function setSel(k){ $$('.vtabs button').forEach(x=>x.classList.toggle('sel',x.dataset.t===k)); }
-function spy(){ const b=$('#vb'); let curS='s1'; ['s1','s2','s3'].forEach(k=>{ if($('#'+k).offsetTop - b.offsetTop - 40 <= b.scrollTop) curS=k; }); if(b.scrollTop+b.clientHeight>=b.scrollHeight-4) curS='s3'; setSel(curS); }
+function spy(){ const b=$('#vb'); let curS='s1'; ['s1','s2','sm'].forEach(k=>{ if($('#'+k).offsetTop - b.offsetTop - 40 <= b.scrollTop) curS=k; }); if(b.scrollTop+b.clientHeight>=b.scrollHeight-4) curS='sm'; setSel(curS); }
 function openLb(cap){ $('#lbImg').src='assets/banner.jpg'; $('#lbCap').textContent=cap; $('#lb').classList.add('show'); }
 function closeLb(){ $('#lb').classList.remove('show'); }
 $('#vm').addEventListener('click',e=>{ if(e.target.id==='vm') closeView(); });
+$('#cf').addEventListener('click',e=>{ if(e.target.id==='cf') $('#cf').classList.remove('show'); });
 $('#lb').addEventListener('click',e=>{ if(e.target.id==='lb') closeLb(); });
 document.addEventListener('keydown',e=>{
+  if($('#cf').classList.contains('show')){ if(e.key==='Escape') $('#cf').classList.remove('show'); return; }
   if($('#lb').classList.contains('show')){ if(e.key==='Escape') closeLb(); return; }
   if(!$('#vm').classList.contains('show')) return;
+  const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(ed&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){ e.preventDefault(); saveEdit(); return; }
+  if(ed&&e.key==='Escape'){ cancelEdit(); return; }
+  if(typing&&e.key!=='Tab') return;
   if(e.key==='Escape'){ if(drOpen&&matchMedia('(max-width:1100px)').matches){ setDrawer(false); return; } closeView(); }
-  if(e.key==='ArrowLeft') step(-1); if(e.key==='ArrowRight') step(1);
-  if(e.key==='Tab'){ const f=[...$('#vbox').querySelectorAll('button:not([disabled]),a[href]')]; if(!f.length) return; if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
+  if(e.key==='Tab'){ const f=[...$('#vbox').querySelectorAll('button:not([disabled]),a[href],input:not([type=file]),select,textarea')]; if(!f.length) return; if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
 });
 function copy(t){ navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{}); const el=document.createElement('div'); el.className='toast'; el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">Copied ${esc(t)}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),2200); }
 $('#ham').onclick=()=>$('#app').classList.toggle('nav-open');

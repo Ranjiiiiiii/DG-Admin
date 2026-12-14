@@ -54,6 +54,10 @@
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .lnk{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink-2);text-decoration:none;font-size:13px}
 .lnk:hover{border-color:var(--orange-3);color:var(--orange)}
+button.lnk{font:inherit;font-size:13px;cursor:pointer;text-align:left;width:100%}
+button.lnk{position:relative;white-space:nowrap}
+.lnk .hint{position:absolute;top:-9px;right:8px;border:1px solid #fff;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--orange-tint);color:var(--orange);white-space:nowrap}
+.lnk .hint.w{background:#fef8ea;color:#b99726}
 .lnk .ms{font-size:18px;color:var(--orange)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 16px 0}
 .cmp div{padding:8px 12px;border-top:1px solid var(--border)}
@@ -62,6 +66,106 @@
 .notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
 .sub a .tagnew{font-size:10px;padding:1px 6px;border-radius:8px;background:rgba(255,255,255,.25)}
 .sub a.sel .tagnew{background:var(--orange-tint)}
+/* ===== Manage drill-in screens ===== */
+.crumb{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--ink-3)}
+.crumb button{border:0;background:none;padding:0;color:var(--ink-3);font-size:12px}
+.crumb button:hover{color:var(--orange);text-decoration:underline}
+.crumb .ms{font-size:14px}
+.dr-top h2 .ms{font-size:22px}
+.mg-jump{display:flex;gap:4px;flex-wrap:wrap}
+.mg-jump button{height:32px;display:flex;align-items:center;gap:6px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink-3);font-size:13px}
+.mg-jump button .ms{font-size:18px}
+.mg-jump button .lb{display:none}
+.mg-jump button:hover{border-color:var(--orange-3);color:var(--orange)}
+.mg-jump button.sel{border-color:var(--orange);background:var(--orange-page);color:var(--orange);font-weight:500;padding:0 12px 0 8px}
+.mg-jump button.sel .lb{display:inline}
+.mg-f{display:flex;align-items:center;gap:10px;padding:12px 24px;background:#fff;border-top:1px solid var(--border)}
+.mg-f .grow{flex:1;display:flex;align-items:center;gap:6px;margin:0}
+.dotw{width:8px;height:8px;border-radius:50%;background:#f7b731;display:inline-block}
+.fld{display:flex;flex-direction:column;min-width:0}.fld .lbl12{margin-bottom:6px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.linkb{border:0;background:none;padding:0;color:var(--orange);font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px;text-decoration:none;cursor:pointer}
+.linkb .ms{font-size:18px}.linkb:hover{text-decoration:underline}
+.icb{width:28px;height:28px;border:0;background:none;border-radius:5px;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.icb:hover{background:var(--head);color:var(--ink)}.icb .ms{font-size:18px}
+.icb.ok{color:#fff;background:var(--orange)}
+.note .linkb{margin-left:4px}
+#mgErr{background:#fff6f5;border-color:#f8c6bf;color:#a8281a}#mgErr .ms{color:var(--red)}
+.offer-big{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:8px;background:var(--orange-page);border:1px solid var(--orange-3)}
+.offer-big b{font-size:22px;color:var(--orange)}.offer-big span{flex:1;color:var(--ink-2)}
+.offer-big.off{background:var(--head);border-color:var(--border)}.offer-big.off b{color:var(--ink-3)}
+table.mini{width:100%;border-collapse:collapse;font-size:14px}
+table.mini th{text-align:left;font-size:12px;font-weight:500;color:var(--ink-3);padding:10px 16px;border-bottom:1px solid var(--border)}
+table.mini td{padding:10px 16px;border-bottom:1px solid var(--border-2)}
+table.mini tr:last-child td{border-bottom:0}
+table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px}
+.code{font-family:ui-monospace,Menlo,monospace;background:var(--head);border:1px dashed #cdd0d7;border-radius:4px;padding:2px 8px;font-size:13px}
+.mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.day{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border-2)}
+.day:first-child{border-top:0}
+.dname{display:flex;align-items:center;gap:10px;width:150px;height:36px;font-weight:500;color:var(--ink);cursor:pointer;flex:none}
+.day.closed .dname span{color:var(--ink-3);font-weight:400}
+.sess{flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-height:36px;justify-content:center}
+.ses{display:flex;align-items:center;gap:8px}
+.inp.tm{width:132px;height:36px}
+.ses .to{color:var(--ink-3);font-size:13px}
+.nx{font-size:11px;color:#7a6418;background:#fef8ea;border-radius:4px;padding:2px 6px}
+.crow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px}
+.crow .grow{flex:1;color:var(--ink-2)}
+.preview{display:flex;gap:8px;align-items:center;margin-top:14px;padding:10px 12px;border-radius:6px;background:#eaf4ff;color:#0a4f9e;font-size:13px}
+.preview .ms{font-size:18px}
+.mtool{display:flex;gap:10px}.mtool .search{width:auto;height:40px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--border);background:#fff;font-size:13px;color:var(--ink-2)}
+.chips button span{color:var(--ink-3);margin-left:2px}
+.chips button.sel{background:var(--orange);border-color:var(--orange);color:#fff}.chips button.sel span{color:#fff}
+.item .grow,.urow .grow{flex:1;min-width:0}
+.item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--border-2)}
+.item:first-child{border-top:0}
+.item .nm{color:var(--ink)}.item.so .nm{color:var(--muted);text-decoration:line-through}
+.price{border:0;background:none;padding:4px 6px;border-radius:4px;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;align-items:center;gap:4px;font-size:14px}
+.price .ms{font-size:15px;color:transparent}.price:hover{background:var(--head)}.price:hover .ms{color:var(--ink-3)}
+.pe{display:flex;align-items:center;gap:4px}.pe .inp{width:84px;height:32px}
+.av{display:flex;align-items:center;gap:8px;width:118px;font-size:13px;color:var(--ink-3);cursor:pointer}
+.addf{border-color:var(--orange-3)}
+.sec.edit{border-color:var(--orange)}
+.opt-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.opt-row .inp:first-child{flex:1}.opt-row .inp[type=number]{width:96px}
+.pfx{color:var(--ink-3);font-size:13px}
+.optl{display:flex;flex-wrap:wrap;gap:6px}
+.optl span{border:1px solid var(--border);border-radius:5px;padding:4px 10px;font-size:13px;color:var(--ink-2)}.optl b{font-weight:500;color:var(--orange)}
+.urow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--border-2)}
+.urow:first-child{border-top:0}.urow .nm{color:var(--ink);font-weight:500}
+.ust{width:130px;text-align:right}
+.rsum{display:flex;gap:28px;align-items:center}
+.rsum .big{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:120px}
+.rsum .big b{font-size:36px;font-weight:600;line-height:1}
+.bars{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.bars div{display:flex;align-items:center;gap:6px}
+.bars i{flex:1;height:6px;border-radius:3px;background:var(--g100);overflow:hidden}.bars i b{display:block;height:100%;background:#f7b731}
+.stars{display:inline-flex}.stars .ms{font-size:16px;color:#cdd0d7}.stars .ms.on{color:#f7b731}
+.rv .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv p{margin:8px 0;color:var(--ink-2)}
+.rv.hid{opacity:.7}
+.reply{border-left:3px solid var(--orange-3);background:var(--orange-page);padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;color:var(--ink-2);margin-bottom:8px}
+.reply b{display:block;font-weight:500;color:var(--ink);margin-bottom:2px}
+.racts{display:flex;gap:16px}
+.logo-row{display:flex;gap:20px;align-items:center}
+.logo-pv{width:120px;height:120px;border:1px dashed #cdd0d7;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.logo-pv img{max-width:100%;max-height:100%}
+.btabs{display:flex;gap:22px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.btabs button{height:36px;border:0;background:none;padding:0;color:var(--ink-2);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14px}
+.btabs button span{font-size:12px;color:var(--ink-3)}
+.btabs button.sel{color:var(--orange);border-bottom-color:var(--orange);font-weight:500}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bn{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:#000}
+.bn img{width:100%;height:100%;object-fit:cover;display:block}
+.bn .first,.bn .num{position:absolute;left:6px;top:6px;font-size:11px;padding:2px 6px;border-radius:4px;background:var(--orange);color:#fff}
+.bn .num{background:rgba(0,0,0,.55)}
+.bctl{position:absolute;left:0;right:0;bottom:0;display:flex;gap:2px;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.bctl button{width:28px;height:28px;border:0;border-radius:4px;background:rgba(255,255,255,.9);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0}
+.bctl button[disabled]{opacity:.35;cursor:default}.bctl .ms{font-size:18px}.bctl .grow{flex:1}
+.bn.up{background:#fff;border:1px dashed #cdd0d7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;color:var(--ink-3);font-size:12px}
+.bn.up:hover{border-color:var(--orange);color:var(--orange)}.bn.up .ms{font-size:26px;color:var(--orange)}.bn.up b{font-weight:500;color:var(--ink-2);font-size:13px}
 </style>
 </head>
 <body>
@@ -82,6 +186,7 @@
               <a href="#" onclick="toast('Opens Delivery & Service Charges');return false">Delivery &amp; Charges</a>
               <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
               <a href="#" onclick="toast('Opens Cuisines');return false">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
             </div>
           </div>
           <a class="mi" href="#"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
@@ -93,9 +198,9 @@
       <div>
         <p class="grp-label">System</p>
         <div class="items">
-          <a class="mi" href="#"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
-          <a class="mi" href="#"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
         </div>
       </div>
@@ -159,7 +264,7 @@
     <li><b>Offers &amp; Coupons</b> (Offers, Coupon, Offer Category, View Offer Category, View Offer)</li>
     <li><b>Delivery &amp; Charges</b> (Delivery Charge, Service Charges)</li>
     <li><b>Opening Hours</b> (Opening Hours + Opening Hours New)</li>
-    <li><b>Cuisines</b>. Table Booking / View/Update / Confirm Booking moved to <b>Orders → Book Table</b>.</li>
+    <li><b>Cuisines</b>. Table Booking / View/Update / Confirm Booking moved to <b>Orders → Table Booking</b>.</li>
   </ol>
 </div>
 
@@ -342,6 +447,7 @@ function openP(id){ closeMenus(); S.open=id; panel(); $('#drawer').classList.add
 function closeP(){ S.open=null; $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
 $('#scrim').onclick=closeP;
 function panel(){
+  if(S.mg) return mgRender(true);
   const p=P.find(x=>x.id===S.open); if(!p) return; const n=stepsDone(p);
   const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
   $('#drawer').innerHTML=`
@@ -364,7 +470,7 @@ function panel(){
     ${p.status==='deactivated'?`<div class="note" style="background:var(--head);border-color:var(--border);color:var(--ink-2)"><span class="ms" style="color:var(--ink-3)">info</span><div><b>De-activated:</b> ${esc(p.deactReason)}${p.lastOrder?` · last order ${fmtDate(p.lastOrder)}`:' · never traded'}</div></div>`:''}
 
     ${p.status!=='active'&&p.status!=='deactivated'?`<section class="sec"><div class="sec-h"><span class="ms">checklist</span>Go-live checklist<span class="grow"></span><div class="prog ${n===6?'done':''}" style="font-weight:400"><span class="bar"><i style="width:${n/6*100}%"></i></span>${n}/6</div></div><div class="sec-b"><div class="check">
-      ${STEPS.map(([k,l])=>`<div class="ck ${p.steps[k]?'ok':''}"><span class="ic"><span class="ms">check</span></span><span class="tx">${l}</span>${p.steps[k]?'<span class="sub2">done</span>':`<button class="btn btn-sm btn-sec" onclick="doStep(${p.id},'${k}')">Mark done</button>`}</div>`).join('')}
+      ${STEPS.map(([k,l])=>`<div class="ck ${p.steps[k]?'ok':''}"><span class="ic"><span class="ms">check</span></span><span class="tx">${l}</span>${p.steps[k]?'<span class="sub2">done</span>':({profile:'brand',menu:'menu',hours:'hours',delivery:'delivery',bank:'bank'})[k]?`<button class="btn btn-sm btn-sec" onclick="mg('${({profile:'brand',menu:'menu',hours:'hours',delivery:'delivery',bank:'bank'})[k]}')">Set up<span class="ms" style="font-size:16px">arrow_forward</span></button>`:`<button class="btn btn-sm btn-sec" onclick="doStep(${p.id},'${k}')">Mark done</button>`}</div>`).join('')}
     </div></div></section>`:''}
 
     <section class="sec"><div class="sec-h"><span class="ms">room_service</span>Service Available<span class="grow"></span>${p.status==='active'?`<span class="live-dot ${p.open?'open':'closed'}"><i></i>${p.open?'Open now':'Closed now'}</span>`:''}</div><div class="sec-b"><div class="toggles">
@@ -390,8 +496,7 @@ function panel(){
     </div></div></section>
 
     <section class="sec"><div class="sec-h"><span class="ms">tune</span>Manage</div><div class="sec-b"><div class="links">
-      <a class="lnk" href="offers.html"><span class="ms">local_offer</span>Offers &amp; coupons</a>
-      ${[['schedule','Opening hours'],['local_shipping','Delivery charges'],['menu_book','Menu items'],['playlist_add','Add-on groups'],['account_balance','Banking details'],['group','Partner users'],['reviews','Reviews'],['image','Branding & banners']].map(([i,l])=>`<a class="lnk" href="#" onclick="toast('Opens ${l} for ${esc(p.name).replace(/'/g,'')}');return false"><span class="ms">${i}</span>${l}</a>`).join('')}
+      ${MG.map(([k,i,l])=>`<button class="lnk" data-mg="${k}" onclick="mg('${k}')"><span class="ms">${i}</span>${l}${mgHint(p,k)}</button>`).join('')}
     </div></div></section>
 
     ${p.log.length?`<section class="sec"><div class="sec-h"><span class="ms">history</span>Activity</div><div class="sec-b"><div class="log">${[...p.log].reverse().map(l=>`<div class="lg"><i></i><div class="tx">${l.txt}</div><span class="tm">just now</span></div>`).join('')}</div></div></section>`:''}
@@ -439,7 +544,7 @@ function rowMenu(btn,id){ closeMenus(); const p=P.find(x=>x.id===id); let m=$('#
     ${p.status==='active'?`<button class="opt" onclick="closeMenus();setOpen(${id},${!p.open})"><span class="ms sm">${p.open?'door_front':'door_open'}</span>${p.open?'Close for orders':'Open for orders'}</button>`:''}
     ${p.url?`<a class="opt" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="closeMenus()"><span class="ms sm">open_in_new</span>Open website</a>`:''}
     <button class="opt" onclick="closeMenus();toast('Owner: ${esc(p.email)} · ${esc(p.phone)}')"><span class="ms sm">contact_phone</span>Owner contact</button>
-    <button class="opt" onclick="closeMenus();toast('Opens opening hours')"><span class="ms sm">schedule</span>Opening hours</button>
+    <button class="opt" onclick="closeMenus();openManage(${id},'hours')"><span class="ms sm">schedule</span>Opening hours</button>
     <div class="sep"></div><button class="opt" onclick="statusModal(${id})"><span class="ms sm">swap_horiz</span>Change status…</button>
     ${p.status!=='deactivated'?`<button class="opt" style="color:var(--red)" onclick="statusModal(${id});setTimeout(()=>{const r=$('input[name=st][value=deactivated]');r.checked=true;r.dispatchEvent(new Event('change'))})"><span class="ms sm">block</span>De-activate…</button>`:''}`;
   m.classList.add('show'); }
@@ -462,7 +567,8 @@ if(fresh){ const p=mk(fresh.id,fresh.name,fresh.phone,fresh.pc,fresh.url,fresh.c
   Object.assign(p,{city:fresh.city||p.city,addr:fresh.addr||p.addr,email:fresh.email||p.email,commission:fresh.commission||p.commission,svc:{...p.svc,...fresh.svc},steps:fresh.steps,joined:Date.now(),open:false,ordersToday:0,rev30:0,rating:null,lastOrder:null,popular:false});
   p.log.push({txt:'Partner created by <b>Steve Harrington</b>'}); P.unshift(p); S.tab=fresh.status; S.sort={k:'id',d:-1}; }
 render();
-if(fresh){ openP(fresh.id); toast(`${fresh.name} added — finish the go-live checklist`); }
+if(fresh) addEventListener('DOMContentLoaded',()=>{ openP(fresh.id); toast(`${fresh.name} added — finish the go-live checklist`); });
 </script>
+<script src="manage.js"></script>
 </body>
 </html>
