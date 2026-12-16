@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer report · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.cr{display:flex;flex-direction:column;gap:16px}
+.pickbar{display:flex;align-items:flex-end;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.pickbar .f{display:flex;flex-direction:column;gap:6px;width:360px;max-width:100%}
+.cbx{position:relative}
+.cbx-b{height:40px;width:100%;display:flex;align-items:center;gap:8px;padding:0 10px 0 11px;border:1px solid var(--border);border-radius:5px;background:#fff;text-align:left;font-size:14px;color:var(--ink)}
+.cbx-b:focus-visible,.cbx-b[aria-expanded="true"]{border-color:var(--orange);outline:0}
+.cbx-b .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbx-b .ms{color:var(--ink-3)}
+.cbx-p{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:30;display:none;padding:6px}
+.cbx-p.show{display:block}
+.cbx-p .search{width:100%;margin-bottom:6px}
+.cbx-l{max-height:300px;overflow:auto;display:flex;flex-direction:column}
+.cbx-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.cbx-o .grow{flex:1;min-width:0}.cbx-o small{display:block;font-size:12px;color:var(--ink-3)}
+.cbx-o .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cbx-o.act{background:var(--g100)}.cbx-o.sel{color:var(--orange);font-weight:500}.cbx-o.sel .n{color:var(--orange)}
+.cbx-o .ms{font-size:18px;color:var(--orange);visibility:hidden}.cbx-o.sel .ms{visibility:visible}
+.cbx-o mark{background:var(--orange-tint);color:inherit;border-radius:2px}
+.cbx-none{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-left:auto;padding-bottom:2px}
+.kpis div{display:flex;flex-direction:column}.kpis small{font-size:12px;color:var(--ink-3)}.kpis b{font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.3}
+.ct td{height:52px;font-size:14px}.ct tbody tr{cursor:default}
+table.t.ct{min-width:900px}
+.ct .nm{color:var(--ink);font-weight:500}
+.ct a.ml{color:var(--ink-2);text-decoration:none}.ct a.ml:hover{color:var(--orange);text-decoration:underline}
+.ct mark{background:var(--orange-tint);color:inherit;border-radius:2px}
+.rchip{display:inline-flex;align-items:center;gap:4px}.rchip .more{font-size:12px;color:var(--ink-3);border:1px solid var(--border);border-radius:10px;padding:0 6px;cursor:help}
+.pgin{width:52px;height:28px;border:1px solid #ececec;border-radius:4px;text-align:center;font-size:13px}
+.ttl-sub{font-size:13px;color:var(--ink-3);margin-left:4px}
+.ct tr.sel td{background:var(--orange-page)}
+.ct .w-act{width:56px;text-align:center;padding-left:0;padding-right:8px}
+.ib{width:34px;height:34px;border:0;background:none;border-radius:6px;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.ib .ms{font-size:20px}.ib:hover{background:var(--orange-tint);color:var(--orange)}
+.bulk{margin:0 20px 12px}.bulk .btn-link{padding:4px 6px}
+/* send promotion popup */
+.mdl.wide{width:960px}
+.ps{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.ps-l{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ps-l .lblrow{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.ps-l .lblrow .lbl12{margin:0}.ps-l .lblrow .cnt{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.rsum{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.rsum .ic-r{width:36px;height:36px;border-radius:50%;background:var(--orange-tint);color:var(--orange);display:flex;align-items:center;justify-content:center;flex:none}.rsum .ic-r .ms{font-size:20px}
+.rsum b{display:block;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rsum small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px;line-height:1.45}
+.ps-l>div>.lbl12{margin-bottom:8px}
+.tpls{display:flex;flex-direction:column;gap:6px;max-height:268px;overflow:auto;padding:2px}
+.tpl{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:#fff}
+.tpl:hover{border-color:var(--orange-3)}
+.tpl:has(input:checked){border-color:var(--orange);background:var(--orange-page)}
+.tpl.dis{opacity:.55;cursor:not-allowed}.tpl.dis:hover{border-color:var(--border)}
+.tpl input{accent-color:var(--orange);width:16px;height:16px;margin:0;flex:none}
+.tpl .grow{flex:1;min-width:0}.tpl b{display:block;font-weight:500;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpl small{display:block;font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ic{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}.ic .ms{font-size:18px}
+.ic-offer{background:rgba(232,249,232,.9);color:#009e18}.ic-promo{background:var(--orange-tint);color:var(--orange)}.ic-menu{background:rgba(230,239,255,.9);color:#0866ff}.ic-news{background:#fef8ea;color:#b99726}
+.notpl{border:1px dashed var(--border);border-radius:6px;padding:18px;text-align:center;font-size:13px;color:var(--ink-3)}.notpl a{color:var(--orange);font-weight:500}
+.ferr{color:var(--red);font-size:12px;margin-top:4px}.ferr:empty{display:none}.inp.bad{border-color:var(--red)!important}
+.ps-r{background:#eef0f3;border-radius:8px;padding:12px;position:sticky;top:0}
+.ps-r .pvlbl{font-size:12px;color:var(--ink-3);margin:0 0 8px 2px;display:flex;align-items:center;gap:6px}.ps-r .pvlbl .ms{font-size:16px}
+.inbox{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.inbox-h{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #eee;font-size:13px;color:var(--ink-3)}
+.inbox-h .av{width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.inbox-h b{color:var(--ink);font-weight:600}.inbox-h .sj{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inbox-b{max-height:440px;overflow:auto;background:#f6f6f6;padding:10px 0}
+.inbox-e{padding:40px 16px;text-align:center;font-size:13px;color:var(--ink-3)}
+.sendsum{font-size:13px;color:var(--ink-2);margin-right:auto;align-self:center}
+@media (max-width:980px){.ps{grid-template-columns:minmax(0,1fr)}.ps-r{position:static}}
+@media (max-width:720px){.pickbar .f{width:100%}.kpis{margin-left:0}.bodyhead .acts{flex-wrap:wrap}.mdl-f{flex-wrap:wrap}.sendsum{width:100%}.bulk{flex-wrap:wrap;row-gap:8px}.mdl.wide .mdl-b,.mdl.wide .mdl-h,.mdl.wide .mdl-f{padding-left:16px;padding-right:16px}}
+@media print{
+  .side,.topnav,.bodyhead .acts,.notes-fab,.notes,.toasts,.pager,.toolbar,.cbx,.bulk,.w-chk,.w-act{display:none!important}
+  body,.main,.content{background:#fff!important}.app{display:block}.content{padding:0}.card{border:0}
+  .tblwrap{overflow:visible;border:0;margin:0}table.t{min-width:0!important}.t thead tr{background:var(--head)!important}.t thead th{color:var(--ink)!important}
+  .prt{display:block!important}
+}
+.prt{display:none;font-size:13px;color:var(--ink-2);padding:0 0 8px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="marketing.html" class="sel">Customer Report</a>
+              <a href="email-templates.html">Email Templates</a>
+              <a href="seo.html">SEO Meta Tags</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+        <div class="bodyhead">
+      <div class="ttl"><span class="crumb">Marketing</span><span class="ms sm crumb-sep">chevron_right</span><h1>Customer Report</h1></div>
+      <div class="acts" id="headActs">
+        <button class="btn btn-sec2" onclick="copyRows()"><span class="ms">content_copy</span>Copy</button>
+        <button class="btn btn-sec2" onclick="exportCsv()"><span class="ms">table_view</span>Export Excel</button>
+        <button class="btn btn-sec2" onclick="exportPdf()"><span class="ms">picture_as_pdf</span>Export PDF</button>
+        <button class="btn btn-primary" onclick="window.print()"><span class="ms">print</span>Print</button>
+      </div>
+    </div>
+    <main class="content" id="content">
+      <div class="cr">
+        <section class="card">
+          <div class="pickbar">
+            <div class="f"><label class="lbl12" id="restLbl" for="restBtn">Restaurant</label>
+              <div class="cbx" id="cbx">
+                <button class="cbx-b" id="restBtn" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togPick(event)"><span class="ms">storefront</span><span class="grow" id="restVal">All restaurants</span><span class="ms">expand_more</span></button>
+                <div class="cbx-p" id="restPop" onclick="event.stopPropagation()">
+                  <label class="search"><span class="ms">search</span><input id="restQ" placeholder="Search restaurant or town" autocomplete="off" role="combobox" aria-controls="restList" aria-expanded="true" aria-autocomplete="list" oninput="P.q=this.value;P.act=0;renderPick()" onkeydown="pickKey(event)"></label>
+                  <div class="cbx-l" id="restList" role="listbox" aria-labelledby="restLbl"></div>
+                </div>
+              </div>
+            </div>
+            <div class="kpis" id="kpis"></div>
+          </div>
+        </section>
+        <section class="card" id="listCard"></section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the old customer report</button>
+<div class="notes" id="notes">
+  <h4><span>Old admin → new Customer Report</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Old admin</div><div>New</div>
+    <div>All customers in one list</div><div>Searchable <b>Restaurant</b> picker at the top. Type part of a name or town to narrow it; each restaurant shows its customer count</div>
+    <div>"Email" header sat over the names and "Name" over the emails</div><div>Headers match the data: Name, Email, Phone</div>
+    <div>Same customer repeated (the "test" rows)</div><div>One row per customer, matched by email</div>
+    <div>S.no, Email, Name, Phone</div><div>Adds <b>Orders</b> and <b>Last order</b>, so you can find regulars and people who haven't ordered lately. With all restaurants, a <b>Restaurants</b> column shows where they ordered</div>
+    <div>Copy, CSV, Excel, PDF, Print</div><div>Copy, Export Excel (a CSV file that opens in Excel), Export PDF, Print. Exports follow the restaurant and search you've set</div>
+    <div>—</div><div><b>Send a promotion email</b>: tick one or more customers (or use the envelope on a row), pick one of the restaurant's email templates, check the subject and preview, and send</div>
+    <div>Previous / 1 2 3 … 16 / Next</div><div>Rows per page, first/previous/next/last, and a page box to jump straight to a page</div>
+  </div>
+</div>
+
+<script src="email-data.js?v=4"></script>
+<script>
+/* ================= Mock data ================= */
+let seed=91; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647; const pick=a=>a[Math.floor(rnd()*a.length)];
+const DAY=86400000, NOW=Date.now();
+const $=(s,el=document)=>el.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=t=>{ const d=new Date(t); return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(); };
+const ago=t=>{ const d=Math.floor((NOW-t)/DAY); return d<1?'Today':d===1?'Yesterday':d<31?d+' days ago':d<365?Math.floor(d/30.4)+' month'+(Math.floor(d/30.4)>1?'s':'')+' ago':'Over a year ago'; };
+
+const RESTS=[
+  {n:'Chilli Cottage',town:'Glasgow'},{n:'Milanos',town:'Renfrew'},{n:'Multan Tandoori',town:'Stevenston'},{n:'Tasty Bite',town:'Holytown'},
+  {n:'Desi Handi',town:'Glasgow'},{n:'Mr Basrai Edinburgh',town:'Edinburgh'},{n:'Shawarma Grill',town:'Glasgow'},{n:'Tartan Fish and Chips',town:'Glasgow'},
+  {n:'Spice of Punjab',town:'Paisley'},{n:'Bella Napoli',town:'Edinburgh'},{n:'Golden Wok',town:'Motherwell'},{n:'The Curry Leaf',town:'Hamilton'},
+];
+const FIRST=['Ava','Liam','Sophia','Mason','Isla','Ethan','Mia','Noah','Olivia','Lucas','Aisha','Callum','Priya','Ewan','Grace','Mohammed','Hannah','Ruaridh','Zara','Fraser','Amira','Kyle','Chloe','Hamza','Eilidh','Jack','Leah','Omar','Niamh','Arjun','Megan','Daniel','Fatima','Lewis','Rachel','Imran','Sarah','Connor','Ayesha','Ross'];
+const LAST=['Campbell','Patel','Wilson','Khan','Thomson','Stewart','Robertson','Ali','MacDonald','Reid','Murray','Hussain','Scott','Fraser','Brown','Shah','Kerr','Anderson','Begum','Morrison','Clark','Ahmed','Paterson','Young','Hamilton','Singh','Watson','Mitchell'];
+const DOM=['gmail.com','hotmail.co.uk','outlook.com','icloud.com','yahoo.co.uk','btinternet.com'];
+const CUST=[]; const used=new Set();
+for(let i=0;i<186;i++){
+  let f,l,e; do{ f=pick(FIRST); l=pick(LAST); e=(f+'.'+l).toLowerCase()+(rnd()<.35?Math.floor(rnd()*90+10):'')+'@'+pick(DOM); }while(used.has(e)); used.add(e);
+  const home=Math.floor(rnd()*RESTS.length), k=rnd()<.62?1:rnd()<.7?2:3, by={};
+  for(let j=0;j<k;j++){ const r=RESTS[j?Math.floor(rnd()*RESTS.length):home].n; const n=1+Math.floor(Math.pow(rnd(),2.2)*(j?4:22));
+    const last=NOW-Math.floor(Math.pow(rnd(),1.6)*400)*DAY-Math.floor(rnd()*20)*3600000, first=last-Math.floor(rnd()*500)*DAY*(n>1?1:0);
+    const o=by[r]; by[r]=o?{n:o.n+n,last:Math.max(o.last,last),first:Math.min(o.first,first)}:{n,last,first}; }
+  CUST.push({id:i+1,name:f+' '+l,email:e,phone:'07'+String(Math.floor(100000000+rnd()*899999999)),by});
+}
+
+/* ================= State ================= */
+const S={rest:'',q:'',sort:{k:'last',d:-1},per:25,page:1};
+const P={q:'',act:0,open:false};
+const custCount=r=>CUST.filter(c=>c.by[r]).length;
+function view(){ const q=S.q.trim().toLowerCase(), qd=q.replace(/\s/g,'');
+  let L=CUST.filter(c=>!S.rest||c.by[S.rest]).map(c=>{ const ks=S.rest?[S.rest]:Object.keys(c.by);
+    return {...c, rests:ks.sort((a,b)=>c.by[b].n-c.by[a].n), orders:ks.reduce((s,k)=>s+c.by[k].n,0), last:Math.max(...ks.map(k=>c.by[k].last)), first:Math.min(...ks.map(k=>c.by[k].first))}; });
+  if(q) L=L.filter(c=>c.name.toLowerCase().includes(q)||c.email.includes(q)||(qd&&/^\d+$/.test(qd)&&c.phone.includes(qd)));
+  const {k,d}=S.sort, val=c=>k==='name'?c.name.toLowerCase():k==='email'?c.email:c[k];
+  return L.sort((a,b)=>(val(a)>val(b)?1:val(a)<val(b)?-1:0)*d||a.id-b.id); }
+
+/* ================= Restaurant picker ================= */
+function pickOpts(){ const q=P.q.trim().toLowerCase();
+  const all={v:'',n:'All restaurants',town:'Every restaurant on DeliveryGuru',c:CUST.length};
+  const rs=RESTS.map(r=>({v:r.n,n:r.n,town:r.town,c:custCount(r.n)})).sort((a,b)=>a.n.localeCompare(b.n));
+  return q?rs.filter(r=>r.n.toLowerCase().includes(q)||r.town.toLowerCase().includes(q)):[all,...rs]; }
+const hl=(s,q)=>{ if(!q) return esc(s); const i=s.toLowerCase().indexOf(q.toLowerCase()); return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length)); };
+function renderPick(){ const o=pickOpts(), q=P.q.trim(); P.act=Math.max(0,Math.min(P.act,o.length-1));
+  $('#restList').innerHTML=o.length?o.map((r,i)=>`<div class="cbx-o ${i===P.act?'act':''} ${r.v===S.rest?'sel':''}" role="option" id="opt${i}" aria-selected="${r.v===S.rest}" onmousedown="event.preventDefault()" onclick="choose(${i})" onmousemove="if(P.act!==${i}){P.act=${i};renderPick()}"><span class="ms">check</span><span class="grow">${hl(r.n,q)}<small>${hl(r.town,q)}</small></span><span class="n">${r.c} customer${r.c===1?'':'s'}</span></div>`).join('')
+    :`<div class="cbx-none">No restaurant matches "${esc(q)}"</div>`;
+  $('#restQ').setAttribute('aria-activedescendant',o.length?'opt'+P.act:'');
+  const a=$('#opt'+P.act); if(a) a.scrollIntoView({block:'nearest'}); }
+function openPick(){ P.open=true; P.q=''; $('#restQ').value=''; const o=pickOpts(); P.act=Math.max(0,o.findIndex(r=>r.v===S.rest)); $('#restPop').classList.add('show'); $('#restBtn').setAttribute('aria-expanded','true'); renderPick(); setTimeout(()=>$('#restQ').focus(),0); }
+function closePick(focus){ if(!P.open) return; P.open=false; $('#restPop').classList.remove('show'); $('#restBtn').setAttribute('aria-expanded','false'); if(focus) $('#restBtn').focus(); }
+function togPick(e){ e.stopPropagation(); P.open?closePick():openPick(); }
+function choose(i){ const r=pickOpts()[i]; if(!r) return; if(r.v!==S.rest) SEL.clear(); S.rest=r.v; S.page=1; closePick(true); render(); }
+function pickKey(e){ const n=pickOpts().length;
+  if(e.key==='ArrowDown'){ e.preventDefault(); P.act=(P.act+1)%Math.max(n,1); renderPick(); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); P.act=(P.act-1+n)%Math.max(n,1); renderPick(); }
+  else if(e.key==='Enter'){ e.preventDefault(); if(n) choose(P.act); }
+  else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closePick(true); }
+  else if(e.key==='Tab'){ closePick(); } }
+document.addEventListener('click',()=>closePick());
+$('#restBtn').addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','Enter',' '].includes(e.key)&&!P.open){ e.preventDefault(); openPick(); } });
+
+/* ================= Render ================= */
+function render(){ const L=view(), all=!S.rest, base=CUST.filter(c=>!S.rest||c.by[S.rest]);
+  $('#restVal').textContent=S.rest||'All restaurants';
+  const ord=c=>S.rest?c.by[S.rest].n:Object.values(c.by).reduce((s,x)=>s+x.n,0), lst=c=>S.rest?c.by[S.rest].last:Math.max(...Object.values(c.by).map(x=>x.last));
+  const rep=base.filter(c=>ord(c)>1).length, act=base.filter(c=>NOW-lst(c)<=90*DAY).length;
+  $('#kpis').innerHTML=`<div><small>Customers</small><b>${base.length}</b></div><div><small>Ordered more than once</small><b>${rep}</b></div><div><small>Ordered in the last 90 days</small><b>${act}</b></div>`;
+  const pages=Math.max(1,Math.ceil(L.length/S.per)); S.page=Math.min(Math.max(1,S.page),pages);
+  const st=(S.page-1)*S.per, shown=L.slice(st,st+S.per), q=S.q.trim();
+  const pageAll=shown.length>0&&shown.every(c=>SEL.has(c.id)), pageSome=shown.some(c=>SEL.has(c.id)); LAST_VIEW=L; LAST_SHOWN=shown;
+  const th=(k,label,cls='')=>`<th class="sort ${S.sort.k===k?'on':''} ${cls}" onclick="sortBy('${k}')" aria-sort="${S.sort.k===k?(S.sort.d>0?'ascending':'descending'):'none'}">${label} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
+  const rcell=c=>{ const [a,...more]=c.rests; return `<span class="rchip">${esc(a)}${more.length?` <span class="more" title="${esc(more.join(', '))}">+${more.length}</span>`:''}</span>`; };
+  $('#listCard').innerHTML=`<div class="toolbar">
+      <label class="search"><span class="ms">search</span><input id="q" placeholder="Name, email or phone" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;renderKeep()" aria-label="Search customers"></label>
+      <span class="sub2" style="margin:0">${q?`${L.length} of ${base.length} customers match`:`${base.length} customers${all?' across all restaurants':' who ordered from '+esc(S.rest)}`}</span>
+      <span class="grow"></span>
+    </div>
+    <div class="bulk ${SEL.size?'show':''}" role="region" aria-label="Selected customers"><b>${SEL.size} selected</b>${pageAll&&L.length>SEL.size?`<button class="btn btn-sm btn-link" onclick="selAll()">Select all ${L.length} customers</button>`:''}<span class="grow"></span>
+      <button class="btn btn-sm btn-primary" onclick="openSend([...SEL],true)"><span class="ms">forward_to_inbox</span>Send promotion email</button><button class="btn btn-sm btn-link" onclick="SEL.clear();render()">Clear</button></div>
+    <div class="prt">Customer report · ${esc(S.rest||'All restaurants')}${q?' · search "'+esc(q)+'"':''} · ${L.length} customers · printed ${fmtD(NOW)}</div>
+    ${L.length?`<div class="tblwrap" style="margin:0 20px"><table class="t ct"><thead><tr><th class="w-chk"><input type="checkbox" class="cb" aria-label="Select all customers on this page" ${pageAll?'checked':''} ${pageSome&&!pageAll?'data-ind="1"':''} onchange="selPage(this.checked)"></th><th style="width:64px">S.no</th>${th('name','Name')}${th('email','Email')}<th>Phone</th>${all?'<th>Restaurants</th>':''}${th('orders','Orders','num')}${th('last','Last order')}<th class="w-act"><span class="sr">Send email</span></th></tr></thead>
+      <tbody>${shown.map((c,i)=>`<tr class="${SEL.has(c.id)?'sel':''}"><td class="w-chk"><input type="checkbox" class="cb" aria-label="Select ${esc(c.name)}" ${SEL.has(c.id)?'checked':''} onchange="tglSel(${c.id},this.checked)"></td><td>${st+i+1}</td><td class="nm">${hl(c.name,q)}</td><td><a class="ml" href="mailto:${esc(c.email)}">${hl(c.email,q)}</a></td><td>${hl(c.phone,/^\d+$/.test(q.replace(/\s/g,''))?q.replace(/\s/g,''):'')}</td>${all?`<td>${rcell(c)}</td>`:''}<td class="num">${c.orders}</td><td>${fmtD(c.last)}<div class="sub2">${ago(c.last)}</div></td><td class="w-act"><button class="ib" title="Send a promotion email to ${esc(c.name)}" aria-label="Send a promotion email to ${esc(c.name)}" onclick="openSend([${c.id}],false)"><span class="ms">forward_to_inbox</span></button></td></tr>`).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">Rows per page <select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50,100].map(n=>`<option ${S.per===n?'selected':''}>${n}</option>`).join('')}</select><span>Showing ${st+1}–${st+shown.length} of ${L.length}</span></div><span class="grow"></span>
+        <div class="pages"><button class="pg nav" ${S.page<=1?'disabled':''} onclick="go(1)" aria-label="First page"><span class="ms">first_page</span></button><button class="pg nav" ${S.page<=1?'disabled':''} onclick="go(S.page-1)" aria-label="Previous page"><span class="ms">chevron_left</span></button>
+        <span>Page</span><input class="pgin" type="number" min="1" max="${pages}" value="${S.page}" aria-label="Page number" onchange="go(+this.value)" onkeydown="if(event.key==='Enter')go(+this.value)"><span>of ${pages}</span>
+        <button class="pg nav" ${S.page>=pages?'disabled':''} onclick="go(S.page+1)" aria-label="Next page"><span class="ms">chevron_right</span></button><button class="pg nav" ${S.page>=pages?'disabled':''} onclick="go(${pages})" aria-label="Last page"><span class="ms">last_page</span></button></div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">person_search</span></div><p style="color:var(--ink-2);font-weight:500">No customers match "${esc(q)}"</p><p>Check the spelling, or search by email or phone instead.</p><button class="btn btn-sec2" style="margin-top:10px" onclick="S.q='';render()">Clear search</button></div>`}`;
+  const ind=$('#listCard [data-ind]'); if(ind) ind.indeterminate=true; }
+function renderKeep(){ const el=$('#q'), p=el?el.selectionStart:0; render(); const n=$('#q'); n.focus(); n.setSelectionRange(p,p); }
+function sortBy(k){ S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='name'||k==='email'?1:-1}; render(); }
+function go(p){ S.page=p||1; render(); }
+
+/* ================= Selection ================= */
+const SEL=new Set(); let LAST_VIEW=[], LAST_SHOWN=[];
+function tglSel(id,on){ on?SEL.add(id):SEL.delete(id); render(); }
+function selPage(on){ LAST_SHOWN.forEach(c=>on?SEL.add(c.id):SEL.delete(c.id)); render(); }
+function selAll(){ LAST_VIEW.forEach(c=>SEL.add(c.id)); render(); }
+
+/* ================= Send a promotion email =================
+   Uses the restaurant's active email templates (Marketing › Email Templates). Birthday emails go out
+   automatically, so they aren't offered here. Everyone the admin selects gets the email. */
+const M={ids:[],tid:null,subj:'',auto:true,fromSel:false};
+let TPLS=[];
+const cust=id=>CUST[id-1];
+const tplEnded=t=>t.type==='offer'&&t.f.ends&&new Date(t.f.ends+'T23:59')<Date.now();
+const curTpl=()=>TPLS.find(t=>t.id===M.tid)||null;
+const reachIds=t=>t?M.ids:[];
+function tplOpts(){ const L=TPLS.filter(t=>t.status==='active'&&t.type!=='birthday'&&(!S.rest||t.pid===S.rest));
+  const r=t=>M.ids.filter(id=>cust(id).by[t.pid]).length;
+  return L.sort((a,b)=>(tplEnded(a)-tplEnded(b))||(r(b)-r(a))||a.pid.localeCompare(b.pid)||b.updated-a.updated); }
+const subjOf=t=>`${t.pid}: ${(t.f.headline||'').trim()||t.f.title}`;
+function openSend(ids,fromSel){ if(!ids.length) return; M.ids=[...ids]; M.fromSel=fromSel; TPLS=etLoad();
+  const first=tplOpts().find(t=>!tplEnded(t)); M.tid=first?first.id:null; M.subj=first?subjOf(first):''; M.auto=true;
+  $('#mdl').classList.add('wide'); drawSend(); $('#modal').classList.add('show'); setTimeout(()=>($('.tpl input:checked')||$('#mdl .xbtn')).focus(),30); }
+function drawSend(){ const t=curTpl(), opts=tplOpts(), reach=reachIds(t), n=M.ids.length;
+  const ty=x=>ET_TYPES[x.type];
+  const list=opts.length?`<div class="tpls" role="radiogroup" aria-labelledby="tplLbl">${opts.map(x=>{ const end=tplEnded(x), dis=end;
+      return `<label class="tpl ${dis?'dis':''}" title="${end?'This offer has ended. Update its end date in Email Templates to send it again.':''}"><input type="radio" name="tpl" value="${x.id}" ${x.id===M.tid?'checked':''} ${dis?'disabled':''} onchange="pickTpl(${x.id})"><span class="ic ic-${x.type}"><span class="ms">${ty(x).icon}</span></span><span class="grow"><b>${esc(x.f.title)}</b><small>${ty(x).lbl}${S.rest?'':` · ${esc(x.pid)}`} · ${x.sent?`Last sent ${fmtD(x.sent)}`:'Never sent'}</small></span>${end?'<span class="tag warn plain">Offer ended</span>':''}</label>`; }).join('')}</div>`
+    :`<div class="notpl">${S.rest?`${esc(S.rest)} has no active email templates yet.`:'There are no active email templates yet.'} Drafts can't be sent.<br><a href="email-template.html">Create a template</a></div>`;
+  $('#mdl').innerHTML=`<div class="mdl-h"><h3 style="flex:1">Send a promotion email</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b"><div class="ps"><div class="ps-l">
+    <div><span class="lbl12">To</span>${rsum(t,n)}</div>
+    <div><div class="lblrow"><span class="lbl12" id="tplLbl">Email template <span class="req" style="color:var(--red)">*</span></span><a class="cnt" href="email-templates.html" style="color:var(--orange);text-decoration:none">Manage templates</a></div>${list}</div>
+    ${t?`<div><label class="lbl12" for="subj">Subject line <span style="color:var(--red)">*</span></label><input class="inp" id="subj" maxlength="90" value="${esc(M.subj)}" oninput="M.subj=this.value;M.auto=false;this.classList.remove('bad');$('#er_subj').textContent='';$('#pvSubj').textContent=this.value.trim()||'(no subject)'" style="width:100%"><span class="ferr" id="er_subj"></span><div class="sub2" style="white-space:normal;margin-top:6px">What customers see in their inbox. Filled in from the template; change it if you like.</div></div>`:''}
+  </div>
+  <div class="ps-r"><p class="pvlbl"><span class="ms">visibility</span>Preview</p>${t?`<div class="inbox"><div class="inbox-h"><span class="av">${esc(t.pid[0])}</span><div style="min-width:0"><div><b>${esc(t.pid)}</b> via DeliveryGuru</div><div class="sj" id="pvSubj">${esc(M.subj.trim()||'(no subject)')}</div></div></div><div class="inbox-b">${etRender(t,{mob:true})}</div></div>`:'<div class="inbox"><div class="inbox-e">Choose a template to see the email.</div></div>'}</div></div></div>
+  <div class="mdl-f"><span class="sendsum">${t&&reach.length?`“${esc(t.f.title)}” to <b>${reach.length} customer${reach.length===1?'':'s'}</b>`:''}</span><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" ${t&&reach.length?'':'disabled'} onclick="sendPromo()"><span class="ms">send</span>Send email${t&&reach.length?` to ${reach.length}`:''}</button></div>`; }
+/* who gets it: a count, not a list (the admin just picked them) */
+/* who gets it: just the count (or the one customer), the same email for everyone selected */
+function rsum(t,n){ const one=n===1?cust(M.ids[0]):null;
+  const b=one?`${esc(one.name)} <span style="font-weight:400;color:var(--ink-3)">· ${esc(one.email)}</span>`:`${n} customers will get this email`;
+  return `<div class="rsum"><span class="ic-r"><span class="ms">${one?'person':'group'}</span></span><div style="min-width:0"><b>${b}</b></div></div>`; }
+function pickTpl(id){ M.tid=id; const t=curTpl(); if(M.auto||!M.subj.trim()){ M.subj=subjOf(t); M.auto=true; } drawSend(); $(`.tpl input[value="${id}"]`)?.focus(); }
+function sendPromo(){ const t=curTpl(), reach=reachIds(t); if(!t||!reach.length) return;
+  if(!M.subj.trim()){ $('#er_subj').textContent='Add a subject line.'; $('#subj').classList.add('bad'); $('#subj').focus(); return; }
+  const L=etLoad(), i=L.findIndex(x=>x.id===t.id); if(i>=0){ L[i].sent=Date.now(); L[i].sends=(L[i].sends||0)+reach.length; etSave(L); }
+  const who=reach.length===1?esc(cust(reach[0]).name):`${reach.length} customers`;
+  if(M.fromSel) SEL.clear(); closeModal(); render(); toast(`Sent “${esc(t.f.title)}” to ${who}`); }
+/* ================= Copy / export ================= */
+function rows(){ const L=view(), all=!S.rest;
+  return [['S.no','Name','Email','Phone',...(all?['Restaurants']:[]),'Orders','Last order']].concat(L.map((c,i)=>[i+1,c.name,c.email,c.phone,...(all?[c.rests.join('; ')]:[]),c.orders,fmtD(c.last)])); }
+const fname=()=>'customers-'+(S.rest||'all-restaurants').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+async function copyRows(){ const r=rows(); const t=r.map(x=>x.join('\t')).join('\n');
+  try{ await navigator.clipboard.writeText(t); toast(`Copied ${r.length-1} customers. Paste them into a spreadsheet or email`); }catch(e){ toast('Copy was blocked by the browser. Use Export Excel instead','err'); } }
+function exportCsv(){ const r=rows(); const csv='﻿'+r.map(x=>x.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'), a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download=fname()+'.csv'; a.click(); toast(`Exported ${r.length-1} customers for Excel`); }
+function exportPdf(){ toast('Opening print: choose "Save as PDF" as the printer'); setTimeout(()=>window.print(),400); }
+
+/* ================= Shell ================= */
+function modal(h){ $('#mdl').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); $('#mdl').classList.remove('wide'); }
+function toast(msg,kind){ const el=document.createElement('div'); el.className='toast'; if(kind==='err') el.style.borderLeftColor='var(--red)';
+  el.innerHTML=`<span class="ms fill" ${kind==='err'?'style="color:var(--red)"':''}>${kind==='err'?'error':'check_circle'}</span><span class="grow">${msg}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3200); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); closePick(); } });
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show');
+$('#notesX').onclick=()=>$('#notes').classList.remove('show');
+render();
+</script>
+</body>
+</html>

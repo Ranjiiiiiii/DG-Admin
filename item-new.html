@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Item · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="items.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="items.html" class="sel">Items</a>
+              <a href="categories.html">Categories</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="items.html">Products (Items)</a><span class="ms sm crumb-sep">chevron_right</span><a class="crumb" href="items.html">Items</a><span class="ms sm crumb-sep">chevron_right</span><h1 id="ttl">Add Item</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="offers-data.js"></script>
+<script src="items.js"></script>
+<script>
+/* ================= Add / edit one item ================= */
+const Q=new URLSearchParams(location.search), clone=o=>JSON.parse(JSON.stringify(o));
+let pid=restOf(Q.get('pid'))?+Q.get('pid'):0; const editId=pid&&+Q.get('id')||0, src=editId&&DB[pid].items.find(i=>i.id===editId);
+const blank=()=>({cat:'',name:'',price:'',desc:'',disc:'',img:null,on:true,subs:[]});
+let F=src?{...clone(src),disc:src.disc||''}:blank(), mode=src&&hasSubs(src)?'subs':'one', newCat=false, dirty=false;
+const mark=()=>{ dirty=true; mini(); }, back=()=>`items.html${pid?'?pid='+pid:''}${Q.get('from')==='images'?'#images':''}`;
+const sub=()=>({name:'',price:'',desc:'',on:true});
+$('#ttl').textContent=document.title=src?'Edit Item':'Add Item'; document.title+=' · DeliveryGuru Admin';
+$('#headActs').innerHTML=`<button class="btn btn-sec2" onclick="cancel()">Cancel</button>${src?'':'<button class="btn btn-sec" onclick="save(true)">Save and add another</button>'}<button class="btn btn-primary" onclick="save()">${src?'Save changes':'Save item'}</button>`;
+function render(){ const cats=pid?DB[pid].cats:[]; if(pid&&!cats.length) newCat=true;
+  $('#content').innerHTML=`<div class="igr"><div class="icol">
+    <section class="card"><div class="sec-h"><span class="ms">restaurant_menu</span>Item info</div><div class="fb">
+      <div class="g2"><div class="fld"><label class="lbl12" for="rpBtn">Partner Name <span class="req">*</span></label><div id="rp"></div>${src?`<span class="hint">An item can't be moved to another partner.</span>`:''}<span class="ferr" id="e_pid"></span></div>
+      <div class="fld"><div class="lblrow"><label class="lbl12" for="cat">Category <span class="req">*</span></label>${pid&&cats.length?`<button class="linkb" onclick="newCat=!newCat;F.cat='';render();$('#cat').focus()">${newCat?'Choose existing':'Add new category'}</button>`:''}</div>
+        ${newCat?`<input class="inp" id="cat" maxlength="40" placeholder="New category name" value="${esc(F.cat)}" oninput="F.cat=this.value;clr('cat');mark()">`
+          :`<select class="inp" id="cat" ${pid?'':'disabled'} onchange="F.cat=this.value;clr('cat');mark()"><option value="">${pid?'Select category':'Select a partner first'}</option>${cats.map(c=>`<option ${F.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>`}<span class="ferr" id="e_cat"></span></div></div>
+      <div class="fld"><div class="lblrow"><label class="lbl12" for="name">Item Title <span class="req">*</span></label></div><input class="inp" id="name" maxlength="80" placeholder="e.g. Chicken Tikka Masala" value="${esc(F.name)}" oninput="F.name=this.value;clr('name');mark()"><span class="ferr" id="e_name"></span></div>
+      <div class="fld"><div class="lblrow"><label class="lbl12" for="desc">Description</label><span class="cnt" id="dc">${F.desc.length}/200</span></div><textarea class="inp" id="desc" maxlength="200" placeholder="What's in it and how it's served" oninput="F.desc=this.value;$('#dc').textContent=this.value.length+'/200';mark()">${esc(F.desc)}</textarea></div>
+      <label class="swrow"><span class="tx">Active<small>Turn off to hide the item from customers</small></span><input type="checkbox" class="sw" ${F.on?'checked':''} onchange="F.on=this.checked;mark()"></label>
+    </div></section>
+    <section class="card"><div class="sec-h"><span class="ms">sell</span>Price</div><div class="fb">
+      <div class="modes"><label class="rad"><input type="radio" name="m" ${mode==='one'?'checked':''} onchange="setMode('one')"><span><b>One price</b><small>The item is sold in one size</small></span></label><label class="rad"><input type="radio" name="m" ${mode==='subs'?'checked':''} onchange="setMode('subs')"><span><b>Sub-items</b><small>Sizes or versions, each with its own price</small></span></label></div>
+      <div class="g2">${mode==='one'?`<div class="fld"><label class="lbl12" for="price">Price <span class="req">*</span></label><div class="pfx" id="w_price"><i>£</i><input class="inp" id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${F.price===''?'':(+F.price).toFixed(2)}" oninput="F.price=this.value;clr('price');mark()"></div><span class="ferr" id="e_price"></span></div>`:''}
+        <div class="fld"><label class="lbl12" for="disc">Discount</label><div class="pfx" id="w_disc"><input class="inp" id="disc" type="number" min="0" max="90" placeholder="None" value="${F.disc}" oninput="F.disc=this.value;clr('disc');mark()"><i class="e">%</i></div><span class="ferr" id="e_disc"></span></div></div>
+      ${mode==='subs'?`<div class="subs"><div class="subr hd"><span>Item name</span><span>Price</span><span>Short description</span><span>Status</span></div>${F.subs.map((s,i)=>`<div class="subr"><div><input class="inp" id="s_n${i}" placeholder="e.g. 12 inch" aria-label="Sub-item ${i+1} name" value="${esc(s.name)}" oninput="F.subs[${i}].name=this.value;this.classList.remove('bad');mark()"></div>
+          <div class="pfx" id="w_sp${i}"><i>£</i><input class="inp" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Sub-item ${i+1} price" value="${s.price===''?'':(+s.price).toFixed(2)}" oninput="F.subs[${i}].price=this.value;this.parentNode.classList.remove('bad');mark()"></div>
+          <div class="d"><input class="inp" placeholder="Optional" aria-label="Sub-item ${i+1} description" value="${esc(s.desc)}" oninput="F.subs[${i}].desc=this.value;mark()"></div>
+          <label class="swl"><input type="checkbox" class="sw" ${s.on?'checked':''} aria-label="Sub-item ${i+1} active" onchange="F.subs[${i}].on=this.checked;mark();render()"><span>${s.on?'Active':'Inactive'}</span></label>
+          <button class="ib dl" ${F.subs.length>1?'':'disabled'} aria-label="Remove sub-item ${i+1}" onclick="F.subs.splice(${i},1);mark();render()"><span class="ms">delete</span></button></div>`).join('')}<span class="ferr" id="e_subs"></span>
+        <div><button class="linkb" onclick="F.subs.push(sub());mark();render();$('#s_n${F.subs.length}').focus()"><span class="ms">add</span>Add sub-item</button></div></div>`:''}
+    </div></section></div>
+    <div class="icol r"><section class="card"><div class="sec-h"><span class="ms">image</span>Product image</div><div class="fb" id="ph"></div></section></div></div>`;
+  restPicker('#rp',pid,id=>{ if(id!==pid){ pid=id; F.cat=''; newCat=false; mark(); render(); } },{lock:!!src}); photoCard(); navPid(pid); }
+function txtPrice(){ if(mode==='one') return F.price===''?'£0.00':money(F.price); const p=F.subs.map(s=>+s.price).filter(v=>v>0); return p.length?(p.length>1?'From ':'')+money(Math.min(...p)):'£0.00'; }
+function openPhoto(file){ photoBox({name:F.name,desc:F.desc,price:txtPrice(),img:F.img},img=>{ const prev=F.img; F.img=img; mark(); photoCard(); if(!img) toast('Photo removed','',()=>{ F.img=prev; photoCard(); }); },file); }
+const dropPhoto=fs=>openPhoto(fs[0]);
+function photoCard(){ const s=pst(F.img);
+  $('#ph').innerHTML=`${F.img?`<div ${dndAttr('dropPhoto')}><img class="shot" style="width:100%;height:auto;aspect-ratio:1" src="${imgSrc(F.img)}" alt="Product photo"><div class="upa"><button class="btn btn-sm btn-sec" onclick="openPhoto()"><span class="ms">edit</span>Change photo</button></div></div>${s==='low'?`<div class="note"><span class="ms">warning</span><div>Only ${F.img.w} × ${F.img.h} px, so it may look blurry. ${OUT} × ${OUT} px or larger is best.</div></div>`:''}`
+    :`<label class="upz" style="min-height:220px" tabindex="0" ${keyOpen} ${dndAttr('dropPhoto')}><span class="circ"><span class="ms">add_photo_alternate</span></span><span class="t1"><b>Upload photo</b> or drag it here</span><span class="t2">JPG, PNG or WebP · up to 10MB<br>Square, ${OUT} × ${OUT} px or larger</span>${fileIn('dropPhoto')}</label>`}
+    <div><p class="lblh">How it looks on the menu</p><div class="pmini" id="mini"></div></div>`; mini(); }
+function mini(){ const m=$('#mini'); if(m) m.innerHTML=`<div class="tx"><b>${esc(F.name||'Item name')}</b><p>${esc(F.desc)}</p><span>${txtPrice()}</span></div><div class="pic">${F.img?`<img src="${imgSrc(F.img)}" alt="">`:'<span class="ms">image</span>'}</div>`; }
+function setMode(m){ mode=m; if(m==='subs'&&!F.subs.length) F.subs=[{...sub(),price:F.price},sub()]; mark(); render(); }
+const el=k=>k==='pid'?$('#rpBtn'):$('#w_'+k)||$('#'+k);
+function clr(k){ el(k)?.classList.remove('bad'); const e=$('#e_'+k); if(e) e.textContent=''; }
+function bad(k,m){ el(k)?.classList.add('bad'); const e=$('#e_'+k); if(e) e.textContent=m; return false; }
+function check(){ let ok=true; const b=(k,m)=>ok=bad(k,m), d=pid&&DB[pid], n=F.name.trim().toLowerCase(), c=F.cat.trim(); ['pid','cat','name','price','disc','subs'].forEach(clr);
+  if(!pid) b('pid','Choose a partner.'); if(!c&&pid) b('cat',newCat?'Enter a category name.':'Choose a category.');
+  if(newCat&&d&&d.cats.some(x=>x.toLowerCase()===c.toLowerCase())) b('cat',`“${c}” already exists. Choose it from the list instead.`);
+  if(!n) b('name','Enter an item title.'); else if(d&&d.items.some(i=>i.id!==editId&&i.cat===c&&i.name.toLowerCase()===n)) b('name',`${c} already has an item with this title.`);
+  if(mode==='one'&&!(+F.price>0)) b('price','Enter a price above £0.'); if(F.disc!==''&&!(+F.disc>=0&&+F.disc<=90)) b('disc','Enter a discount from 0 to 90%.');
+  if(mode==='subs'){ let m=''; const seen=new Set(); F.subs.forEach((s,i)=>{ const k=s.name.trim().toLowerCase(); if(!k||seen.has(k)){ $('#s_n'+i).classList.add('bad'); m=m||(k?`“${s.name.trim()}” is used twice.`:'Give every sub-item a name.'); } seen.add(k); if(!(+s.price>0)){ $('#w_sp'+i).classList.add('bad'); m=m||'Give every sub-item a price above £0.'; } }); if(m) b('subs',m); }
+  return ok; }
+function save(more){ if(!check()){ const f=$('.content .bad'); f?.scrollIntoView({block:'center'}); (f?.matches('input,select,button')?f:f?.querySelector('input'))?.focus({preventScroll:true}); return toast('Check the fields marked in red','err'); }
+  const d=DB[pid], c=F.cat.trim(), subs=mode==='subs'?F.subs.map(s=>({name:s.name.trim(),price:+(+s.price).toFixed(2),desc:s.desc.trim(),on:s.on})):[];
+  const o={cat:c,name:F.name.trim(),desc:F.desc.trim(),price:mode==='one'?+(+F.price).toFixed(2):Math.min(...subs.map(s=>s.price)),disc:+F.disc||0,img:F.img,on:F.on,subs};
+  if(!d.cats.includes(c)) d.cats.push(c); if(src) Object.assign(src,o); else d.items.push({id:Math.max(0,...d.items.map(i=>i.id))+1,...o});
+  const kept=saveDB(); dirty=false; const msg=src?`${o.name} updated`:`${o.name} added to ${c}`;
+  if(more||!kept){ if(more){ F={...blank(),cat:c}; mode='one'; newCat=false; render(); scrollTo(0,0); $('#name').focus(); } if(kept) toast(esc(msg)); return; }
+  sessionStorage.setItem('dgItemFlash',msg); location.href=back(); }
+function cancel(){ if(dirty&&!confirm('Discard your changes to this item?')) return; dirty=false; location.href=back(); }
+window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+render();
+</script>
+</body>
+</html>

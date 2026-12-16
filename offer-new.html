@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create offer · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.ongrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+.oncol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pcol .sticky{position:sticky;top:16px;display:flex;flex-direction:column;gap:12px}
+.sec-h .num{width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;margin-right:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fld{display:flex;flex-direction:column;min-width:0}.fld .lbl12{margin-bottom:6px}.req{color:var(--red)}
+.ferr{color:var(--red);font-size:12px;margin-top:4px}.ferr:empty{display:none}
+.inp.bad,.bad{border-color:var(--red)!important}
+.sugg{font-size:12px;color:var(--ink-3);margin-top:6px}.sugg:empty{display:none}
+.linkb{border:0;background:none;padding:0;color:var(--orange);font-weight:500;cursor:pointer;font-size:inherit}.linkb:hover{text-decoration:underline}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcard{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:#fff}
+.tcard:hover{border-color:var(--orange-3)}.tcard input{position:absolute;opacity:0;pointer-events:none}
+.tcard.sel{border-color:var(--orange);background:var(--orange-page);box-shadow:0 0 0 1px var(--orange)}
+.tcard:focus-within{outline:2px solid var(--orange-3);outline-offset:2px}
+.tcard .ic{width:40px;height:40px;border-radius:8px;background:var(--orange-tint);color:var(--orange);display:flex;align-items:center;justify-content:center;flex:none}
+.tcard b{display:block;font-weight:600;color:var(--ink)}.tcard small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
+.sentence{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink)}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:#fff}
+.stepper button{width:34px;height:38px;border:0;background:var(--head);color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.stepper button:hover:not([disabled]){color:var(--orange)}.stepper button[disabled]{color:#cdd0d7;cursor:not-allowed}.stepper .ms{font-size:18px}
+.stepper input{width:46px;height:38px;border:0;text-align:center;font-size:15px;font-weight:600;outline:0;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{-webkit-appearance:none}
+.pfx{position:relative}.pfx span{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-3)}.pfx .inp{padding-left:24px}
+.dv{display:flex;gap:8px}.dv .inp{flex:1;min-width:0}.seg.sm button{height:38px;min-width:40px;justify-content:center}
+.presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.presets button{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:15px;background:#fff;font-size:12px;color:var(--ink-2)}
+.presets button.sel,.presets button:hover{border-color:var(--orange);color:var(--orange);background:var(--orange-page)}
+.empty-s{margin-top:14px;padding:18px;border:1px dashed #cdd0d7;border-radius:6px;color:var(--muted);display:flex;gap:8px;align-items:center;font-size:13px}
+.itembox{margin-top:14px;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.ihead{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:1px solid var(--border);background:var(--head)}.ihead .search{flex:1;width:auto}
+.ilist{max-height:300px;overflow:auto}
+.igrp{border-top:1px solid var(--border-2)}.igrp:first-child{border-top:0}
+.ich{display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.ich:hover{background:var(--orange-page)}.ich input{accent-color:var(--orange);width:16px;height:16px;margin:0}
+.ich.cat{background:#fcfcfc}.ich.cat b{font-weight:600;color:var(--ink)}.ich .grow{flex:1}.ich .pr{color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ich:not(.cat){padding-left:36px}
+.dt{display:flex;gap:8px}.dt .inp[type=time]{width:120px}
+.quick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.quick button{height:30px;padding:0 10px;border:1px solid var(--border);border-radius:15px;background:#fff;font-size:12px;color:var(--ink-2)}
+.quick button:hover{border-color:var(--orange);color:var(--orange)}.quick .grow{flex:1}
+.cust{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.cimg{height:96px;background:url(assets/banner.jpg) center/cover;position:relative}
+.cbadge{position:absolute;left:10px;bottom:10px;background:var(--orange);color:#fff;font-weight:600;font-size:13px;border-radius:6px;padding:5px 9px;display:inline-flex;gap:4px;align-items:center;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbadge .ms{font-size:16px}
+.pcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.imgs{display:flex;flex-direction:column;gap:18px}
+.upz{border:1px dashed #cdd0d7;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;min-height:132px;padding:16px;transition:border-color .15s,background .15s}
+.upz:hover,.upz.drag,.upz:focus-visible{border-color:var(--orange);background:var(--orange-page);outline:0}
+.upz.bad{background:#fff8f8}
+.upz .circ{width:40px;height:40px;border-radius:50%;background:#f5f5f5;display:flex;align-items:center;justify-content:center;color:var(--ink-3)}
+.upz .t1{font-size:13px;color:var(--ink-2)}.upz .t1 b{color:var(--orange);font-weight:500}
+.upz .t2{font-size:12px;color:var(--ink-3)}
+.upz.has{padding:10px;cursor:default;gap:10px}
+.upz.has img{width:100%;object-fit:cover;border-radius:6px;display:block;background:#f5f5f5}
+.upz.ro{cursor:default;min-height:0}.upz.ro:hover{border-color:#cdd0d7;background:#fff}
+.upa{display:flex;gap:8px;justify-content:center}
+.imgs .hint{font-size:12px;color:var(--ink-3);margin-top:6px}
+.cinfo{padding:10px 12px;display:flex;flex-direction:column;gap:2px}.cinfo b{color:var(--ink)}.cinfo span{font-size:13px;color:var(--ink-3)}
+.ex{border:1px solid var(--border);border-radius:8px;font-size:13px}
+.ex>div{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid var(--border-2);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ex>div:first-child{border-top:0}.ex .off{color:#009e18}.ex .tot{background:var(--head);font-weight:600;color:var(--ink);border-radius:0 0 8px 8px}
+.sum{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.sum>div{display:flex;justify-content:space-between;gap:12px}.sum span{color:var(--ink-3)}.sum b{font-weight:500;color:var(--ink);text-align:right}
+.ln{border:1px solid var(--border);border-radius:8px;background:#fff}
+.ln+.ln{margin-top:12px}.ln.off{background:#fafafb}.ln.off .ln-b{opacity:.6}
+.ln-h{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--border-2)}
+.ln-h .n{width:22px;height:22px;border-radius:6px;background:var(--orange-tint);color:var(--orange);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ln-h b{font-weight:600;color:var(--ink)}.ln-h .grow{flex:1}.ln-h .swl{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.ln-b{padding:14px;display:flex;flex-direction:column;gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--border);border-radius:16px;background:#fff;font-size:13px;color:var(--ink-2);cursor:pointer;user-select:none}
+.pill input{position:absolute;opacity:0;pointer-events:none}.pill .pr{color:var(--ink-3);font-size:12px}
+.pill:hover{border-color:var(--orange-3)}.pill.on{border-color:var(--orange);background:var(--orange-page);color:var(--ink)}.pill.on::before{content:'check';font-family:'Material Symbols Rounded';font-size:16px;color:var(--orange)}
+.pill:focus-within{outline:2px solid var(--orange-3);outline-offset:1px}
+.ln-q{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ln-q button{height:28px;padding:0 10px;border:1px solid var(--border);border-radius:14px;background:#fff;font-size:12px;color:var(--ink-2)}
+.ln-q button:hover{border-color:var(--orange);color:var(--orange)}.ln-q .grow{flex:1}.ln-q .linkb{border:0;height:auto;padding:0;background:none;color:var(--orange);font-size:12px}.ln-q .linkb:hover{text-decoration:underline}
+.days{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.day{width:52px;height:36px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:13px;font-weight:500;color:var(--ink-2)}
+.day:hover{border-color:var(--orange-3)}.day.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.day.we{color:var(--ink-3)}.day.we.on{color:#fff}
+.dayrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dayrow .sep{width:1px;height:20px;background:var(--border)}
+.dayrow .linkb{font-size:12px}
+.addln{margin-top:12px;width:100%;height:44px;border:1px dashed #cdd0d7;border-radius:8px;background:#fff;color:var(--orange);font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px}
+.addln:hover:not([disabled]){border-color:var(--orange);background:var(--orange-page)}.addln[disabled]{color:var(--muted);cursor:not-allowed}
+.catl{display:flex;flex-direction:column;gap:6px}.catl>div{display:flex;justify-content:space-between;gap:10px}.catl em{font-style:normal;color:var(--ink-3)}
+.vhero{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.vh-top{display:flex;gap:14px;align-items:flex-start;padding:18px 20px}
+.vh-ic{width:48px;height:48px;border-radius:10px;background:var(--orange-tint);color:var(--orange);display:flex;align-items:center;justify-content:center;flex:none}.vh-ic .ms{font-size:26px}
+.vh-top h2{margin:0;font-size:20px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vh-meta{margin-top:4px;color:var(--ink-3);font-size:13px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vh-meta .d{width:3px;height:3px;border-radius:50%;background:#c4c7ce}
+.vh-rule{margin-top:10px;font-size:15px;color:var(--ink-2)}
+.vh-sw{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.sec-h .edb{margin-left:auto}
+.kvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
+.lt{width:100%;border-collapse:collapse;font-size:13px}
+.lt th{background:var(--head);font-weight:500;color:var(--ink-3);text-align:left;padding:8px 12px;font-size:12px;border-bottom:1px solid var(--border)}
+.lt td{padding:10px 12px;border-top:1px solid var(--border-2);color:var(--ink-2);vertical-align:middle}
+.lt tr:first-child td{border-top:0}.lt tr.off td{color:var(--muted)}
+.ltw{border:1px solid var(--border);border-radius:8px;overflow:auto}
+.act{display:flex;flex-direction:column}.act>div{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--border-2);font-size:13px;color:var(--ink-2)}.act>div:first-child{border-top:0;padding-top:0}.act>div:last-child{padding-bottom:0}
+.act .ms{font-size:18px;color:var(--ink-3)}.act time{margin-left:auto;color:var(--ink-3);white-space:nowrap}.act b{font-weight:500;color:var(--ink)}
+@media (max-width:900px){.kvg{grid-template-columns:1fr 1fr}}
+.toast.err{border-left-color:var(--red)}.toast.err .ms{color:var(--red)}
+@media (max-width:1180px){.ongrid{grid-template-columns:1fr}.pcol .sticky{position:static}}
+@media (max-width:720px){.g2,.g3,.types{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html" class="sel">Offers &amp; Coupons</a>
+              <a href="#" >Delivery &amp; Charges</a>
+              <a href="#" >Opening Hours</a>
+              <a href="#" >Cuisines</a>
+              <a href="faqs.html">FAQs</a>
+            </div>
+          </div>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="partners.html">Partner</a><span class="ms sm crumb-sep">chevron_right</span><a class="crumb" href="offers.html">Offers &amp; Coupons</a><span class="ms sm crumb-sep">chevron_right</span><h1 id="pageTitle">Create offer</h1></div>
+      <div class="acts" id="headActs"><button class="btn btn-sec2" onclick="cancel()">Cancel</button><button class="btn btn-sec" id="draftBtn" onclick="save(true)">Save as draft</button><button class="btn btn-primary" id="saveBtn" onclick="save(false)"><span class="ms">check</span>Create offer</button></div>
+    </div>
+    <main class="content" id="content">
+  <div class="ongrid">
+    <div class="oncol hide" id="viewPane"></div>
+    <form class="oncol" id="f" novalidate onsubmit="return false">
+      <section class="sec" id="sec1"><div class="sec-h"><span class="num">1</span>Restaurant &amp; offer category</div><div class="sec-b g2">
+        <div class="fld"><label class="lbl12" for="rid">Restaurant <span class="req">*</span></label>
+          <select class="inp" id="rid" onchange="setF('rid',this.value?+this.value:null);onRest()"></select><span class="ferr" id="er_rid"></span></div>
+        <div class="fld"><label class="lbl12" for="name">Offer category name <span class="req">*</span></label>
+          <input class="inp" id="name" maxlength="60" placeholder="e.g. Buy 1 get 1 free" oninput="nameTouched=!!this.value.trim();setF('name',this.value)">
+          <span class="ferr" id="er_name"></span><span class="sugg" id="sugg"></span></div>
+      </div></section>
+
+      <section class="sec" id="sec2"><div class="sec-h"><span class="num">2</span>Discount type</div><div class="sec-b">
+        <div class="types" role="radiogroup" aria-label="Discount type">
+          <label class="tcard"><input type="radio" name="type" value="bxgy" onchange="setF('type','bxgy');paint()"><span class="ic"><span class="ms">redeem</span></span><span><b>Buy X, get Y free</b><small>e.g. Buy 1 get 1 free</small></span></label>
+          <label class="tcard"><input type="radio" name="type" value="spend" onchange="setF('type','spend');paint()"><span class="ic"><span class="ms">savings</span></span><span><b>Spend &amp; save</b><small>e.g. Buy for £40.00 and get 10% off</small></span></label>
+        </div></div></section>
+
+      <section class="sec" id="sec3"><div class="sec-h"><span class="num">3</span><span id="rulesTitle">Discount</span></div><div class="sec-b" id="rules"></div></section>
+
+      <section class="sec" id="cats"><div class="sec-h"><span class="num">4</span>Item categories in this offer<span class="grow"></span><span class="sub2" id="lnCount"></span></div><div class="sec-b">
+        <p class="sub2" style="white-space:normal;margin:0 0 14px" id="lnHelp"></p>
+        <div id="lines"></div>
+        <button type="button" class="addln" id="addLn" onclick="addLine()"><span class="ms">add</span>Add item category</button>
+        <span class="ferr" id="er_lines"></span>
+      </div></section>
+    </form>
+
+    <aside class="pcol">
+      <section class="sec" id="imgsec"><div class="sec-h"><span class="ms" style="font-size:18px;color:var(--orange)">image</span>Offer images<span id="imgEdit" style="margin-left:auto"></span></div><div class="sec-b imgs" id="imgs"></div></section>
+      <div class="sticky">
+      <section class="sec"><div class="sec-h"><span class="ms" style="font-size:18px;color:var(--orange)">visibility</span>Preview</div><div class="sec-b" id="preview"></div></section>
+      <div id="warns"></div>
+    </div></aside>
+  </div>
+</main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="offers-data.js"></script>
+<script>
+/* ================= Create / edit offer =================
+   Replaces "Offer Category" (restaurant + offer name) and "View Offer Category"
+   (item category, item, dates, min order, discount, status) of the current admin.
+   One offer category (e.g. Buy 1 get 1 free) holds the discount once, then any
+   number of item categories, each with its own items, dates and on/off. */
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const jsq=s=>esc(s).replace(/\\/g,'\\\\').replace(/&#39;/g,"\\'");
+let OFFERS=loadOffers();
+const qs=new URLSearchParams(location.search), viewId=+qs.get('view')||null, editId=+qs.get('id')||viewId, dupId=+qs.get('dup')||null, backView=qs.get('back')==='view';
+let mode=viewId?'view':'edit';
+const base=editId?OFFERS.find(o=>o.id===editId):dupId?OFFERS.find(o=>o.id===dupId):null;
+const blankStart=(()=>{ const t=new Date(); t.setMinutes(0,0,0); return t.getTime(); })();
+const blankEnd=s=>{ const t=new Date(s+14*OD_DAY); t.setHours(23,59,0,0); return t.getTime(); };
+const newLine=(src)=>({cat:'',items:[],pick:false,start:src?src.start:blankStart,end:src?src.end:blankEnd(blankStart),on:true,days:src?[...src.days]:[],dpick:src?src.dpick:false});
+let F=base?{...base,lines:base.lines.map(l=>({...l,items:[...l.items],pick:l.items.length>0,days:[...(l.days||[])],dpick:someDays(l.days)}))}
+  :{rid:+qs.get('rid')||null,name:'',type:'bxgy',buy:1,get:1,free:'same',freeItem:'',min:40,unit:'pct',val:10,cap:'',banner:'',promo:'',lines:[newLine()]};
+delete F.start; delete F.end;
+if(dupId&&base){ F.name=base.name+' (copy)'; F.lines.forEach(l=>{ const d=l.end-l.start; l.start=blankStart; l.end=blankStart+d; l.on=true; }); delete F.id; }
+let F0=JSON.stringify(F); let nameTouched=!!(base);
+const dirty=()=>JSON.stringify(F)!==F0;
+const usedBefore=new Set(editId?base.lines.map(l=>l.cat):[]);
+
+function setF(k,v){ F[k]=v; clr(k); paint(); }
+function clr(k){ const e=$('#er_'+k); if(e) e.textContent=''; const i=$('#'+idFor(k)); if(i) i.classList.remove('bad'); }
+const idFor=k=>k.replace(/start$/,'sd').replace(/end$/,'ed');
+
+/* ---------- rendering ---------- */
+function init(){
+  if(mode==='view') return initView();
+  document.title=(editId?'Edit offer':'Create offer')+' · DeliveryGuru Admin';
+  $('#pageTitle').textContent=editId?'Edit offer':dupId?'Duplicate offer':'Create offer';
+  $('#saveBtn').innerHTML=`<span class="ms">check</span>${editId?'Save changes':'Create offer'}`;
+  if(editId&&base.status!=='draft') $('#draftBtn').classList.add('hide');
+  $('#rid').innerHTML=`<option value="">Select restaurant</option>`+RESTS.map(r=>`<option value="${r.id}" ${F.rid===r.id?'selected':''}>${esc(r.name)}</option>`).join('');
+  $('#name').value=F.name; $$('input[name=type]').forEach(r=>r.checked=r.value===F.type);
+  if(editId&&base.uses) $('#content').insertAdjacentHTML('afterbegin',`<div class="note" id="usedNote"><span class="ms">info</span><div>This offer has been used <b>${base.uses} times</b>. Changes apply to new orders only; past orders keep the discount they got.</div></div>`);
+  if(!base&&!F.rid) setTimeout(()=>$('#rid').focus(),50);
+  imgs(); paint();
+  const h=location.hash&&$(location.hash); if(h) setTimeout(()=>{ h.scrollIntoView({block:'start'}); scrollBy(0,-12); },60); }
+
+function paint(){ $$('.tcard').forEach(c=>c.classList.toggle('sel',c.querySelector('input').checked)); rules(); lines(); light(); }
+/* light repaint: does not rebuild inputs (keeps focus while typing dates) */
+function light(){ suggest(); F.lines.forEach((l,i)=>{ const t=$('#l'+i+'tag'), d=$('#l'+i+'dur'); if(t) t.outerHTML=tagHTML(l,i); if(d) d.innerHTML=durTxt(l); }); preview(); }
+
+function rules(){ const el=$('#rules'); const menu=menuOf(F.rid);
+  $('#rulesTitle').textContent=F.type==='bxgy'?'Discount: buy and get':'Discount: spend and save';
+  if(F.type==='bxgy'){ el.innerHTML=`
+    <div class="sentence"><span>Customer buys</span>${num('buy',F.buy,1,10)}<span>item${F.buy>1?'s':''} and gets</span>${num('get',F.get,1,5)}<span>free</span></div>
+    <span class="ferr" id="er_buy"></span><span class="ferr" id="er_get"></span>
+    <label class="lbl12" style="margin-top:18px">Which item is free?</label>
+    <div class="radios">
+      ${[['same','The same item','Buy 1 Margherita, get another Margherita free'],['cheapest','The cheapest item in the offer','Mix and match across the categories below; the lowest-priced item is free'],['item','A specific item','e.g. buy any curry, get a Mix Pakora free']].map(([v,l,d])=>`<label class="rad"><input type="radio" name="free" value="${v}" ${F.free===v?'checked':''} onchange="setF('free','${v}')"><span style="flex:1"><b style="font-weight:500">${l}</b><span class="sub2" style="display:block;white-space:normal">${d}</span></span></label>`).join('')}
+    </div>
+    ${F.free==='item'?`<div class="fld" style="margin-top:12px;max-width:360px"><label class="lbl12" for="freeItem">Free item <span class="req">*</span></label><select class="inp" id="freeItem" ${F.rid?'':'disabled'} onchange="setF('freeItem',this.value)"><option value="">${F.rid?'Select item':'Choose a restaurant first'}</option>${Object.entries(menu).map(([c,its])=>`<optgroup label="${esc(c)}">${its.map(([n,p])=>`<option ${F.freeItem===n?'selected':''} value="${esc(n)}">${esc(n)} · ${gbp(p)}</option>`).join('')}</optgroup>`).join('')}</select><span class="ferr" id="er_freeItem"></span></div>`:''}`; }
+  else { el.innerHTML=`
+    <div class="g3">
+      <div class="fld"><label class="lbl12" for="min">Minimum order (£) <span class="req">*</span></label><div class="pfx"><span>£</span><input class="inp" id="min" type="number" min="1" step="0.5" value="${F.min}" oninput="F.min=this.value===''?'':+this.value;clr('min');light()"></div><span class="ferr" id="er_min"></span></div>
+      <div class="fld"><label class="lbl12" for="val">Discount <span class="req">*</span></label><div class="dv"><input class="inp" id="val" type="number" min="0" step="${F.unit==='pct'?1:0.5}" value="${F.val}" oninput="F.val=this.value===''?'':+this.value;clr('val');light()"><div class="seg sm" role="radiogroup" aria-label="Discount unit"><button type="button" class="${F.unit==='pct'?'sel':''}" onclick="setF('unit','pct')">%</button><button type="button" class="${F.unit==='amt'?'sel':''}" onclick="setF('unit','amt')">£</button></div></div><span class="ferr" id="er_val"></span></div>
+      ${F.unit==='pct'?`<div class="fld"><label class="lbl12" for="cap">Maximum discount (£)</label><div class="pfx"><span>£</span><input class="inp" id="cap" type="number" min="0" step="1" value="${F.cap??''}" placeholder="No limit" oninput="F.cap=this.value===''?'':+this.value;clr('cap');light()"></div><span class="ferr" id="er_cap"></span></div>`:'<div></div>'}
+    </div>
+    <div class="presets"><span class="lbl12" style="margin:0">Common:</span>${[[25,10,'pct'],[35,15,'pct'],[40,10,'pct'],[30,5,'amt'],[50,20,'pct']].map(([m,v,u])=>`<button type="button" class="${F.min===m&&F.val===v&&F.unit===u?'sel':''}" onclick="Object.assign(F,{min:${m},val:${v},unit:'${u}'});paint()">${u==='pct'?v+'%':gbp(v)} over ${gbp(m)}</button>`).join('')}</div>`; } }
+const num=(k,v,mn,mx)=>`<span class="stepper"><button type="button" aria-label="Less" onclick="setF('${k}',Math.max(${mn},F.${k}-1))" ${v<=mn?'disabled':''}><span class="ms">remove</span></button><input id="${k}" type="number" min="${mn}" max="${mx}" value="${v}" aria-label="${k==='buy'?'Items to buy':'Items free'}" onchange="setF('${k}',Math.min(${mx},Math.max(${mn},parseInt(this.value)||${mn})))"><button type="button" aria-label="More" onclick="setF('${k}',Math.min(${mx},F.${k}+1))" ${v>=mx?'disabled':''}><span class="ms">add</span></button></span>`;
+
+/* ---------- item category lines ---------- */
+const z=v=>String(v).padStart(2,'0');
+const dPart=t=>{ const d=new Date(t); return isNaN(d)?'':`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; };
+const tPart=t=>{ const d=new Date(t); return isNaN(d)?'':`${z(d.getHours())}:${z(d.getMinutes())}`; };
+function tagHTML(l,i){ if(!l.on) return `<span class="tag grey" id="l${i}tag">Off</span>`; if(isNaN(l.start)||isNaN(l.end)) return `<span id="l${i}tag"></span>`;
+  const [,lb,tg]=lineState({status:'active'},l); return `<span class="tag ${tg}" id="l${i}tag">${lb==='Live'&&!editId?'Live on save':lb}</span>`; }
+function durTxt(l){ if(isNaN(l.start)||isNaN(l.end)||l.end<=l.start) return ''; const days=Math.round((l.end-l.start)/OD_DAY), n=dayCount(l);
+  const cnt=!someDays(l.days)?'':l.days.length===1?`${n} ${WEEKDAYS.find(x=>x[0]===l.days[0])[2]}${n===1?'':'s'}`:`${n} offer day${n===1?'':'s'}`;
+  return `Runs ${days<1?'less than a day':days+' day'+(days>1?'s':'')}${l.start<=Date.now()?' from now':' from '+odD(l.start)}${cnt?` · <b style="font-weight:500;color:var(--ink-2)">${cnt}</b>`:''}`; }
+
+function lines(){ const menu=menuOf(F.rid), cats=Object.keys(menu), whole=F.lines.some(l=>l.cat==='*');
+  $('#lnHelp').innerHTML=F.type==='bxgy'
+    ?'Add each item category this offer covers. Items from any of these categories count towards "buy". Each category can have its own items and dates.'
+    :'Add each item category the discount comes off. The minimum order counts the whole basket. Each category can have its own items and dates.';
+  $('#lnCount').textContent=F.lines.length>1?`${F.lines.length} categories`:'';
+  $('#lines').innerHTML=F.lines.map((l,i)=>{ const its=l.cat&&l.cat!=='*'?menu[l.cat]||[]:[], taken=F.lines.map((x,j)=>j!==i&&x.cat).filter(Boolean);
+    return `<div class="ln ${l.on?'':'off'}" id="ln${i}">
+      <div class="ln-h"><span class="n">${i+1}</span><b>${l.cat?esc(catName(l.cat)):'New item category'}</b>${tagHTML(l,i)}<span class="grow"></span>
+        <label class="swl">${l.on?'On':'Off'}<input type="checkbox" class="sw" ${l.on?'checked':''} onchange="F.lines[${i}].on=this.checked;paint()" aria-label="Item category ${i+1} on or off"></label>
+        <button type="button" class="btn btn-sm btn-icon" aria-label="Remove item category ${i+1}" ${F.lines.length<2?'disabled title="An offer needs at least one item category"':''} onclick="rmLine(${i})"><span class="ms">delete</span></button></div>
+      <div class="ln-b">
+        <div class="g2">
+          <div class="fld"><label class="lbl12" for="l${i}cat">Item category <span class="req">*</span></label>
+            <select class="inp" id="l${i}cat" ${F.rid?'':'disabled'} onchange="setCat(${i},this.value)"><option value="">${F.rid?'Select category':'Choose a restaurant first'}</option>
+              <option value="*" ${l.cat==='*'?'selected':''} ${taken.length?'disabled':''}>Whole menu (every category)</option>
+              ${cats.map(c=>`<option value="${esc(c)}" ${l.cat===c?'selected':''} ${taken.includes(c)||taken.includes('*')?'disabled':''}>${esc(c)}${taken.includes(c)?' (already added)':''}</option>`).join('')}</select>
+            <span class="ferr" id="er_l${i}cat"></span></div>
+          <div class="fld"><span class="lbl12">Items</span>
+            ${l.cat==='*'?`<p class="sub2" style="white-space:normal;margin:8px 0 0">Every item on the menu.</p>`
+              :`<div class="seg" role="radiogroup" aria-label="Items in category ${i+1}"><button type="button" role="radio" aria-checked="${!l.pick}" class="${!l.pick?'sel':''}" ${l.cat?'':'disabled'} onclick="setPick(${i},false)">All items${its.length?' ('+its.length+')':''}</button><button type="button" role="radio" aria-checked="${l.pick}" class="${l.pick?'sel':''}" ${l.cat?'':'disabled'} onclick="setPick(${i},true)">Choose items</button></div>`}</div>
+        </div>
+        ${l.pick&&its.length?`<div><div class="pills" role="group" aria-label="Items in ${esc(l.cat)}">${its.map(([n,p])=>`<label class="pill ${l.items.includes(n)?'on':''}"><input type="checkbox" ${l.items.includes(n)?'checked':''} onchange="togItem(${i},'${jsq(n)}')">${esc(n)}<span class="pr">${gbp(p)}</span></label>`).join('')}</div>
+          <p class="sub2" style="margin:8px 0 0">${l.items.length} of ${its.length} selected${l.items.length?` · <button type="button" class="linkb" onclick="F.lines[${i}].items=[];paint()">Clear</button>`:''}</p><span class="ferr" id="er_l${i}items"></span></div>`:''}
+        <div class="g2">
+          <div class="fld"><label class="lbl12" for="l${i}sd">Start date <span class="req">*</span></label><div class="dt"><input class="inp" type="date" id="l${i}sd" value="${dPart(l.start)}" onchange="setLD(${i})"><input class="inp" type="time" id="l${i}st" value="${tPart(l.start)}" onchange="setLD(${i})" aria-label="Start time"></div><span class="ferr" id="er_l${i}start"></span></div>
+          <div class="fld"><label class="lbl12" for="l${i}ed">End date <span class="req">*</span></label><div class="dt"><input class="inp" type="date" id="l${i}ed" value="${dPart(l.end)}" onchange="setLD(${i})"><input class="inp" type="time" id="l${i}et" value="${tPart(l.end)}" onchange="setLD(${i})" aria-label="End time"></div><span class="ferr" id="er_l${i}end"></span></div>
+        </div>
+        <div class="ln-q"><span class="sub2">Quick set:</span><button type="button" onclick="quick(${i},7)">1 week</button><button type="button" onclick="quick(${i},14)">2 weeks</button><button type="button" onclick="quick(${i},30)">30 days</button><button type="button" onclick="quick(${i},'eom')">End of month</button><span class="grow"></span><span class="sub2" id="l${i}dur">${durTxt(l)}</span>
+          ${F.lines.length>1?`<button type="button" class="linkb" style="border:0;height:auto;padding:0;font-size:12px" onclick="sameDates(${i})">Use these dates &amp; days for all</button>`:''}</div>
+        <div class="fld"><span class="lbl12">Days</span>
+          <div class="dayrow"><div class="seg" role="radiogroup" aria-label="Days for item category ${i+1}"><button type="button" role="radio" aria-checked="${!l.dpick}" class="${!l.dpick?'sel':''}" onclick="setDPick(${i},false)">Every day</button><button type="button" role="radio" aria-checked="${l.dpick}" class="${l.dpick?'sel':''}" onclick="setDPick(${i},true)">Only on certain days</button></div>
+          ${l.dpick?`<span class="sep"></span><div class="days" role="group" aria-label="Days of the week">${WEEKDAYS.map(([d,s,f])=>`<button type="button" class="day ${d===0||d===6?'we':''} ${l.days.includes(d)?'on':''}" aria-pressed="${l.days.includes(d)}" aria-label="${f}" onclick="togDay(${i},${d})">${s}</button>`).join('')}</div>
+            <button type="button" class="linkb" onclick="setDays(${i},[1,2,3,4,5])">Weekdays</button><button type="button" class="linkb" onclick="setDays(${i},[6,0])">Weekends</button>`:''}</div>
+          ${l.dpick?`<p class="sub2" style="white-space:normal;margin:8px 0 0">${l.days.length?`Runs all day on <b style="font-weight:500;color:var(--ink-2)">${daysTxt(l.days)}</b> only, between the start and end dates above.`:'Pick one or more days.'}</p>`:''}
+          <span class="ferr" id="er_l${i}days"></span></div>
+      </div></div>`; }).join('');
+  const left=cats.filter(c=>!F.lines.some(l=>l.cat===c));
+  const b=$('#addLn'); b.disabled=!F.rid||whole||!left.length;
+  b.innerHTML=!F.rid?'<span class="ms">add</span>Add item category (choose a restaurant first)':whole?'<span class="ms">block</span>Whole menu is selected, so no other categories needed':!left.length?'<span class="ms">check</span>Every category is in this offer':`<span class="ms">add</span>Add item category <span class="sub2" style="margin-left:4px">${left.length} more available</span>`; }
+
+function setCat(i,v){ const l=F.lines[i]; l.cat=v; l.items=[]; l.pick=false; clr(`l${i}cat`); clr('lines'); paint(); }
+function setPick(i,v){ F.lines[i].pick=v; if(!v) F.lines[i].items=[]; paint(); }
+function togItem(i,n){ const it=F.lines[i].items, k=it.indexOf(n); k>-1?it.splice(k,1):it.push(n); paint(); }
+function addLine(){ F.lines.push(newLine(F.lines[F.lines.length-1])); paint(); const i=F.lines.length-1; $('#ln'+i).scrollIntoView({block:'nearest',behavior:'smooth'}); $('#l'+i+'cat').focus({preventScroll:true}); }
+function rmLine(i){ if(F.lines.length<2) return; const l=F.lines[i];
+  const go=()=>{ F.lines.splice(i,1); closeModal(); paint(); toast(`${l.cat?esc(catName(l.cat)):'Item category'} removed from this offer`); };
+  if(editId&&usedBefore.has(l.cat)&&base.uses){ modal(`<div class="mdl-h"><h3>Remove ${esc(catName(l.cat))}?</h3></div><div class="mdl-b">Customers will stop getting this offer on ${esc(catName(l.cat))} once you save. To stop it for a while instead, turn it <b>off</b>.</div><div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="rmGo">Remove</button></div>`); $('#rmGo').onclick=go; }
+  else go(); }
+function setLD(i){ const g=(d,t)=>d?new Date(d+'T'+(t||'00:00')).getTime():NaN, l=F.lines[i];
+  l.start=g($(`#l${i}sd`).value,$(`#l${i}st`).value); l.end=g($(`#l${i}ed`).value,$(`#l${i}et`).value); clr(`l${i}start`); clr(`l${i}end`); light(); }
+function quick(i,n){ const l=F.lines[i], s=isNaN(l.start)?blankStart:l.start; let e; if(n==='eom'){ const d=new Date(s); e=new Date(d.getFullYear(),d.getMonth()+1,0,23,59).getTime(); } else e=s+n*OD_DAY;
+  $(`#l${i}ed`).value=dPart(e); $(`#l${i}et`).value=tPart(e); setLD(i); }
+function sameDates(i){ const s=F.lines[i]; F.lines.forEach(l=>{ l.start=s.start; l.end=s.end; l.days=[...s.days]; l.dpick=s.dpick; }); paint(); toast(`All ${F.lines.length} categories now run ${odD(s.start)} – ${odD(s.end)}${someDays(s.days)?', '+daysTxt(s.days):''}`); }
+function setDPick(i,v){ const l=F.lines[i]; l.dpick=v; if(!v) l.days=[]; clr(`l${i}days`); paint(); }
+function togDay(i,d){ const ds=F.lines[i].days, k=ds.indexOf(d); k>-1?ds.splice(k,1):ds.push(d); if(ds.length===7){ F.lines[i].days=[]; F.lines[i].dpick=false; toast('All 7 days picked, so it now runs every day'); } clr(`l${i}days`); paint(); }
+function setDays(i,a){ F.lines[i].days=[...a]; clr(`l${i}days`); paint(); }
+function onRest(){ const m=menuOf(F.rid), all=Object.values(m).flat().map(i=>i[0]);
+  F.lines.forEach(l=>{ if(l.cat&&l.cat!=='*'&&!m[l.cat]){ l.cat=''; l.items=[]; l.pick=false; } });
+  if(F.freeItem&&!all.includes(F.freeItem)) F.freeItem=''; paint(); }
+
+function suggestName(){ const o=F, c=o.lines.filter(l=>l.cat&&l.cat!=='*'), one=c.length===1?' '+c[0].cat.toLowerCase():'';
+  if(o.type==='bxgy') return o.free==='item'&&o.freeItem?`Free ${o.freeItem}`:`Buy ${o.buy}${one} get ${o.get} free`;
+  return o.val&&o.min?`${o.unit==='pct'?o.val+'%':gbp(o.val)} off orders over ${gbp(o.min)}`:''; }
+function suggest(){ const s=suggestName(); if(!nameTouched&&s&&F.name!==s){ F.name=s; $('#name').value=s; } $('#sugg').innerHTML=nameTouched&&s&&s!==F.name?`Suggested: <button type="button" class="linkb" onclick="nameTouched=false;setF('name','')">${esc(s)}</button>`:''; }
+
+/* ---------- preview ---------- */
+const onLines=()=>F.lines.filter(l=>l.on&&l.cat);
+function sample(){ const m=menuOf(F.rid); let pool=[];
+  onLines().forEach(l=>{ if(l.cat==='*') pool.push(...Object.values(m).flat().filter(([,p])=>p>=5)); else if(m[l.cat]) pool.push(...m[l.cat].filter(([n])=>!l.pick||!l.items.length||l.items.includes(n))); });
+  return pool.length?pool:[['Margherita',9.50],['Pepperoni',11.50],['BBQ Chicken',12.50]]; }
+function example(){ const pool=sample(), L=[]; let total=0, off=0;
+  if(F.type==='bxgy'){ const b=F.buy||1, g=F.get||1;
+    if(F.free==='same'){ const [n,p]=pool[0]; L.push([`${b+g} × ${n}`,p*(b+g)]); total=p*(b+g); off=p*g; L.push([`${g} free`,-off,'off']); }
+    else if(F.free==='cheapest'){ const step=Math.max(1,Math.floor(pool.length/(b+g))); const its=Array.from({length:b+g},(_,i)=>pool[(i*step)%pool.length]); its.forEach(([n,p])=>{ L.push([`1 × ${n}`,p]); total+=p; }); off=its.map(i=>i[1]).sort((a,c)=>a-c).slice(0,g).reduce((a,c)=>a+c,0); L.push([`Cheapest ${g>1?g+' items':'item'} free`,-off,'off']); }
+    else { const its=Array.from({length:b},(_,i)=>pool[i%pool.length]); its.forEach(([n,p])=>{ L.push([`1 × ${n}`,p]); total+=p; }); if(F.freeItem){ const fp=itemPrice(F.rid,F.freeItem); L.push([`1 × ${F.freeItem}`,fp]); total+=fp; off=fp; L.push([`${F.freeItem} free`,-fp,'off']); } }
+  } else { const min=+F.min||0; total=Math.ceil((min+5)/5)*5; L.push(['Order subtotal',total]); off=F.unit==='pct'?total*(+F.val||0)/100:(+F.val||0); if(F.unit==='pct'&&F.cap!==''&&+F.cap>0) off=Math.min(off,+F.cap); off=Math.min(off,total); L.push([`${F.unit==='pct'?(F.val||0)+'%':gbp(F.val||0)} off${F.unit==='pct'&&F.cap&&off===+F.cap?' (capped)':''}`,-off,'off']); }
+  return {L,total,off}; }
+function preview(){ const r=restName(F.rid), rule=ruleTxt({...F,lines:onLines(),freeItem:F.freeItem||'item'}), ex=example();
+  const ok=F.type==='bxgy'||(+F.min>0&&+F.val>0);
+  $('#preview').innerHTML=`
+    <div class="cust"><div class="cimg"${F.promo?` style="background-image:url('${F.promo}')"`:''}><span class="cbadge"><span class="ms">sell</span>${ok?esc(F.name||rule):'Set the discount'}</span></div><div class="cinfo"><b>${r?esc(r):'<span class="dimtxt">Restaurant</span>'}</b><span>${ok?esc(rule):''}</span></div></div>
+    <p class="lbl12" style="margin:16px 0 8px">Example order</p>
+    <div class="ex">${ex.L.map(([t,v,c])=>`<div class="${c||''}"><span>${esc(t)}</span><span>${v<0?'−':''}${gbp(Math.abs(v))}</span></div>`).join('')}
+      <div class="tot"><span>Customer pays</span><span>${gbp(ex.total-ex.off)}</span></div></div>
+    ${F.type==='spend'&&+F.min>5?`<p class="sub2" style="white-space:normal;margin-top:8px">An order of ${gbp(+F.min-5)} gets no discount: the customer sees "Spend ${gbp(5)} more to get ${F.unit==='pct'?F.val+'%':gbp(F.val)} off".</p>`:''}
+    <div class="sum">
+      <div><span>Restaurant</span><b>${r?esc(r):'—'}</b></div>
+      ${mode==='view'?'':`<div><span>On save</span><b>${editId&&base.status!=='draft'?'Keeps its current status':'Each category goes live on its start date'}</b></div>`}
+    </div>
+    <p class="lbl12" style="margin:16px 0 8px">Item categories (${F.lines.filter(l=>l.cat).length})</p>
+    <div class="catl" style="font-size:13px">${F.lines.filter(l=>l.cat).map(l=>`<div><span>${esc(catName(l.cat))} <em>· ${esc(l.pick&&l.items.length?lineTxt(l):l.cat==='*'?'every item':'all items')}${someDays(l.days)?' · '+esc(daysTxt(l.days)):''}</em></span><b style="font-weight:500;white-space:nowrap">${l.on?(isNaN(l.start)||isNaN(l.end)?'—':`${odD(l.start).replace(/ \d{4}$/,'')} – ${odD(l.end).replace(/ \d{4}$/,'')}`):'<span class="tag grey">Off</span>'}</b></div>`).join('')||'<span class="sub2">None yet</span>'}</div>`;
+  const W=[]; if(F.type==='spend'&&F.unit==='pct'&&+F.val>30) W.push(['warning',`${F.val}% is a large discount. Check the restaurant has agreed to it.`]);
+  if(F.type==='bxgy'&&F.get>F.buy) W.push(['warning',`Customers get more items free (${F.get}) than they buy (${F.buy}).`]);
+  if(F.rid){ const hits=[]; OFFERS.filter(o=>o.id!==editId&&o.rid===F.rid&&o.status==='active').forEach(o=>o.lines.filter(x=>x.on).forEach(x=>onLines().forEach(l=>{ if(!isNaN(l.start)&&!isNaN(l.end)&&x.start<l.end&&x.end>l.start&&(x.cat==='*'||l.cat==='*'||x.cat===l.cat)&&(!someDays(x.days)||!someDays(l.days)||x.days.some(d=>l.days.includes(d)))) hits.push(`<b>${esc(o.name)}</b> on ${esc(catName(x.cat))}`); })));
+    const u=[...new Set(hits)]; if(u.length) W.push(['layers',`${esc(restName(F.rid))} already has offers on the same categories at the same time: ${u.slice(0,3).join(', ')}${u.length>3?` and ${u.length-3} more`:''}. Check they're meant to stack.`]); }
+  $('#warns').innerHTML=W.map(([i,t])=>`<div class="note"><span class="ms">${i}</span><div>${t}</div></div>`).join(''); }
+
+/* ---------- validation + save ---------- */
+function validate(draft){ const er={};
+  if(!F.rid) er.rid='Choose the restaurant this offer is for.';
+  const nm=(F.name||'').trim(); if(!nm) er.name='Name the offer category, e.g. Buy 1 get 1 free.'; else if(OFFERS.some(o=>o.id!==editId&&o.rid===F.rid&&o.name.trim().toLowerCase()===nm.toLowerCase())) er.name='This restaurant already has an offer category with this name.';
+  if(draft) return er;
+  if(F.type==='bxgy'){ if(!(F.buy>=1)) er.buy='Buy at least 1.'; if(!(F.get>=1)) er.get='Give at least 1 free.'; if(F.free==='item'&&!F.freeItem) er.freeItem='Choose the free item.'; }
+  else { if(!(+F.min>0)) er.min='Enter the minimum order.'; if(!(+F.val>0)) er.val='Enter the discount.'; else if(F.unit==='pct'&&+F.val>90) er.val='Use 90% or less.'; else if(F.unit==='amt'&&+F.val>=+F.min) er.val=`Must be less than the minimum order (${gbp(F.min||0)}).`; if(F.cap!==''&&F.cap!=null&&!(+F.cap>0)) er.cap='Leave empty for no limit, or enter an amount.'; }
+  F.lines.forEach((l,i)=>{ if(!l.cat) er[`l${i}cat`]='Choose an item category.';
+    if(l.pick&&!l.items.length) er[`l${i}items`]='Tick at least one item, or choose All items.';
+    if(l.dpick&&!l.days.length) er[`l${i}days`]='Pick at least one day, or choose Every day.';
+    else if(someDays(l.days)&&!isNaN(l.start)&&!isNaN(l.end)&&l.end>l.start&&!dayCount(l)) er[`l${i}days`]=`None of the chosen days (${daysTxt(l.days)}) fall between these dates. Change the days or the dates.`;
+    if(isNaN(l.start)) er[`l${i}start`]='Set a start date.';
+    if(isNaN(l.end)) er[`l${i}end`]='Set an end date.'; else if(!isNaN(l.start)&&l.end<=l.start) er[`l${i}end`]='End must be after the start.'; else if(l.on&&l.end<Date.now()&&!(editId&&base.lines[i]&&base.lines[i].end===l.end)) er[`l${i}end`]='End date is in the past.'; });
+  if(!F.lines.some(l=>l.on)) er.lines='Turn on at least one item category, or save as a draft.';
+  if(!F.banner) er.banner='Upload a banner image.';
+  if(!F.promo) er.promo='Upload a promotion image.';
+  return er; }
+function save(draft){ const er=validate(draft), ks=Object.keys(er);
+  $$('.ferr').forEach(e=>e.textContent=''); $$('.bad').forEach(e=>e.classList.remove('bad'));
+  ks.forEach(k=>{ const e=$('#er_'+k); if(e) e.textContent=er[k]; const i=$('#'+idFor(k)); if(i) i.classList.add('bad'); });
+  if(ks.length){ const k=ks[0], i=$('#'+idFor(k))||$('#er_'+k); i.scrollIntoView({block:'center',behavior:'smooth'}); i.focus&&i.focus({preventScroll:true}); toast(`${ks.length} thing${ks.length>1?'s':''} to fix before saving`,'err'); return; }
+  const o={...F,name:F.name.trim(),lines:F.lines.filter(l=>l.cat||!draft).map(({pick,dpick,...l})=>({...l,items:pick?[...l.items]:[],days:dpick&&someDays(l.days)?[...l.days].sort():[]}))};
+  if(!o.lines.length) o.lines=[{cat:'*',items:[],start:blankStart,end:blankEnd(blankStart),on:true}];
+  if(o.type==='bxgy'){ delete o.min; delete o.val; delete o.unit; delete o.cap; } else { delete o.buy; delete o.get; delete o.free; delete o.freeItem; }
+  span(o); o.updated=Date.now(); o.updatedBy='Steve Harrington'; if(!editId) o.created=Date.now();
+  if(editId){ const i=OFFERS.findIndex(x=>x.id===editId); o.id=editId; o.uses=base.uses; o.status=base.status==='draft'&&!draft?'active':base.status; OFFERS[i]=o; }
+  else { o.id=Math.max(0,...OFFERS.map(x=>x.id))+1; o.uses=0; o.status=draft?'draft':'active'; OFFERS.unshift(o); }
+  if(!saveOffers(OFFERS)){ toast('Couldn\'t save: the images are too large. Try smaller images.','err'); return; } const st=offerState(o), n=o.lines.length, cs=`${n} item categor${n>1?'ies':'y'}`;
+  if(backView&&editId) sessionStorage.setItem('dgOfferViewFlash',`Changes to "${esc(o.name)}" saved`); else sessionStorage.setItem('dgOfferFlash',JSON.stringify({id:o.id,msg:editId?`"${o.name}" updated`:draft?`"${o.name}" saved as draft`:st[0]==='scheduled'?`"${o.name}" scheduled on ${cs} from ${odDT(o.start)}`:`"${o.name}" is live on ${cs} at ${restName(o.rid)}`}));
+  leaving=true; location.href=exitTo(); }
+let leaving=false;
+const exitTo=()=>backView&&editId?`offer-new.html?view=${editId}`:'offers.html';
+function cancel(){ if(!dirty()){ leaving=true; location.href=exitTo(); return; }
+  modal(`<div class="mdl-h"><h3>Discard this offer?</h3></div><div class="mdl-b">${editId?'Your changes':'The offer'} won't be saved.</div><div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Keep editing</button><button class="btn btn-danger" onclick="leaving=true;location.href=exitTo()">Discard</button></div>`); }
+window.addEventListener('beforeunload',e=>{ if(!leaving&&dirty()){ e.preventDefault(); e.returnValue=''; } });
+function modal(h){ $('#mdl').innerHTML=h; $('#modal').classList.add('show'); setTimeout(()=>{ const b=$('#mdl .btn'); b&&b.focus(); },20); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+$('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#modal').classList.contains('show')) closeModal(); if(mode==='edit'&&(e.metaKey||e.ctrlKey)&&e.key==='Enter'){ e.preventDefault(); save(false); } if(mode==='view'&&e.key==='e'&&!e.metaKey&&!e.ctrlKey&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&!$('#modal').classList.contains('show')) goEdit(''); });
+/* ---------- offer images ---------- */
+const IMG={banner:{lbl:'Banner image',w:1200,h:400,where:'Shown at the top of the restaurant page in the app.'},
+           promo:{lbl:'Promotion image',w:800,h:600,where:'Shown on the offer card in the app, as in the preview below.'}};
+function imgs(){ const ro=mode==='view';
+  $('#imgEdit').innerHTML=ro?`<button class="btn btn-sm btn-sec2" onclick="goEdit('imgsec')"><span class="ms sm">edit</span>Edit</button>`:'';
+  $('#imgs').innerHTML=Object.entries(IMG).map(([k,c])=>{ const v=F[k], inp=`<input type="file" accept="image/png,image/jpeg,image/webp" hidden onchange="pickOImg(this.files[0],'${k}');this.value=''">`,
+    dnd=ro?'':`ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="dropOImg(event,'${k}')"`;
+    const box=v?`<div class="upz has" id="${k}" ${dnd}><img src="${esc(v)}" alt="${c.lbl}" style="aspect-ratio:${c.w}/${c.h}">${ro?'':`<div class="upa"><label class="btn btn-sm btn-sec"><span class="ms sm">upload</span>Replace${inp}</label><button type="button" class="btn btn-sm btn-sec2" onclick="rmOImg('${k}')">Remove</button></div>`}</div>`
+      :ro?`<div class="upz ro"><span class="t2">No ${c.lbl.toLowerCase()}</span></div>`
+      :`<label class="upz" id="${k}" tabindex="0" ${dnd} onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.querySelector('input').click()}"><span class="circ"><span class="ms">add_photo_alternate</span></span><span class="t1"><b>Upload image</b> or drag it here</span><span class="t2">PNG or JPG · ${c.w} × ${c.h} px · up to 10MB</span>${inp}</label>`;
+    return `<div class="fld"><span class="lbl12">${c.lbl}${ro?'':' <span class="req">*</span>'}</span>${box}<span class="hint">${c.where}</span><span class="ferr" id="er_${k}"></span></div>`; }).join(''); }
+function dropOImg(e,k){ e.preventDefault(); e.currentTarget.classList.remove('drag'); pickOImg(e.dataTransfer.files[0],k); }
+/* Downscale to the recommended width and store as JPEG so it fits in session storage */
+function pickOImg(file,k){ if(!file) return; const c=IMG[k];
+  if(!/^image\/(png|jpe?g|webp)$/.test(file.type)){ toast('Use a PNG or JPG image','err'); return; }
+  if(file.size>10*1024*1024){ toast(`${c.lbl} is over 10MB. Use a smaller file.`,'err'); return; }
+  const url=URL.createObjectURL(file), im=new Image();
+  im.onerror=()=>{ URL.revokeObjectURL(url); toast("That file couldn't be read as an image",'err'); };
+  im.onload=()=>{ const w0=im.naturalWidth, h0=im.naturalHeight, sc=Math.min(1,c.w/w0), cv=document.createElement('canvas');
+    cv.width=Math.round(w0*sc); cv.height=Math.round(h0*sc); const x=cv.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,cv.width,cv.height); x.drawImage(im,0,0,cv.width,cv.height);
+    URL.revokeObjectURL(url); F[k]=cv.toDataURL('image/jpeg',.85); clr(k); imgs(); light();
+    const small=w0<c.w||h0<c.h, off=Math.abs(w0/h0-c.w/c.h)/(c.w/c.h)>.2;
+    toast(`${c.lbl} added`+(small?`. It's ${w0} × ${h0} px, so it may look blurry; ${c.w} × ${c.h} px or larger is best.`:off?`. Its shape differs from ${c.w} × ${c.h}, so the edges will be cropped.`:'')); };
+  im.src=url; }
+function rmOImg(k){ const prev=F[k]; F[k]=''; imgs(); light(); toast(`${IMG[k].lbl} removed`,'',()=>{ F[k]=prev; imgs(); light(); }); }
+function toast(msg,kind,undo){ const el=document.createElement('div'); el.className='toast'+(kind==='err'?' err':''); el.innerHTML=`<span class="ms fill">${kind==='err'?'error':'check_circle'}</span><span class="grow">${msg}</span>${undo?'<button>Undo</button>':''}`; if(undo) el.querySelector('button').onclick=()=>{ undo(); el.remove(); }; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),undo?6000:3200); }
+/* ================= View mode (read-only) =================
+   offer-new.html?view=ID. Opened from the offer name in the list.
+   Quick actions that don't need the form (offer on/off, each item category on/off,
+   publish, duplicate, delete) work here; everything else goes to Edit. */
+const cur=()=>OFFERS.find(o=>o.id===editId);
+const persist=()=>saveOffers(OFFERS);
+const fromOffer=o=>({...o,lines:o.lines.map(l=>({...l,items:[...l.items],pick:l.items.length>0,days:[...(l.days||[])],dpick:someDays(l.days)}))});
+function goEdit(hash){ leaving=true; location.href=`offer-new.html?id=${editId}&back=view${hash?'#'+hash:''}`; }
+function initView(){
+  $('#f').classList.add('hide'); $('#viewPane').classList.remove('hide');
+  const fl=sessionStorage.getItem('dgOfferViewFlash'); if(fl){ sessionStorage.removeItem('dgOfferViewFlash'); setTimeout(()=>toast(fl),200); }
+  renderView(); }
+function discKV(o){ const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  return o.type==='bxgy'
+    ?kv('Customer buys',`${o.buy} item${o.buy>1?'s':''}`)+kv('Gets free',o.free==='item'?`1 × ${esc(o.freeItem||'—')}`:`${o.get} item${o.get>1?'s':''}`)+kv('Which item is free',{same:'The same item',cheapest:'The cheapest item',item:'A specific item'}[o.free])
+    :kv('Minimum order',gbp(o.min))+kv('Discount',o.unit==='pct'?o.val+'% off':gbp(o.val)+' off')+kv('Maximum discount',o.unit==='pct'&&o.cap?gbp(o.cap):'No limit'); }
+function activity(o){ const ago=t=>{ const m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':odD(t); };
+  const A=[]; if(o.updated) A.push(['edit',`Edited by <b>${esc(o.updatedBy||'Steve Harrington')}</b>`,ago(o.updated)]);
+  if(o.uses&&o.status!=='draft') A.push(['shopping_bag',`Last used on order <b>#${48210+o.id*7}</b>`,ago(Date.now()-((o.id*37)%300+20)*60000)]);
+  A.push(['add_circle',`Created by <b>Steve Harrington</b>`,odD(o.created||o.start-2*OD_DAY)]);
+  return A.map(([i,t,w])=>`<div><span class="ms">${i}</span><span>${t}</span><time>${w}</time></div>`).join(''); }
+function renderView(){ const o=cur(); F=fromOffer(o); F0=JSON.stringify(F);
+  const [,lb,tg]=offerState(o), n=o.lines.length, on=o.lines.filter(l=>l.on).length;
+  document.title=`${o.name} · Offers · DeliveryGuru Admin`; $('#pageTitle').textContent=o.name;
+  $('#headActs').innerHTML=`<a class="btn btn-sec2" href="offers.html"><span class="ms">arrow_back</span>Back</a><button class="btn btn-sec2" onclick="vDup()"><span class="ms">content_copy</span>Duplicate</button><button class="btn btn-sec2 btn-icon" aria-label="Delete offer" title="Delete offer" onclick="vDel()"><span class="ms" style="color:var(--red)">delete</span></button><button class="btn btn-primary" onclick="goEdit('')" title="Edit (E)"><span class="ms">edit</span>Edit offer</button>`;
+  $('#viewPane').innerHTML=`
+  ${!o.rid?`<div class="note"><span class="ms">link_off</span><div><b>Not linked to a restaurant</b>, so customers can't see this offer. <button class="linkb" onclick="goEdit('sec1')">Link a restaurant</button></div></div>`:''}
+  <div class="vhero"><div class="vh-top"><div class="vh-ic"><span class="ms">${o.type==='bxgy'?'redeem':'savings'}</span></div>
+    <div style="min-width:0"><h2>${esc(o.name)} <span class="tag ${tg}">${lb}</span></h2>
+      <div class="vh-meta"><span>${o.rid?esc(restName(o.rid)):'No restaurant'}</span><i class="d"></i><span>${o.type==='bxgy'?'Buy X, get Y free':'Spend &amp; save'}</span><i class="d"></i><span>#${o.id}</span></div>
+      <div class="vh-rule">${esc(ruleTxt(o))}</div></div>
+    <div class="vh-sw">${o.status==='draft'?`<button class="btn btn-primary btn-sm" onclick="vPublish()"><span class="ms">rocket_launch</span>Publish</button>`:`<span>${o.status==='active'?'Offer on':'Offer off'}</span><input type="checkbox" class="sw" ${o.status==='active'?'checked':''} onchange="vTog(this)" aria-label="Offer on or off">`}</div></div></div>
+  <section class="sec"><div class="sec-h"><span class="ms" style="font-size:18px;color:var(--orange)">sell</span>Discount<button class="btn btn-sm btn-sec2 edb" onclick="goEdit('sec2')"><span class="ms sm">edit</span>Edit</button></div><div class="sec-b kvg">${discKV(o)}</div></section>
+  <section class="sec"><div class="sec-h"><span class="ms" style="font-size:18px;color:var(--orange)">category</span>Item categories<span class="sub2" style="margin:0 0 0 4px">${n}</span><button class="btn btn-sm btn-sec2 edb" onclick="goEdit('cats')"><span class="ms sm">edit</span>Edit</button></div><div class="sec-b">
+    <div class="ltw"><table class="lt"><thead><tr><th>Item category</th><th>Items</th><th>Days</th><th>Start</th><th>End</th><th>Status</th><th>On / off</th></tr></thead><tbody>
+    ${o.lines.map((l,i)=>{ const [,llb,ltg]=lineState(o,l); return `<tr class="${l.on?'':'off'}"><td style="font-weight:500;color:${l.on?'var(--ink)':'inherit'}">${esc(catName(l.cat))}</td><td style="white-space:normal">${l.cat==='*'?'Every item':l.items.length?esc(l.items.join(', ')):'All items'}</td><td style="white-space:nowrap">${esc(daysTxt(l.days))}</td><td style="white-space:nowrap">${odDT(l.start)}</td><td style="white-space:nowrap">${odDT(l.end)}</td><td><span class="tag ${ltg}">${llb}</span></td>
+      <td>${o.status==='draft'?'<span class="sub2">After publish</span>':`<input type="checkbox" class="sw" ${l.on?'checked':''} onchange="vLine(${i},this)" aria-label="${esc(catName(l.cat))} on or off">`}</td></tr>`; }).join('')}
+    </tbody></table></div></div></section>
+  <section class="sec"><div class="sec-h"><span class="ms" style="font-size:18px;color:var(--orange)">history</span>Activity</div><div class="sec-b act">${activity(o)}</div></section>`;
+  imgs(); preview(); }
+function vTog(cb){ const o=cur(); if(cb.checked&&!o.rid){ cb.checked=false; toast('Link a restaurant before turning this offer on','err'); return; }
+  const prev=o.status; o.status=cb.checked?'active':'paused'; persist(); renderView();
+  toast(`"${esc(o.name)}" ${cb.checked?(offerState(o)[0]==='scheduled'?'scheduled':'is on'):'paused. Customers no longer see it'}`,'',()=>{ o.status=prev; persist(); renderView(); }); }
+function vLine(i,cb){ const o=cur(), l=o.lines[i];
+  if(!cb.checked&&o.lines.filter(x=>x.on).length===1&&o.status==='active'){ cb.checked=true; toast('This is the last item category that is on. Turn the whole offer off instead.','err'); return; }
+  l.on=cb.checked; span(o); persist(); renderView();
+  toast(`${esc(catName(l.cat))} ${l.on?'added back to':'taken out of'} this offer`,'',()=>{ l.on=!l.on; span(o); persist(); renderView(); }); }
+function vPublish(){ const o=cur(); if(!o.rid){ toast('Link a restaurant before publishing','err'); return; } if(!o.banner||!o.promo){ toast('Add the banner and promotion images before publishing','err'); goEdit('imgsec'); return; } if(o.end<Date.now()){ toast('The end date has passed. Edit the dates first','err'); return; }
+  o.status='active'; persist(); renderView(); toast(`"${esc(o.name)}" ${offerState(o)[0]==='scheduled'?'scheduled':'is live'}`,'',()=>{ o.status='draft'; persist(); renderView(); }); }
+function vDup(){ leaving=true; location.href=`offer-new.html?dup=${editId}`; }
+function vDel(){ const o=cur();
+  modal(`<div class="mdl-h"><h3>Delete "${esc(o.name)}"?</h3></div><div class="mdl-b">${o.uses?`It has been used on <b>${o.uses} orders</b>. Those orders keep their discount; the offer stops for new orders.`:'It has never been used.'} All ${o.lines.length} item categor${o.lines.length>1?'ies':'y'} will be removed with it.${offerState(o)[0]==='live'?'<div class="note" style="margin-top:12px"><span class="ms">info</span><div>It\'s live now. To stop it for a while, turn it <b>off</b> instead.</div></div>':''}</div>
+  <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="vDoDel()">Delete offer</button></div>`); }
+function vDoDel(){ const i=OFFERS.findIndex(x=>x.id===editId), o=OFFERS[i]; OFFERS.splice(i,1); persist();
+  sessionStorage.setItem('dgOfferFlash',JSON.stringify({id:-1,msg:`"${o.name}" deleted`})); leaving=true; location.href='offers.html'; }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+if((editId||dupId)&&!base){ $('#content').innerHTML=`<div class="card"><div class="empty"><div class="circ"><span class="ms">search_off</span></div><p style="color:var(--ink)">Offer not found</p><a class="btn btn-sec" href="offers.html">Back to offers</a></div></div>`; $('#headActs').innerHTML=''; } else init();
+</script>
+</body>
+</html>

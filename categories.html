@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categories · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="items.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="items.html">Items</a>
+              <a href="categories.html" class="sel">Categories</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="items.html">Products (Items)</a><span class="ms sm crumb-sep">chevron_right</span><h1>Categories</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="offers-data.js"></script>
+<script src="items.js"></script>
+<script>
+/* ================= Categories (one restaurant at a time) ================= */
+const S={pid:+new URLSearchParams(location.search).get('pid')||0,q:'',st:'any',ed:-1};
+if(!restOf(S.pid)) S.pid=0;
+const cur=()=>DB[S.pid], meta=c=>catMeta(S.pid,c), cnt=c=>cur().items.filter(i=>i.cat===c).length;
+const pctTxt=v=>v?v+'% off':'No discount';
+function sync(){ history.replaceState(null,'',`categories.html${S.pid?'?pid='+S.pid:''}`); navPid(S.pid); }
+/* Undo: remembers order, details and which items sit in which category */
+function snap(){ const pid=S.pid, d=cur(), s={cats:[...d.cats],catInfo:JSON.parse(JSON.stringify(d.catInfo)),items:[...d.items],of:d.items.map(i=>i.cat)};
+  return ()=>{ const t=DB[pid]; t.cats=s.cats; t.catInfo=s.catInfo; s.items.forEach((i,n)=>i.cat=s.of[n]); t.items=s.items; saveDB(); render(); }; }
+function render(){ sync(); S.ed=-1; const d=S.pid&&cur(), cs=d?d.cats:[], on=cs.filter(c=>meta(c).on), ds=[...new Set(cs.map(c=>meta(c).disc))].sort((a,b)=>a-b);
+  $('#headActs').innerHTML=`<button class="btn btn-primary" onclick="catBox()"><span class="ms">add</span>Add Category</button>`;
+  $('#content').innerHTML=`<section class="card"><div class="pickbar">
+      <div class="f"><label class="lbl12" for="rpBtn">Partner Name <span class="req">*</span></label><div id="rp"></div></div>
+      ${cs.length?`<div class="f alld"><label class="lbl12" for="alld">Discount for all menu</label><div style="display:flex;gap:8px"><div class="pfx" id="w_alld" style="flex:1"><input class="inp" id="alld" type="number" min="0" max="90" placeholder="${ds.length===1?`Now ${ds[0]}%`:`Now ${ds[0]}–${ds[ds.length-1]}%`}" onkeydown="if(event.key==='Enter')allBox()" oninput="$('#w_alld').classList.remove('bad')"><i class="e">%</i></div><button class="btn btn-sec" onclick="allBox()">Apply to all</button></div></div>
+      <div class="stats"><div><small>Categories</small><b>${cs.length}</b></div><div><small>Active</small><b>${on.length}</b></div><div><small>Deals on</small><b>${on.filter(c=>meta(c).deal).length}</b></div></div>`:''}
+    </div></section>
+    <section class="card">${!S.pid?`<div class="nodata">${NODATA}<div>No data available,<br>Please select the Partner restaurant.</div></div>`
+      :!cs.length?`<div class="nodata">${NODATA}<div>${esc(restOf(S.pid).name)} has no categories yet.</div><button class="btn btn-primary" onclick="catBox()"><span class="ms">add</span>Add the first category</button></div>`
+      :`<div class="toolbar" id="tb"></div><div id="list"></div>`}</section>`;
+  restPicker('#rp',S.pid,id=>{ Object.assign(S,{pid:id,q:'',st:'any'}); render(); },{count:d=>plural(d.cats.length,'category','categories')});
+  if(cs.length){ bar(); drawList(); } }
+const ST=[['any','Any status'],['on','Active'],['off','Inactive'],['deal','Deal on'],['empty','No items']];
+function bar(){ const on=S.st!=='any'; $('#tb').innerHTML=`<label class="search"><span class="ms">search</span><input placeholder="Search categories" aria-label="Search categories" value="${esc(S.q)}" oninput="S.q=this.value;drawList()"></label>
+    <div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">toggle_on</span>${on?`<b>${ST.find(x=>x[0]===S.st)[1]}</b>`:'Status'}<span class="ms">expand_more</span></button><div class="menu">${ST.map(([v,l])=>`<button class="opt ${S.st===v?'sel':''}" onclick="S.st='${v}';closeMenus();bar();drawList()">${l}</button>`).join('')}</div></div>
+    ${on?`<button class="clear-all" onclick="S.st='any';bar();drawList()">Clear filter</button>`:''}<span class="grow"></span><span class="sub2 tip"><span class="ms xs" style="vertical-align:-3px">drag_indicator</span> Drag a row, or type a number, to change the menu order</span>`; }
+function drawList(){ const q=S.q.trim().toLowerCase(), all=cur().cats, f=q||S.st!=='any', l=all.map((c,i)=>[c,i,meta(c)]).filter(([c,,m])=>(!q||(c+' '+m.desc).toLowerCase().includes(q))&&(S.st==='any'||(S.st==='on'?m.on:S.st==='off'?!m.on:S.st==='deal'?m.on&&m.deal:!cnt(c))));
+  $('#list').innerHTML=!l.length?`<div class="empty"><div class="circ"><span class="ms">search_off</span></div><p style="color:var(--ink-2);font-weight:500">No categories match</p><button class="btn btn-sec2" onclick="S.q='';S.st='any';bar();drawList()">Clear filters</button></div>`
+    :`<div class="tblwrap" style="margin-bottom:20px"><table class="t" style="min-width:940px"><thead><tr><th>Order</th><th>Category Name</th><th>Items</th><th>Discount</th><th>Deal</th><th>Status</th><th style="text-align:right">Action</th></tr></thead><tbody id="tbd">${l.map(x=>row(...x,f)).join('')}</tbody></table></div>`;
+  if(!f) bindDrag(); if(S.ed>-1) $('#dI')?.select(); }
+function row(c,i,m,f){ const nm=esc(c), n=cnt(c);
+  return `<tr style="cursor:default" data-i="${i}" class="${m.on?'':'off'}"><td><span class="ordr"><span class="ms grip ${f?'no':''}" title="${f?'Clear the search to reorder':'Drag to move'}" aria-hidden="true">drag_indicator</span><input class="inp" type="number" min="1" max="${cur().cats.length}" value="${i+1}" ${f?'disabled':''} aria-label="Position of ${nm}" onkeydown="if(event.key==='Enter')this.blur()" onchange="moveTo(${i},+this.value-1)"></span></td>
+    <td class="wrap"><div class="nm">${nm}</div>${m.desc?`<div class="ds">${esc(m.desc)}</div>`:''}</td>
+    <td>${n?`<a class="lnk" href="items.html?pid=${S.pid}&cat=${encodeURIComponent(c)}">${plural(n,'item')}</a>`:'<span style="color:var(--muted)">No items</span>'}</td>
+    <td>${S.ed===i?`<span class="dinl"><span class="pfx" id="w_dI"><input class="inp" id="dI" type="number" min="0" max="90" value="${m.disc}" aria-label="Discount for ${nm}" onkeydown="if(event.key==='Enter')saveDisc(${i});if(event.key==='Escape'){event.stopPropagation();S.ed=-1;drawList()}"><i class="e">%</i></span><button class="ib s" aria-label="Save discount" onclick="saveDisc(${i})"><span class="ms" style="color:#0b8a24">check</span></button><button class="ib s" aria-label="Cancel" onclick="S.ed=-1;drawList()"><span class="ms">close</span></button></span>`
+      :`<button class="dbtn ${m.disc?'':'none'}" title="Change discount" onclick="S.ed=${i};drawList()">${pctTxt(m.disc)}<span class="ms">edit</span></button>`}</td>
+    <td><label class="swl" ${m.on?'':'title="Turn the category on first"'}><input type="checkbox" class="sw" ${m.deal&&m.on?'checked':''} ${m.on?'':'disabled'} aria-label="Deal on ${nm}" onchange="flip(${i},'deal',this.checked)"><span>${m.on?(m.deal?'On':'Off'):'—'}</span></label></td>
+    <td><label class="swl"><input type="checkbox" class="sw" ${m.on?'checked':''} aria-label="${nm} active" onchange="flip(${i},'on',this.checked)"><span>${m.on?'Active':'Inactive'}</span></label></td>
+    <td><div class="acts2"><button class="ib" onclick="catBox(${i})" aria-label="Edit ${nm}" title="Edit"><span class="ms">edit</span></button><button class="ib dl" onclick="delCat(${i})" aria-label="Delete ${nm}" title="Delete"><span class="ms">delete</span></button></div></td></tr>`; }
+/* ---- order ---- */
+function moveTo(i,to){ const a=cur().cats; to=Number.isFinite(to)?Math.max(0,Math.min(a.length-1,Math.round(to))):i; if(to===i) return drawList(); const undo=snap(), [c]=a.splice(i,1); a.splice(to,0,c); saveDB(); drawList(); flash(to); toast(`${esc(c)} moved to position ${to+1}`,'',undo); }
+function flash(i){ const r=$(`#tbd tr[data-i="${i}"]`); if(r){ r.classList.add('hit'); setTimeout(()=>r.classList.remove('hit'),1200); } }
+function bindDrag(){ const b=$('#tbd'); let d=null, t=0;                       // pointer events, so it works with mouse and touch
+  const rows=()=>$$('tr',b), clear=()=>rows().forEach(r=>r.classList.remove('dt','db'));
+  const mark=()=>{ clear(); const rs=rows(); let g=rs.findIndex(r=>{ const q=r.getBoundingClientRect(); return d.y<q.top+q.height/2; }); if(g<0) g=rs.length; d.gap=g; if(g<rs.length) rs[g].classList.add('dt'); else rs[g-1].classList.add('db'); };
+  const tick=()=>{ if(!d) return; const v=d.y<110?-9:d.y>innerHeight-50?9:0; if(v){ scrollBy(0,v); mark(); } t=requestAnimationFrame(tick); };
+  const end=save=>{ if(!d) return; const {i,gap,moved}=d; cancelAnimationFrame(t); d=null; clear(); rows().forEach(r=>r.classList.remove('drg')); document.body.classList.remove('dragging'); if(save&&moved){ const to=gap>i?gap-1:gap; if(to!==i) moveTo(i,to); } };
+  b.onpointerdown=e=>{ const g=e.target.closest('.grip'); if(!g||e.button) return; e.preventDefault(); const r=g.closest('tr'); d={i:+r.dataset.i,y:e.clientY,y0:e.clientY,gap:+r.dataset.i}; try{ g.setPointerCapture(e.pointerId); }catch(_){} };
+  b.onpointermove=e=>{ if(!d) return; d.y=e.clientY; if(!d.moved){ if(Math.abs(d.y-d.y0)<5) return; d.moved=true; rows()[d.i].classList.add('drg'); document.body.classList.add('dragging'); t=requestAnimationFrame(tick); } mark(); };
+  b.onpointerup=()=>end(true); b.onpointercancel=()=>end(false); }
+/* ---- quick changes ---- */
+const okPct=v=>v!==''&&+v>=0&&+v<=90;
+function saveDisc(i){ const v=$('#dI').value, c=cur().cats[i], m=meta(c); if(!okPct(v)){ $('#w_dI').classList.add('bad'); return toast('Enter a discount from 0 to 90%','err'); } S.ed=-1; if(+v===m.disc) return drawList(); const undo=snap(); m.disc=+v; saveDB(); render(); toast(`${esc(c)}: ${pctTxt(m.disc).toLowerCase()}`,'',undo); }
+function flip(i,k,on){ const c=cur().cats[i], undo=snap(); meta(c)[k]=on; saveDB(); render(); toast(k==='on'?`${esc(c)} is now ${on?'active':'inactive'}`:`Deal turned ${on?'on':'off'} for ${esc(c)}`,'',undo); }
+const head=(t,s)=>`<div class="mdl-h"><h3>${t}${s?`<div class="sub2" style="font-weight:400;white-space:normal">${s}</div>`:''}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>`;
+function allBox(){ const v=$('#alld').value; if(!okPct(v)){ $('#w_alld').classList.add('bad'); $('#alld').focus(); return toast('Enter a discount from 0 to 90%','err'); }
+  const cs=cur().cats, by={}; cs.forEach(c=>by[meta(c).disc]=(by[meta(c).disc]||0)+1); const ch=cs.filter(c=>meta(c).disc!==+v).length; if(!ch) return toast(`Every category is already at ${+v}%`);
+  modal(`${head(+v?`Set ${+v}% off the whole menu?`:'Remove the discount from the whole menu?',esc(restOf(S.pid).name))}<div class="mdl-b"><div>This replaces the discount on <b>${plural(ch,'category','categories')}</b>, including inactive ones.</div><div class="was">${Object.entries(by).map(([p,n])=>`<span><b>${plural(n,'category','categories')}</b> now at ${p}%</span>`).join('')}</div></div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="allGo" onclick="allGo(${+v})">${+v?'Apply to all':'Remove discount'}</button></div>`); $('#allGo').focus(); }
+function allGo(v){ const undo=snap(); cur().cats.forEach(c=>meta(c).disc=v); saveDB(); closeModal(); render(); toast(v?`${v}% off set on all ${cur().cats.length} categories`:'Discount removed from all categories','',undo); }
+/* ---- add / edit ---- */
+function catBox(i=-1){ if(!S.pid){ $('#rpBtn').classList.add('bad'); toast('Select a partner first','err'); return; }
+  const c=i>-1?cur().cats[i]:'', m=i>-1?meta(c):{disc:0,desc:'',on:true,deal:false}, n=cur().cats.length;
+  modal(`${head(i>-1?'Edit category':'Add category',esc(restOf(S.pid).name))}<form class="mdl-b" id="cf" onsubmit="event.preventDefault();saveCat(${i})">
+    <div class="fld"><label class="lbl12" for="cN">Category Name <span class="req">*</span></label><input class="inp" id="cN" maxlength="40" placeholder="e.g. Pizza Deals" value="${esc(c)}" oninput="this.classList.remove('bad');$('#e_cN').textContent=''"><span class="ferr" id="e_cN"></span></div>
+    <div class="fld"><div class="lblrow"><label class="lbl12" for="cD">Description</label><span class="cnt" id="cDc">${m.desc.length}/160</span></div><textarea class="inp" id="cD" maxlength="160" placeholder="Shown under the category name, e.g. Served with salad and sauce" oninput="$('#cDc').textContent=this.value.length+'/160'">${esc(m.desc)}</textarea></div>
+    <div class="g2"><div class="fld"><label class="lbl12" for="cP">Discount</label><div class="pfx" id="w_cP"><input class="inp" id="cP" type="number" min="0" max="90" placeholder="None" value="${m.disc||''}" oninput="$('#w_cP').classList.remove('bad');$('#e_cP').textContent=''"><i class="e">%</i></div><span class="ferr" id="e_cP"></span></div>
+      <div class="fld"><label class="lbl12" for="cO">Position on the menu</label><input class="inp" id="cO" type="number" min="1" max="${i>-1?n:n+1}" value="${i>-1?i+1:n+1}"></div></div>
+    <label class="swrow"><span class="tx">Active<small>Turn off to hide the category and its items from customers</small></span><input type="checkbox" class="sw" id="cA" ${m.on?'checked':''}></label><button hidden></button></form>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button>${i>-1?'':`<button class="btn btn-sec" onclick="saveCat(-1,true)">Save and add another</button>`}<button class="btn btn-primary" onclick="saveCat(${i})">${i>-1?'Save changes':'Add category'}</button></div>`);
+  setTimeout(()=>$('#cN')?.focus(),40); }
+function saveCat(i,more){ const d=cur(), nm=$('#cN').value.trim().replace(/\s+/g,' '), p=$('#cP').value; let bad='';
+  const er=(k,w,t)=>{ $(w).classList.add('bad'); $('#e_'+k).textContent=t; bad=bad||'#'+k; };
+  if(!nm) er('cN','#cN','Enter a category name.'); else if(d.cats.some((c,n)=>n!==i&&c.toLowerCase()===nm.toLowerCase())) er('cN','#cN',`“${nm}” already exists for this partner.`);
+  if(p!==''&&!okPct(p)) er('cP','#w_cP','Enter a discount from 0 to 90%.'); if(bad) return $(bad).focus();
+  const undo=snap(), old=d.cats[i], m={...(i>-1?meta(old):{deal:false}),disc:+p||0,desc:$('#cD').value.trim(),on:$('#cA').checked};
+  if(i>-1){ d.cats.splice(i,1); delete d.catInfo[old]; if(old!==nm) d.items.forEach(x=>{ if(x.cat===old) x.cat=nm; }); }
+  const o=Math.round(+$('#cO').value)||d.cats.length+1, at=Math.max(0,Math.min(d.cats.length,o-1)); d.cats.splice(at,0,nm); d.catInfo[nm]=m;
+  saveDB(); closeModal(); S.q=''; S.st='any'; render(); flash(at); toast(i>-1?`${esc(nm)} updated`:`${esc(nm)} added`,'',undo); if(more) catBox(); else $(`#tbd tr[data-i="${at}"]`)?.scrollIntoView({block:'nearest'}); }
+/* ---- delete: items must go somewhere ---- */
+function delCat(i){ const c=cur().cats[i], n=cnt(c), o=cur().cats.filter(x=>x!==c); if(!n) return delGo(i,'none');
+  modal(`${head(`Delete “${esc(c)}”?`)}<div class="mdl-b"><div>It has <b>${plural(n,'item')}</b>. Choose what happens to ${n===1?'it':'them'}.</div><div class="radios">
+    ${o.length?`<label class="rad" style="flex-wrap:wrap"><input type="radio" name="dm" value="move" checked onchange="delUI()">Move ${n===1?'it':'them'} to another category<select class="inp" id="dTo" aria-label="Move items to" style="margin:4px 0 0 26px;width:calc(100% - 26px)">${o.map(x=>`<option value="${esc(x)}" ${x===(o.find(y=>meta(y).on)||o[0])?'selected':''}>${esc(x)}${meta(x).on?'':' (inactive)'}</option>`).join('')}</select></label>`:''}
+    <label class="rad"><input type="radio" name="dm" value="all" ${o.length?'':'checked'} onchange="delUI()">Delete the ${n===1?'item':`${n} items`} too</label></div></div>
+    <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-danger" id="dGo" onclick="delGo(${i},$('input[name=dm]:checked').value)"></button></div>`); delUI(); }
+function delUI(){ const mv=$('input[name=dm]:checked').value==='move'; if($('#dTo')) $('#dTo').disabled=!mv; $('#dGo').textContent=mv?'Move items and delete':'Delete category and items'; }
+function delGo(i,how){ const d=cur(), c=d.cats[i], n=cnt(c), to=how==='move'&&$('#dTo').value, undo=snap();
+  if(to) d.items.forEach(x=>{ if(x.cat===c) x.cat=to; }); else if(how==='all') d.items=d.items.filter(x=>x.cat!==c);
+  d.cats.splice(i,1); delete d.catInfo[c]; saveDB(); closeModal(); render(); toast(`${esc(c)} deleted${to?`, ${plural(n,'item')} moved to ${esc(to)}`:how==='all'?` with ${plural(n,'item')}`:''}`,'',undo); }
+
+render();
+</script>
+</body>
+</html>

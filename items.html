@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="items.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="items.html" class="sel">Items</a>
+              <a href="categories.html">Categories</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="items.html">Products (Items)</a><span class="ms sm crumb-sep">chevron_right</span><h1>Items</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="offers-data.js"></script>
+<script src="items.js"></script>
+<script>
+/* ================= Items + Product images (one restaurant at a time) ================= */
+const S={pid:+new URLSearchParams(location.search).get('pid')||0,tab:location.hash==='#images'?'images':'items',cat:'all',q:'',ph:'any',st:'any'};
+if(!restOf(S.pid)) S.pid=0; else { const c=new URLSearchParams(location.search).get('cat'); if(DB[S.pid].cats.includes(c)) S.cat=c; }
+const cur=()=>DB[S.pid], item=id=>cur().items.find(i=>i.id===id);
+function sync(){ history.replaceState(null,'',`items.html${S.pid?'?pid='+S.pid:''}${S.tab==='images'?'#images':''}`); navPid(S.pid); }
+function setHead(){ $('#headActs').innerHTML=(S.pid&&S.tab==='images'&&cur().items.length?`<button class="btn btn-sec" onclick="bulkBox()"><span class="ms">add_photo_alternate</span>Upload many photos</button>`:'')+`<a class="btn btn-primary" href="item-new.html${S.pid?'?pid='+S.pid:''}"><span class="ms">add</span>Add Item</a>`; }
+function render(){ setHead(); sync(); const d=S.pid&&cur(), all=d?d.items:[], miss=all.filter(i=>!i.img).length;
+  $('#content').innerHTML=`<section class="card"><div class="pickbar">
+      <div class="f"><label class="lbl12" for="rpBtn">Partner Name <span class="req">*</span></label><div id="rp"></div></div>
+      ${all.length?`<div class="f cat"><label class="lbl12" for="cat">Category</label><select class="inp" id="cat" onchange="S.cat=this.value;drawList()"><option value="all">All categories (${all.length})</option>${d.cats.map(c=>`<option value="${esc(c)}" ${S.cat===c?'selected':''}>${esc(c)} (${all.filter(i=>i.cat===c).length})</option>`).join('')}</select></div>
+      <div class="stats"><div><small>Items</small><b>${all.length}</b></div><div><small>With photo</small><b>${all.length-miss}</b></div><div><small>Missing photo</small><b class="${miss?'warn':''}">${miss}</b></div></div>`:''}
+    </div></section>
+    <section class="card">${!S.pid?`<div class="nodata">${NODATA}<div>No data available,<br>Please select the Partner restaurant.</div></div>`
+      :!all.length?`<div class="nodata">${NODATA}<div>${esc(restOf(S.pid).name)} has no items yet.</div><a class="btn btn-primary" href="item-new.html?pid=${S.pid}"><span class="ms">add</span>Add the first item</a></div>`
+      :`<div class="btabs" role="tablist">${[['items','Items','restaurant_menu',all.length],['images','Product images','photo_library',`${all.length-miss}/${all.length}`]].map(([k,l,ic,n])=>`<button role="tab" aria-selected="${S.tab===k}" class="btab ${S.tab===k?'sel':''}" onclick="S.tab='${k}';render()"><span class="ms sm">${ic}</span>${l}<span class="n">${n}</span></button>`).join('')}</div><div id="need"></div><div class="toolbar" id="tb"></div><div id="list"></div>`}</section>`;
+  restPicker('#rp',S.pid,id=>{ Object.assign(S,{pid:id,cat:'all',q:'',ph:'any',st:'any'}); render(); });
+  if(all.length){ bar(); drawList(); } }
+function chip(k,icon,lbl,opts){ const on=S[k]!=='any', t=opts.find(o=>o[0]===S[k])[1]; return `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${t}</b>`:lbl}<span class="ms">expand_more</span></button><div class="menu">${opts.map(([v,l])=>`<button class="opt ${S[k]===v?'sel':''}" onclick="S.${k}='${v}';closeMenus();bar();drawList()">${l}</button>`).join('')}</div></div>`; }
+function bar(){ $('#tb').innerHTML=`<label class="search"><span class="ms">search</span><input placeholder="Search items" aria-label="Search items" value="${esc(S.q)}" oninput="S.q=this.value;drawList()"></label>
+    ${chip('ph','image','Photo',[['any','Any photo'],['none','Missing photo'],['low','Low quality'],['ok','Has a good photo']])}
+    ${chip('st','toggle_on','Status',[['any','Any status'],['on','Active'],['off','Inactive']])}
+    ${S.ph!=='any'||S.st!=='any'?`<button class="clear-all" onclick="S.ph=S.st='any';bar();drawList()">Clear filters</button>`:''}`; }
+const shown=()=>{ const q=S.q.trim().toLowerCase(), o=cur().cats; return cur().items.filter(i=>(S.cat==='all'||i.cat===S.cat)&&(!q||(i.name+' '+i.desc).toLowerCase().includes(q))&&(S.ph==='any'||pst(i.img)===S.ph)&&(S.st==='any'||i.on===(S.st==='on'))).sort((a,b)=>o.indexOf(a.cat)-o.indexOf(b.cat)); };
+function drawList(){ const l=shown(), all=cur().items, miss=all.filter(i=>!i.img).length;
+  $('#need').innerHTML=S.tab==='images'&&miss?`<div class="need"><span class="ms">photo_camera</span><div class="grow"><b>${plural(miss,'item')}</b> ${miss===1?'has':'have'} no photo, so customers see only the name and price.<div class="prog"><i style="width:${(all.length-miss)/all.length*100}%"></i></div></div>${S.ph==='none'?'':`<button class="btn btn-sm btn-sec" onclick="S.ph='none';bar();drawList()">Show missing</button>`}</div>`:'';
+  $('#list').innerHTML=!l.length?`<div class="empty"><div class="circ"><span class="ms">search_off</span></div><p style="color:var(--ink-2);font-weight:500">No items match</p><button class="btn btn-sec2" onclick="S.q='';S.ph=S.st='any';S.cat='all';render()">Clear filters</button></div>`:S.tab==='items'?table(l):grid(l); }
+
+/* ---- Items tab ---- */
+function table(l){ return `<div class="tblwrap" style="margin-bottom:20px"><table class="t" style="min-width:1000px"><thead><tr><th>ID</th><th>Photo</th><th>Item name</th><th>Category</th><th class="num">Price</th><th class="num">Discount</th><th>Order</th><th>Status</th><th style="text-align:right">Action</th></tr></thead><tbody>${l.map(row).join('')}</tbody></table></div>`; }
+function row(i){ const sib=cur().items.filter(x=>x.cat===i.cat), n=sib.indexOf(i), nm=esc(i.name), cm=catMeta(S.pid,i.cat);
+  return `<tr style="cursor:default" class="${i.on?'':'off'}"><td style="color:var(--ink-3)">${i.id}</td><td>${thumb(i)}</td>
+    <td class="wrap"><div class="nm">${nm}</div>${i.desc?`<div class="ds">${esc(i.desc)}</div>`:''}${hasSubs(i)?`<div class="ds">${plural(i.subs.length,'sub-item')}: ${i.subs.map(s=>esc(s.name)).join(', ')}</div>`:''}</td>
+    <td>${esc(i.cat)}${cm.on?'':'<div class="sub2">Category is inactive</div>'}</td><td class="num" style="color:var(--ink)">${priceTxt(i)}</td><td class="num">${i.disc?`<span class="ttag orange">${i.disc}% off</span>`:cm.disc?`<div>${cm.disc}%</div><div class="sub2">from category</div>`:'<span style="color:var(--muted)">None</span>'}</td>
+    <td><span class="ord"><button class="ib s" ${n?'':'disabled'} aria-label="Move ${nm} up" onclick="move(${i.id},-1)"><span class="ms">keyboard_arrow_up</span></button><b>${n+1}</b><button class="ib s" ${n<sib.length-1?'':'disabled'} aria-label="Move ${nm} down" onclick="move(${i.id},1)"><span class="ms">keyboard_arrow_down</span></button></span></td>
+    <td><label class="swl"><input type="checkbox" class="sw" ${i.on?'checked':''} aria-label="${nm} active" onchange="setOn(${i.id},this.checked)"><span>${i.on?'Active':'Inactive'}</span></label></td>
+    <td><div class="acts2"><button class="btn btn-sm btn-sec2" onclick="toast('Opens add-ons for this item')">Add-ons</button><a class="ib" href="item-new.html?pid=${S.pid}&id=${i.id}" aria-label="Edit ${nm}" title="Edit"><span class="ms">edit</span></a><button class="ib" onclick="toast('Opens advanced settings for this item')" aria-label="Advanced settings for ${nm}" title="Advanced"><span class="ms">tune</span></button><button class="ib dl" onclick="del(${i.id})" aria-label="Delete ${nm}" title="Delete"><span class="ms">delete</span></button></div></td></tr>`; }
+function thumb(i){ const s=pst(i.img); return `<button class="th ${s==='none'?'none':''}" onclick="photo(${i.id})" aria-label="${s==='none'?'Add a photo for':'Change the photo of'} ${esc(i.name)}" title="${s==='none'?'Add photo':s==='low'?'Low quality photo':'Change photo'}">${s==='none'?'<span class="ms">add_photo_alternate</span>':`<img src="${imgSrc(i.img)}" alt="" loading="lazy">${s==='low'?'<span class="lowq"><span class="ms">priority_high</span></span>':''}`}</button>`; }
+function move(id,d){ const a=cur().items, i=item(id), sib=a.filter(x=>x.cat===i.cat), o=sib[sib.indexOf(i)+d]; if(!o) return; const x=a.indexOf(i), y=a.indexOf(o); a[x]=o; a[y]=i; saveDB(); drawList(); }
+function setOn(id,on){ const i=item(id); i.on=on; saveDB(); drawList(); toast(`${esc(i.name)} is now ${on?'active':'inactive'}`,'',()=>{ i.on=!on; saveDB(); drawList(); }); }
+function del(id){ const pid=S.pid, a=cur().items, i=item(id), at=a.indexOf(i); a.splice(at,1); saveDB(); render(); toast(`${esc(i.name)} deleted`,'',()=>{ DB[pid].items.splice(at,0,i); saveDB(); render(); }); }
+
+/* ---- Product images tab ---- */
+function grid(l){ const by={}; l.forEach(i=>(by[i.cat]=by[i.cat]||[]).push(i));
+  return Object.entries(by).map(([c,its])=>{ const a=cur().items.filter(i=>i.cat===c); return `<section class="catb"><h3>${esc(c)}<small>${a.filter(i=>i.img).length} of ${a.length} with a photo</small></h3><div class="igrid">${its.map(card).join('')}</div></section>`; }).join(''); }
+function card(i){ const s=pst(i.img), nm=esc(i.name); return `<article class="icard" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');photo(${i.id},event.dataTransfer.files[0])">
+    <button class="im ${s==='none'?'none':''}" onclick="photo(${i.id})" aria-label="${s==='none'?'Add a photo for':'Change the photo of'} ${nm}">${s==='none'?'<span class="ms">add_photo_alternate</span><b>Add photo</b>':`<img src="${imgSrc(i.img)}" alt="" loading="lazy">`}</button>${s==='low'?'<span class="tag warn lq">Low quality</span>':''}
+    <div class="cap"><div class="grow"><div class="nm">${nm}</div><div class="pr">${priceTxt(i)}${i.on?'':' · Inactive'}</div></div>${i.img?`<button class="ib s dl" onclick="setImg(${i.id},null)" aria-label="Remove the photo of ${nm}" title="Remove photo"><span class="ms">delete</span></button>`:''}</div></article>`; }
+function photo(id,file){ const i=item(id); photoBox({name:i.name,desc:i.desc,price:priceTxt(i),img:i.img},img=>setImg(id,img),file); }
+function setImg(id,img){ const i=item(id), prev=i.img; i.img=img; saveDB(); render(); toast(img?`Photo ${prev?'updated':'added'} for ${esc(i.name)}`:`Photo removed from ${esc(i.name)}`,'',()=>{ i.img=prev; saveDB(); render(); }); }
+
+/* ---- Upload many: each file is matched to an item by its file name ---- */
+let BK=null, bkN=0;
+function onModalClose(){ if(BK){ BK.forEach(b=>URL.revokeObjectURL(b.url)); BK=null; } }
+function bulkBox(){ BK=[]; modal('','wide'); drawBK(); }
+const toks=s=>s.toLowerCase().replace(/\.[a-z]+$/,'').replace(/&/g,' ').split(/[^a-z0-9]+/).filter(w=>w&&!/^(img|image|photo|pic|dsc|copy|final|new|and)$/.test(w));
+const sim=(a,b)=>{ const n=b.filter(w=>a.includes(w)).length; return n?2*n/(a.length+b.length):0; };
+function matchAll(){ const used=new Set(BK.filter(b=>b.iid).map(b=>b.iid)), c=[]; BK.filter(b=>!b.iid&&!b.seen).forEach(b=>cur().items.forEach(i=>{ const s=sim(toks(b.name),toks(i.name)); if(s>=.66) c.push({b,i,s}); }));
+  c.sort((x,y)=>y.s-x.s).forEach(({b,i})=>{ if(!b.iid&&!used.has(i.id)){ b.iid=i.id; b.auto=true; used.add(i.id); } }); BK.forEach(b=>b.seen=true); }
+async function bkFiles(fs){ const me=BK, bad=[]; for(const f of fs){ const e=badFile(f); if(e){ bad.push(e); continue; } try{ const r=await readImg(f); if(BK!==me){ URL.revokeObjectURL(r.url); return; } BK.push({k:++bkN,name:f.name,...r,iid:0}); }catch(_){ bad.push(`${f.name} couldn't be read as a photo`); } }
+  matchAll(); drawBK(); if(bad.length) toast(bad.length===1?esc(bad[0]):`${bad.length} files were skipped. Use JPG, PNG or WebP up to 10MB.`,'err'); }
+function drawBK(){ const d=cur(), cnt={}; BK.forEach(b=>{ if(b.iid) cnt[b.iid]=(cnt[b.iid]||0)+1; }); const go=BK.filter(b=>b.iid).length, dup=Object.values(cnt).some(n=>n>1), skip=BK.length-go;
+  const stp=b=>!b.iid?'<span class="tag grey">Choose an item</span>':cnt[b.iid]>1?'<span class="tag err">Used twice</span>':item(b.iid).img?'<span class="tag warn">Replaces photo</span>':pst(b)==='low'?'<span class="tag warn">Low quality</span>':`<span class="tag ok">${b.auto?'Matched by name':'Ready'}</span>`;
+  $('#mdl').innerHTML=`<div class="mdl-h"><h3>Upload many photos<div class="sub2" style="font-weight:400;white-space:normal">${esc(restOf(S.pid).name)} · name each file after its item and it's matched for you</div></h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b" style="padding-top:8px"><label class="upz" tabindex="0" ${keyOpen} ${dndAttr('bkAdd')}>${BK.length?'':'<span class="circ"><span class="ms">photo_library</span></span>'}<span class="t1"><b>${BK.length?'Add more photos':'Choose photos'}</b> or drag them here</span><span class="t2">JPG, PNG or WebP · up to 10MB each · for example “chicken-korma.jpg”</span>${fileIn('bkFiles',true)}</label>
+  ${BK.length?`<div class="bkl">${BK.map(b=>`<div class="bkr"><img src="${b.url}" alt=""><div style="min-width:0"><div class="fn" title="${esc(b.name)}">${esc(b.name)}</div><div class="fd">${b.w} × ${b.h} px</div></div>
+    <div class="sl"><select class="inp" aria-label="Item for ${esc(b.name)}" onchange="bkSet(${b.k},+this.value)"><option value="0">Choose an item…</option>${d.cats.map(c=>`<optgroup label="${esc(c)}">${d.items.filter(i=>i.cat===c).map(i=>`<option value="${i.id}" ${b.iid===i.id?'selected':''}>${esc(i.name)}${i.img?' (has a photo)':''}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    <div class="bg">${stp(b)}</div><button class="ib dl x" onclick="bkDel(${b.k})" aria-label="Take ${esc(b.name)} out"><span class="ms">close</span></button></div>`).join('')}</div>`:''}
+  ${dup?'<div class="note"><span class="ms">warning</span><div>Two photos are set for the same item. Each item has one photo, so change or take out one of them.</div></div>':''}</div>
+  <div class="mdl-f" style="align-items:center"><span class="sub2" style="flex:1;white-space:normal">${BK.length?`Photos are cropped to a square from the centre.${skip?` ${plural(skip,'photo')} without an item won't be saved.`:''}`:''}</span><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="bkSave()" ${go&&!dup?'':'disabled'}>Save ${go?plural(go,'photo'):'photos'}</button></div>`; }
+const bkAdd=fs=>bkFiles([...fs]);
+function bkSet(k,v){ const b=BK.find(x=>x.k===k); b.iid=v; b.auto=false; drawBK(); }
+function bkDel(k){ const i=BK.findIndex(x=>x.k===k); URL.revokeObjectURL(BK[i].url); BK.splice(i,1); drawBK(); }
+function bkSave(){ const pid=S.pid, done=BK.filter(b=>b.iid).map(b=>{ const i=item(b.iid), prev=i.img, m=Math.min(b.w,b.h); i.img={src:toJpg(b.im,(b.w-m)/2,(b.h-m)/2,m),w:b.w,h:b.h}; return [i,prev]; });
+  closeModal(); saveDB(); render(); toast(`${plural(done.length,'photo')} saved`,'',()=>{ done.forEach(([i,p])=>i.img=p); saveDB(); if(S.pid===pid) render(); }); }
+
+render();
+{ const f=sessionStorage.getItem('dgItemFlash'); if(f){ sessionStorage.removeItem('dgItemFlash'); toast(esc(f)); } }
+</script>
+</body>
+</html>

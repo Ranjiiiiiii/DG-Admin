@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email templates · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.cbx{position:relative;width:260px;max-width:100%}
+.cbx-b{height:38px;width:100%;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid var(--border-3);border-radius:6px;background:#fff;text-align:left;font-size:14px;color:var(--ink)}
+.cbx-b:focus-visible,.cbx-b[aria-expanded="true"]{border-color:var(--orange);outline:0}
+.cbx-b .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbx-b .ms{color:var(--g600);font-size:18px}
+.cbx-p{position:absolute;top:100%;left:0;width:300px;max-width:90vw;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:30;display:none;padding:6px}
+.cbx-p.show{display:block}.cbx-p .search{width:100%;margin-bottom:6px}
+.cbx-l{max-height:300px;overflow:auto;display:flex;flex-direction:column}
+.cbx-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.cbx-o .grow{flex:1;min-width:0}.cbx-o small{display:block;font-size:12px;color:var(--ink-3)}.cbx-o .n{font-size:12px;color:var(--ink-3)}
+.cbx-o.act{background:var(--g100)}.cbx-o.sel{color:var(--orange);font-weight:500}
+.cbx-o .ms{font-size:18px;color:var(--orange);visibility:hidden}.cbx-o.sel .ms{visibility:visible}
+.cbx-o mark{background:var(--orange-tint);color:inherit;border-radius:2px}
+.cbx-none{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+.fsel{height:38px;border:1px solid var(--border-3);border-radius:6px;padding:0 10px;background:#fff;font-size:14px;color:var(--ink)}
+.et td{height:60px;font-size:14px}
+table.t.et{min-width:1020px}
+.et tbody tr{cursor:pointer}.et tbody tr:hover td{background:#fffaf5}
+.et tbody tr.flash td{animation:fl 2.4s ease}@keyframes fl{0%,40%{background:var(--orange-tint)}100%{background:transparent}}
+.tt{display:flex;align-items:center;gap:12px;min-width:0}
+.tt .ic{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none}
+.tt .ic .ms{font-size:20px}
+.tt b{color:var(--ink);font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+.ic-offer{background:rgba(232,249,232,.9);color:#009e18}.ic-promo{background:var(--orange-tint);color:var(--orange)}.ic-menu{background:rgba(230,239,255,.9);color:#0866ff}.ic-news{background:#fef8ea;color:#b99726}
+.ic-birthday,.tag.bday{background:#fdeaf4;color:#c2187a}.tag.bday::before{background:#e0479e}
+.warnline{font-size:12px;color:#b26b00;display:flex;align-items:center;gap:4px;margin-top:2px}.warnline .ms{font-size:14px}
+.acts3{display:flex;gap:6px;justify-content:flex-end}
+.stk{position:sticky;right:0;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.12)}
+thead .stk{background:#f47822}
+.et tbody tr:hover td.stk{background:#fffaf5}
+/* drawer preview */
+.pvwrap{background:#eef0f3;border-radius:8px;padding:16px;overflow:auto}
+.pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pvbar .grow{flex:1}
+.mdl .inp{width:100%}
+.ferr{color:var(--red);font-size:12px;margin-top:4px}.ferr:empty{display:none}.req{color:var(--red)}
+.inp.bad{border-color:var(--red)!important}
+@media (max-width:720px){.cbx{width:100%}.fsel{flex:1}.bodyhead .acts{flex-wrap:wrap}}
+/* inline send box in the drawer */
+.sendrow{display:flex;flex-direction:column;gap:6px}.sendrow .lbl12{margin:0}
+.sendin{display:flex;gap:8px}.sendin .inp{flex:1;min-width:0}.sendin .btn{flex:none}
+.sendin .inp:disabled{background:var(--head);color:var(--ink-3)}
+@media (max-width:480px){.sendin{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="marketing.html">Customer Report</a>
+              <a href="email-templates.html" class="sel">Email Templates</a>
+              <a href="seo.html">SEO Meta Tags</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><span class="crumb">Marketing</span><span class="ms sm crumb-sep">chevron_right</span><h1>Email Templates</h1></div>
+      <div class="acts"><a class="btn btn-primary" href="email-template.html"><span class="ms">add</span>Create template</a></div>
+    </div>
+    <main class="content" id="content">
+      <section class="card" id="listCard">
+        <div class="tabs" role="tablist" aria-label="Template type" id="tabs"></div>
+        <div class="toolbar">
+          <label class="search"><span class="ms">search</span><input id="q" placeholder="Search template title" aria-label="Search templates" oninput="S.q=this.value;S.page=1;renderKeep()"></label>
+          <div class="cbx" id="cbx">
+            <button class="cbx-b" id="rBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Restaurant" onclick="togPick(event)"><span class="ms">storefront</span><span class="grow" id="rVal">All restaurants</span><span class="ms">expand_more</span></button>
+            <div class="cbx-p" id="rPop" onclick="event.stopPropagation()">
+              <label class="search"><span class="ms">search</span><input id="rQ" placeholder="Search restaurant or town" autocomplete="off" role="combobox" aria-controls="rList" aria-expanded="true" aria-autocomplete="list" oninput="P.q=this.value;P.act=0;renderPick()" onkeydown="pickKey(event)"></label>
+              <div class="cbx-l" id="rList" role="listbox" aria-label="Restaurants"></div>
+            </div>
+          </div>
+          <select class="fsel" id="st" aria-label="Status" onchange="S.st=this.value;S.page=1;render()"><option value="">All statuses</option><option value="active">Active</option><option value="draft">Draft</option></select>
+          <span class="sub2" style="margin:0" id="cnt"></span>
+          <span class="grow"></span>
+        </div>
+        <div id="tbl"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeDr()"></div>
+<aside class="drawer" id="dr" role="dialog" aria-modal="true" aria-labelledby="drT"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>What changed vs the old template list</button>
+<div class="notes" id="notes">
+  <h4><span>Old admin → new Email Templates</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <div class="cmp">
+    <div>Old admin</div><div>New</div>
+    <div>Two menu items: Email Template and View Email Template List</div><div>One item, <b>Email Templates</b>. This list is the home; <b>Create template</b> starts with choosing the restaurant and template type</div>
+    <div>One kind of template</div><div>Five types: Offer, Promotion / Ad, New menu / dish, Announcement, Birthday. Each has its own fields and layout. Tabs filter the list by type</div>
+    <div>222 rows, no filters</div><div>Filter by restaurant (searchable), type and status, and search by title</div>
+    <div>Site URL column showed menu links; some rows blank</div><div>Columns: Title, Restaurant, Type, Last edited, Last sent, Status. Incomplete templates are Drafts and say what's missing</div>
+    <div>Every row ACTIVE</div><div><b>Active</b> (complete, can be sent) or <b>Draft</b> (still being written). Offers past their end date are flagged</div>
+    <div>Send box and preview under the table</div><div>Click a row to open its preview. The <b>Send to</b> box and Copy HTML code are at the top, no extra popup</div>
+    <div>Edit, View, Delete</div><div>Edit, Duplicate (to reuse a template for another week or restaurant), Delete with Undo</div>
+  </div>
+</div>
+<script src="email-data.js?v=4"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=etEsc, NOW=Date.now();
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmtD=t=>{ const d=new Date(t); return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear(); };
+const ago=t=>{ const m=Math.floor((NOW-t)/60000); if(m<60) return m<2?'Just now':m+' min ago'; const h=Math.floor(m/60); if(h<24) return h+' h ago'; const d=Math.floor(h/24); return d===1?'Yesterday':d<31?d+' days ago':Math.floor(d/30.4)+' mo ago'; };
+let TPL=etLoad();
+const S={type:'',rest:'',st:'',q:'',sort:{k:'updated',d:-1},page:1,per:10,open:null,mob:false};
+const missing=t=>Object.keys(etValidate(t)).length;
+const ended=t=>t.type==='offer'&&t.f.ends&&new Date(t.f.ends+'T23:59')<NOW;
+
+function view(){ const q=S.q.trim().toLowerCase();
+  let L=TPL.filter(t=>(!S.type||t.type===S.type)&&(!S.rest||t.pid===S.rest)&&(!S.st||t.status===S.st)&&(!q||t.f.title.toLowerCase().includes(q)));
+  const {k,d}=S.sort, v=t=>k==='title'?t.f.title.toLowerCase():k==='rest'?t.pid.toLowerCase():k==='sent'?(t.sent||0):t[k];
+  return L.sort((a,b)=>(v(a)>v(b)?1:v(a)<v(b)?-1:0)*d||b.id-a.id); }
+function render(){ const L=view(), base=TPL.filter(t=>(!S.rest||t.pid===S.rest)&&(!S.st||t.status===S.st));
+  $('#tabs').innerHTML=[['','All templates'],...Object.entries(ET_TYPES).map(([k,v])=>[k,v.lbl])].map(([k,l])=>`<button class="tab ${S.type===k?'sel':''}" role="tab" aria-selected="${S.type===k}" onclick="S.type='${k}';S.page=1;render()">${k?`<span class="ms sm">${ET_TYPES[k].icon}</span>`:''}${l}<span class="n">${base.filter(t=>!k||t.type===k).length}</span></button>`).join('');
+  $('#rVal').textContent=S.rest||'All restaurants';
+  const filt=S.q.trim()||S.rest||S.st;
+  $('#cnt').textContent=filt?`${L.length} template${L.length===1?'':'s'} match`:`${L.length} template${L.length===1?'':'s'}`;
+  const pages=Math.max(1,Math.ceil(L.length/S.per)); S.page=Math.min(Math.max(1,S.page),pages); const st=(S.page-1)*S.per, shown=L.slice(st,st+S.per);
+  const th=(k,l,c='')=>`<th class="sort ${S.sort.k===k?'on':''} ${c}" onclick="sortBy('${k}')" aria-sort="${S.sort.k===k?(S.sort.d>0?'ascending':'descending'):'none'}">${l} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
+  $('#tbl').innerHTML=L.length?`<div class="tblwrap" style="margin:0 20px"><table class="t et"><thead><tr>${th('title','Template')}${th('rest','Restaurant')}<th>Type</th>${th('updated','Last edited')}${th('sent','Last sent')}<th>Status</th><th class="stk" style="text-align:right">Actions</th></tr></thead><tbody>
+    ${shown.map(t=>{ const ty=ET_TYPES[t.type], n=t.status==='draft'?missing(t):0;
+      return `<tr data-id="${t.id}" onclick="openDr(${t.id})" tabindex="0" onkeydown="if(event.key==='Enter')openDr(${t.id})"><td><div class="tt"><span class="ic ic-${t.type}"><span class="ms">${ty.icon}</span></span><div style="min-width:0"><b title="${esc(t.f.title)}">${esc(t.f.title||'Untitled template')}</b>${n?`<div class="sub2">${n} field${n>1?'s':''} still to fill in</div>`:ended(t)?`<div class="warnline"><span class="ms">event_busy</span>Offer ended ${fmtD(new Date(t.f.ends+'T00:00'))}</div>`:''}</div></div></td>
+      <td>${esc(t.pid)}</td><td><span class="tag ${ty.tag} plain">${ty.lbl}</span></td>
+      <td>${fmtD(t.updated)}<div class="sub2">${ago(t.updated)}</div></td>
+      <td>${t.sent?`${fmtD(t.sent)}<div class="sub2">${ago(t.sent)}</div>`:'<span class="sub2" style="margin:0">Never sent</span>'}</td>
+      <td>${t.status==='active'?'<span class="tag ok">Active</span>':'<span class="tag grey">Draft</span>'}</td>
+      <td class="stk" onclick="event.stopPropagation()"><div class="acts3"><a class="btn btn-sm btn-sec" href="email-template.html?id=${t.id}"><span class="ms sm">edit</span>Edit</a><button class="btn btn-sm btn-icon" title="Duplicate" aria-label="Duplicate ${esc(t.f.title)}" onclick="dup(${t.id})"><span class="ms">content_copy</span></button><button class="btn btn-sm btn-icon" title="Delete" aria-label="Delete ${esc(t.f.title)}" onclick="del(${t.id})"><span class="ms" style="color:var(--red)">delete</span></button></div></td></tr>`; }).join('')}
+    </tbody></table></div>
+    <div class="pager"><div class="info">Rows per page <select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50].map(n=>`<option ${S.per===n?'selected':''}>${n}</option>`).join('')}</select><span>Showing ${st+1}–${st+shown.length} of ${L.length}</span></div><span class="grow"></span>
+      <div class="pages"><button class="pg nav" ${S.page<=1?'disabled':''} onclick="S.page--;render()" aria-label="Previous page"><span class="ms">chevron_left</span></button><span>Page ${S.page} of ${pages}</span><button class="pg nav" ${S.page>=pages?'disabled':''} onclick="S.page++;render()" aria-label="Next page"><span class="ms">chevron_right</span></button></div></div>`
+  :`<div class="empty"><div class="circ"><span class="ms">drafts</span></div>${TPL.length?`<p style="color:var(--ink-2);font-weight:500">No templates match these filters</p><p>Try another restaurant, type or status.</p><button class="btn btn-sec2" style="margin-top:10px" onclick="clearF()">Clear filters</button>`:`<p style="color:var(--ink-2);font-weight:500">No email templates yet</p><p>Create one for a restaurant's offer, promotion, new menu or announcement.</p><a class="btn btn-primary" style="margin-top:10px" href="email-template.html"><span class="ms">add</span>Create template</a>`}</div>`; }
+function renderKeep(){ const el=$('#q'), p=el.selectionStart; render(); el.focus(); el.setSelectionRange(p,p); }
+function sortBy(k){ S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:k==='title'||k==='rest'?1:-1}; render(); }
+function clearF(){ Object.assign(S,{type:'',rest:'',st:'',q:'',page:1}); $('#q').value=''; $('#st').value=''; render(); }
+const persist=()=>{ if(!etSave(TPL)) toast("Couldn't save the change in this browser session",'err'); };
+
+/* ---------- row actions ---------- */
+function dup(id){ const t=TPL.find(x=>x.id===id); const c=JSON.parse(JSON.stringify(t)); c.id=Math.max(...TPL.map(x=>x.id))+1; c.f.title='Copy of '+t.f.title; c.status='draft'; c.updated=Date.now(); c.sent=null; c.sends=0;
+  TPL.push(c); persist(); S.sort={k:'updated',d:-1}; S.page=1; render(); flash(c.id); toast(`Duplicated as a draft: “${esc(c.f.title)}”`,'',{label:'Edit',fn:()=>location.href='email-template.html?id='+c.id}); }
+function del(id){ const i=TPL.findIndex(x=>x.id===id), t=TPL[i]; TPL.splice(i,1); persist(); if(S.open===id) closeDr(); render();
+  toast(`Deleted “${esc(t.f.title||'Untitled template')}”`,'',{label:'Undo',fn:()=>{ TPL.splice(i,0,t); persist(); render(); flash(t.id); }}); }
+function flash(id){ const r=$(`tr[data-id="${id}"]`); if(r){ r.classList.add('flash'); r.scrollIntoView({block:'nearest'}); } }
+
+/* ---------- preview drawer ---------- */
+function openDr(id){ if(S.open!==id) S.to=''; S.open=id; drawDr(); $('#dr').classList.add('show'); $('#scrim').classList.add('show'); setTimeout(()=>$('#drX').focus(),50); }
+function closeDr(){ S.open=null; $('#dr').classList.remove('show'); $('#scrim').classList.remove('show'); }
+function drawDr(){ const t=TPL.find(x=>x.id===S.open); if(!t) return; const ty=ET_TYPES[t.type], n=missing(t), draft=t.status==='draft';
+  $('#dr').innerHTML=`<div class="dr-h"><div class="dr-top"><span class="tt"><span class="ic ic-${t.type}"><span class="ms">${ty.icon}</span></span></span><h2 id="drT" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t.f.title||'Untitled template')}</h2><span class="grow"></span><button class="xbtn" id="drX" onclick="closeDr()" aria-label="Close"><span class="ms">close</span></button></div>
+    <div class="dr-meta"><span><span class="ms">storefront</span>${esc(t.pid)}</span><span><span class="ms">${ty.icon}</span>${ty.lbl}</span><span>${draft?'<span class="tag grey">Draft</span>':'<span class="tag ok">Active</span>'}</span><span><span class="ms">edit_calendar</span>Edited ${fmtD(t.updated)}</span><span><span class="ms">send</span>${t.sent?`Last sent ${fmtD(t.sent)}`:'Never sent'}</span></div>
+    ${draft?`<div class="note" style="margin:0"><span class="ms">info</span><span>This is a draft with ${n} field${n===1?'':'s'} still to fill in. Finish it before sending.</span></div>`:ended(t)?`<div class="note" style="margin:0"><span class="ms">event_busy</span><span>This offer ended on ${fmtD(new Date(t.f.ends+'T00:00'))}. Update the end date before sending it again.</span></div>`:''}
+    <div class="dr-acts"><button class="btn btn-sec" onclick="copyHtml(${t.id})"><span class="ms">code</span>Copy HTML code</button><a class="btn btn-sec2" href="email-template.html?id=${t.id}"><span class="ms">edit</span>Edit</a><button class="btn btn-sec2" onclick="dup(${t.id})"><span class="ms">content_copy</span>Duplicate</button></div>
+    <div class="sendrow"><label class="lbl12" for="sTo">Send to</label>
+      <div class="sendin"><input class="inp" id="sTo" type="email" autocomplete="off" ${draft?'disabled placeholder="Finish the draft to send it"':`placeholder="name@example.com" value="${esc(S.to||'')}"`} oninput="S.to=this.value;this.classList.remove('bad');$('#er_sTo').textContent=''" onkeydown="if(event.key==='Enter')doSend(${t.id})"><button class="btn btn-primary" ${draft?'disabled':''} onclick="doSend(${t.id})"><span class="ms">send</span>Send email</button></div>
+      <span class="ferr" id="er_sTo"></span>${draft?'':`<span class="sub2" style="white-space:normal">Separate several addresses with commas. Sent from ${esc(t.pid)} via DeliveryGuru.</span>`}</div></div>
+  <div class="dr-b"><div class="pvbar"><b style="font-size:14px;color:var(--ink)">Preview</b><span class="grow"></span><div class="seg" role="radiogroup" aria-label="Preview size"><button type="button" class="${S.mob?'':'sel'}" onclick="S.mob=false;drawDr()"><span class="ms sm">computer</span>Desktop</button><button type="button" class="${S.mob?'sel':''}" onclick="S.mob=true;drawDr()"><span class="ms sm">smartphone</span>Mobile</button></div></div>
+    <div class="pvwrap">${etRender(t,{mob:S.mob})}</div></div>`; }
+async function copyHtml(id){ const t=TPL.find(x=>x.id===id), h=etHtml(t);
+  try{ await navigator.clipboard.writeText(h); toast(`HTML code copied (${Math.ceil(h.length/1024)} KB). Paste it into your email tool`); }catch(e){ toast('The browser blocked copying. Try again, or use Send email','err'); } }
+function doSend(id){ const v=$('#sTo').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!v.length||v.some(x=>!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))){ $('#er_sTo').textContent=v.length?'Check the email address.':'Enter an email address.'; $('#sTo').classList.add('bad'); return; }
+  const t=TPL.find(x=>x.id===id); t.sent=Date.now(); t.sends=(t.sends||0)+v.length; S.to=''; persist(); render(); drawDr(); toast(`Sent to ${esc(v.join(', '))}`); }
+
+/* ---------- restaurant picker ---------- */
+const P={q:'',act:0,open:false};
+function pOpts(){ const q=P.q.trim().toLowerCase(), cnt=n=>TPL.filter(t=>t.pid===n).length;
+  const rs=ET_PARTNERS.map(r=>({v:r.n,n:r.n,town:r.town,c:cnt(r.n)}));
+  return q?rs.filter(r=>r.n.toLowerCase().includes(q)||r.town.toLowerCase().includes(q)):[{v:'',n:'All restaurants',town:'',c:TPL.length},...rs]; }
+const hl=(s,q)=>{ if(!q) return esc(s); const i=s.toLowerCase().indexOf(q.toLowerCase()); return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length)); };
+function renderPick(){ const o=pOpts(), q=P.q.trim(); P.act=Math.max(0,Math.min(P.act,o.length-1));
+  $('#rList').innerHTML=o.length?o.map((r,i)=>`<div class="cbx-o ${i===P.act?'act':''} ${r.v===S.rest?'sel':''}" role="option" id="ro${i}" aria-selected="${r.v===S.rest}" onmousedown="event.preventDefault()" onclick="choose(${i})" onmousemove="if(P.act!==${i}){P.act=${i};renderPick()}"><span class="ms">check</span><span class="grow">${hl(r.n,q)}${r.town?`<small>${hl(r.town,q)}</small>`:''}</span><span class="n">${r.c}</span></div>`).join('')
+    :`<div class="cbx-none">No restaurant matches "${esc(q)}"</div>`;
+  $('#rQ').setAttribute('aria-activedescendant',o.length?'ro'+P.act:''); const a=$('#ro'+P.act); if(a) a.scrollIntoView({block:'nearest'}); }
+function openPick(){ P.open=true; P.q=''; $('#rQ').value=''; P.act=Math.max(0,pOpts().findIndex(r=>r.v===S.rest)); $('#rPop').classList.add('show'); $('#rBtn').setAttribute('aria-expanded','true'); renderPick(); setTimeout(()=>$('#rQ').focus(),0); }
+function closePick(f){ if(!P.open) return; P.open=false; $('#rPop').classList.remove('show'); $('#rBtn').setAttribute('aria-expanded','false'); if(f) $('#rBtn').focus(); }
+function togPick(e){ e.stopPropagation(); P.open?closePick():openPick(); }
+function choose(i){ const r=pOpts()[i]; if(!r) return; S.rest=r.v; S.page=1; closePick(true); render(); }
+function pickKey(e){ const n=pOpts().length;
+  if(e.key==='ArrowDown'){ e.preventDefault(); P.act=(P.act+1)%Math.max(n,1); renderPick(); }
+  else if(e.key==='ArrowUp'){ e.preventDefault(); P.act=(P.act-1+n)%Math.max(n,1); renderPick(); }
+  else if(e.key==='Enter'){ e.preventDefault(); if(n) choose(P.act); }
+  else if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); closePick(true); }
+  else if(e.key==='Tab') closePick(); }
+document.addEventListener('click',()=>closePick());
+$('#rBtn').addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)&&!P.open){ e.preventDefault(); openPick(); } });
+
+/* ---------- shell ---------- */
+function modal(h){ $('#mdl').innerHTML=h; $('#modal').classList.add('show'); }
+function closeModal(){ $('#modal').classList.remove('show'); }
+function toast(msg,kind,act){ const el=document.createElement('div'); el.className='toast'; if(kind==='err') el.style.borderLeftColor='var(--red)';
+  el.innerHTML=`<span class="ms fill" ${kind==='err'?'style="color:var(--red)"':''}>${kind==='err'?'error':'check_circle'}</span><span class="grow">${msg}</span>${act?`<button>${act.label}</button>`:''}`;
+  if(act) el.querySelector('button').onclick=()=>{ act.fn(); el.remove(); }; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),act?6000:3600); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if($('#modal').classList.contains('show')) closeModal(); else if(S.open) closeDr(); closePick(); } });
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'); const o=b.classList.toggle('open'); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show');
+$('#notesX').onclick=()=>$('#notes').classList.remove('show');
+render();
+try{ const fl=JSON.parse(sessionStorage.getItem('dgTplFlash')); if(fl){ sessionStorage.removeItem('dgTplFlash'); S.sort={k:'updated',d:-1}; render(); flash(fl.id); toast(fl.msg); } }catch(e){}
+</script>
+</body>
+</html>
