@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Categories · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="items.css?v=11">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="items.html">Items</a>
+              <a href="categories.html" class="sel">Categories</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="items.html">Products (Items)</a><span class="ms sm crumb-sep">chevron_right</span><a class="crumb" id="crCat" href="categories.html">Categories</a><span class="ms sm crumb-sep">chevron_right</span><h1>Add Categories</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="offers-data.js"></script>
+<script src="items.js?v=5"></script>
+<script>
+/* ================= Add several categories at once: one row each, for one restaurant ================= */
+let pid=+new URLSearchParams(location.search).get('pid')||0; if(!restOf(pid)) pid=0;
+const row=()=>({name:'',desc:'',disc:'',on:true,err:'',bn:false,bd:false}); let R=[row(),row(),row()], dirty=false;
+const MAXN=40, tidy=s=>s.trim().replace(/\s+/g,' '), hasTxt=x=>!!(x.name.trim()||x.desc.trim()||x.disc!==''), filled=()=>R.filter(hasTxt), back=()=>`categories.html${pid?'?pid='+pid:''}`;
+function head(){ const n=filled().length; $('#headActs').innerHTML=`<button class="btn btn-sec2" onclick="cancel()">Cancel</button><button class="btn btn-sec" onclick="save(true)">Save and add more</button><button class="btn btn-primary" onclick="save()">Save ${n>1?n+' categories':'category'}</button>`; $('#rc').textContent=n?`${plural(n,'category','categories')} to add`:''; }
+function render(){ const d=pid&&DB[pid];
+  $('#content').innerHTML=`<div class="icol">
+    <section class="card"><div class="sec-h"><span class="ms">storefront</span>Where the categories go</div><div class="fb"><div class="fld" style="max-width:420px"><label class="lbl12" for="rpBtn">Partner Name <span class="req">*</span></label><div id="rp"></div><span class="ferr" id="e_pid"></span></div>
+      ${d?`<div><p class="lblh">${d.cats.length?`Already on the menu (${d.cats.length})`:`${esc(restOf(pid).name)} has no categories yet.`}</p>${d.cats.length?`<div class="was">${d.cats.map(c=>`<span>${esc(c)}${catMeta(pid,c).on?'':' <small>(inactive)</small>'}</span>`).join('')}</div>`:''}</div>`:''}</div></section>
+    <section class="card"><div class="sec-h"><span class="ms">category</span><span class="grow">Categories</span><span class="cnt" id="rc" aria-live="polite"></span></div><div class="fb"><div class="rows" id="rows"></div>
+      <div class="radd"><button class="btn btn-sec" onclick="addRow()"><span class="ms">add</span>Add row</button><span class="hint">Empty rows are skipped. You can also paste a list of names, one per line.</span></div></div></section></div>`;
+  restPicker('#rp',pid,id=>{ if(id!==pid){ pid=id; R.forEach(x=>x.err=''); history.replaceState(null,'','?pid='+pid); render(); } $('#r_n0').focus(); },{count:d=>plural(d.cats.length,'category','categories')}); navPid(pid); $('#crCat').href=back(); drawRows(); }
+function drawRows(){ $('#rows').innerHTML=`<div class="mrow cr hd"><span></span><span>Category Name</span><span>Short description</span><span>Discount</span><span>Status</span></div>`+R.map((x,i)=>{ const n=i+1; return `<div class="mrow cr"><span class="no">${n}</span>
+      <input class="inp nm" id="r_n${i}" maxlength="${MAXN}" placeholder="e.g. Pizza Deals" aria-label="Row ${n} category name" aria-describedby="r_e${i}" value="${esc(x.name)}" oninput="rowSet(${i},'name',this)" onkeydown="rowKey(event,${i})" onpaste="rowPaste(event,${i})">
+      <input class="inp ds" maxlength="160" placeholder="Description (optional)" aria-label="Row ${n} description" value="${esc(x.desc)}" oninput="rowSet(${i},'desc',this)" onkeydown="rowKey(event,${i})">
+      <div class="pfx pr"><input class="inp" id="r_d${i}" type="number" min="0" max="90" inputmode="decimal" placeholder="None" aria-label="Row ${n} discount" aria-describedby="r_e${i}" value="${x.disc}" oninput="rowSet(${i},'disc',this)" onkeydown="rowKey(event,${i})"><i class="e">%</i></div>
+      <label class="swl st"><input type="checkbox" class="sw" ${x.on?'checked':''} aria-label="Row ${n} active" onchange="R[${i}].on=this.checked;this.nextElementSibling.textContent=this.checked?'Active':'Inactive'"><span>${x.on?'Active':'Inactive'}</span></label>
+      <button class="ib dl" ${R.length>1?'':'disabled'} aria-label="Remove row ${n}" title="Remove row" onclick="delRow(${i})"><span class="ms">delete</span></button><span class="ferr" id="r_e${i}"></span></div>`; }).join(''); R.forEach((x,i)=>x.err&&rowErr(i)); head(); }
+function rowErr(i){ const x=R[i]; $('#r_e'+i).textContent=x.err; $('#r_n'+i).classList.toggle('bad',!!x.err&&x.bn); $('#r_d'+i).parentNode.classList.toggle('bad',!!x.err&&x.bd); }
+const upd=()=>{ dirty=filled().length>0; head(); };
+function rowSet(i,k,inp){ R[i][k]=inp.value; R.forEach((x,n)=>{ if(x.err&&(n===i||!hasTxt(x))){ x.err=''; rowErr(n); } }); upd(); }
+function rowKey(e,i){ if(e.key!=='Enter'||e.isComposing) return; e.preventDefault(); if(i===R.length-1) addRow(); else $('#r_n'+(i+1)).focus(); }
+function addRow(){ R.push(row()); drawRows(); $('#r_n'+(R.length-1)).focus(); }
+function delRow(i){ const [x]=R.splice(i,1); drawRows(); upd(); $('#r_n'+Math.min(i,R.length-1)).focus(); if(hasTxt(x)) toast(`${esc(tidy(x.name)||'Row '+(i+1))} removed`,'',()=>{ R.splice(Math.min(i,R.length),0,x); drawRows(); upd(); }); }
+/* a pasted list fills this row and the empty ones after it, then adds rows */
+function rowPaste(e,i){ const l=(e.clipboardData?.getData('text')||'').split(/\r?\n/).map(tidy).filter(Boolean); if(l.length<2) return; e.preventDefault(); let at=i;
+  l.forEach((n,k)=>{ if(k) at++; while(at<R.length&&(k||R[at].name.trim())&&hasTxt(R[at])) at++; if(at>=R.length) R.push(row()); Object.assign(R[at],{name:n.slice(0,MAXN),err:''}); }); drawRows(); upd(); $('#r_n'+at).focus(); toast(`${l.length} names added from your list`); }
+function check(){ let ok=true; const d=pid&&DB[pid], seen=new Set(); $('#rpBtn').classList.toggle('bad',!pid); $('#e_pid').textContent=pid?'':'Choose a partner.'; if(!pid) ok=false;
+  R.forEach(x=>{ x.err=''; x.bn=x.bd=false; if(!hasTxt(x)) return; const n=tidy(x.name), k=n.toLowerCase(), m=[];
+    if(!n){ x.bn=true; m.push('Enter a category name.'); } else if(seen.has(k)){ x.bn=true; m.push(`“${n}” is already in a row above.`); } else if(d&&d.cats.some(c=>c.toLowerCase()===k)){ x.bn=true; m.push(`${restOf(pid).name} already has “${n}”.`); } seen.add(k);
+    if(x.disc!==''&&!(+x.disc>=0&&+x.disc<=90)){ x.bd=true; m.push('Enter a discount from 0 to 90%.'); } x.err=m.join(' '); if(m.length) ok=false; });
+  if(!filled().length){ Object.assign(R[0],{err:'Add at least one category.',bn:true}); ok=false; } R.forEach((x,i)=>rowErr(i)); return ok; }
+function save(more){ if(!check()){ const f=$('.content .bad'); f?.scrollIntoView({block:'center'}); (f?.matches('input,button')?f:f?.querySelector('input'))?.focus({preventScroll:true}); return toast('Check the fields marked in red','err'); }
+  const d=DB[pid], l=filled().map(x=>({...x,name:tidy(x.name)})); l.forEach(x=>{ d.cats.push(x.name); d.catInfo[x.name]={disc:+x.disc||0,on:x.on,deal:false,desc:x.desc.trim()}; });
+  const kept=saveDB(), msg=`${l.length===1?l[0].name:l.length+' categories'} added to ${restOf(pid).name}`; dirty=false;
+  if(more||!kept){ R=[row(),row(),row()]; render(); scrollTo(0,0); $('#r_n0').focus(); if(kept) toast(esc(msg)); return; }
+  sessionStorage.setItem('dgCatFlash',JSON.stringify({pid,msg,names:l.map(x=>x.name)})); location.href=back(); }
+function cancel(){ const n=filled().length; if(dirty&&!confirm(n>1?`Discard the ${n} categories you have typed?`:'Discard this category?')) return; dirty=false; location.href=back(); }
+window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+render(); if(pid) $('#r_n0').focus({preventScroll:true});
+</script>
+</body>
+</html>

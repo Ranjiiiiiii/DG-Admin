@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Items · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="items.css?v=11">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="items.html" class="sel">Items</a>
+              <a href="categories.html">Categories</a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="items.html">Products (Items)</a><span class="ms sm crumb-sep">chevron_right</span><h1>Items</h1></div>
+      <div class="acts" id="headActs"></div>
+    </div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="offers-data.js"></script>
+<script src="items.js?v=5"></script>
+<script>
+/* ================= Items + Product images (one restaurant at a time) ================= */
+const S={pid:+new URLSearchParams(location.search).get('pid')||0,tab:location.hash==='#images'?'images':'items',cat:'all',q:'',ph:'any',st:'any',ty:'any',ad:'any',shut:new Set()};
+if(!restOf(S.pid)) S.pid=0; else { const c=new URLSearchParams(location.search).get('cat'); if(DB[S.pid].cats.includes(c)) S.cat=c; }
+const cur=()=>DB[S.pid], item=id=>cur().items.find(i=>i.id===id);
+function sync(){ history.replaceState(null,'',`items.html${S.pid?'?pid='+S.pid:''}${S.tab==='images'?'#images':''}`); navPid(S.pid); }
+function setHead(){ $('#headActs').innerHTML=(S.pid&&S.tab==='images'&&cur().items.length?`<button class="btn btn-sec" onclick="bulkBox()"><span class="ms">add_photo_alternate</span>Upload many photos</button>`:'')+`<a class="btn btn-primary" href="item-new.html${S.pid?'?pid='+S.pid:''}"><span class="ms">add</span>Add Item</a>`; }
+function render(){ setHead(); sync(); const d=S.pid&&cur(), all=d?d.items:[], miss=all.filter(i=>!i.img).length;
+  $('#content').innerHTML=`<section class="card"><div class="pickbar">
+      <div class="f"><label class="lbl12" for="rpBtn">Partner Name <span class="req">*</span></label><div id="rp"></div></div>
+      ${all.length?`<div class="f cat"><label class="lbl12" for="cat">Category</label><select class="inp" id="cat" onchange="S.cat=this.value;drawList()"><option value="all">All categories (${all.length})</option>${d.cats.map(c=>`<option value="${esc(c)}" ${S.cat===c?'selected':''}>${esc(c)} (${all.filter(i=>i.cat===c).length})</option>`).join('')}</select></div>
+      <div class="stats"><div><small>Items</small><b>${all.length}</b></div><div><small>With photo</small><b>${all.length-miss}</b></div><div><small>Missing photo</small><b class="${miss?'warn':''}">${miss}</b></div></div>`:''}
+    </div></section>
+    <section class="card">${!S.pid?`<div class="nodata">${NODATA}<div>No data available,<br>Please select the Partner restaurant.</div></div>`
+      :!all.length?`<div class="nodata">${NODATA}<div>${esc(restOf(S.pid).name)} has no items yet.</div><a class="btn btn-primary" href="item-new.html?pid=${S.pid}"><span class="ms">add</span>Add the first item</a></div>`
+      :`<div class="btabs" role="tablist">${[['items','Items','restaurant_menu',all.length],['images','Product images','photo_library',`${all.length-miss}/${all.length}`]].map(([k,l,ic,n])=>`<button role="tab" aria-selected="${S.tab===k}" class="btab ${S.tab===k?'sel':''}" onclick="S.tab='${k}';render()"><span class="ms sm">${ic}</span>${l}<span class="n">${n}</span></button>`).join('')}</div><div id="need"></div><div class="toolbar" id="tb"></div><div id="list"></div>`}</section>`;
+  restPicker('#rp',S.pid,id=>{ Object.assign(S,{pid:id,cat:'all',q:'',ph:'any',st:'any',ty:'any',ad:'any',shut:new Set()}); render(); });
+  if(all.length){ bar(); drawList(); } }
+function chip(k,icon,lbl,opts){ const on=S[k]!=='any', t=opts.find(o=>o[0]===S[k])[1]; return `<div class="fchip"><button class="fbtn ${on?'on':''}" onclick="toggleMenu(this)"><span class="ms">${icon}</span>${on?`<b>${t}</b>`:lbl}<span class="ms">expand_more</span></button><div class="menu">${opts.map(([v,l])=>`<button class="opt ${S[k]===v?'sel':''}" onclick="S.${k}='${v}';closeMenus();bar();drawList()">${l}</button>`).join('')}</div></div>`; }
+function bar(){ $('#tb').innerHTML=`<label class="search"><span class="ms">search</span><input placeholder="Search items" aria-label="Search items" value="${esc(S.q)}" oninput="S.q=this.value;drawList()"></label>
+    ${chip('ph','image','Photo',[['any','Any photo'],['none','Missing photo'],['low','Low quality'],['ok','Has a good photo']])}
+    ${chip('st','toggle_on','Status',[['any','Any status'],['on','Active'],['off','Inactive']])}
+    ${S.tab==='items'?chip('ty','account_tree','Type',[['any','Any type'],['subs','With sub-items'],['nosubs','Without sub-items']])+chip('ad','playlist_add','Add-ons',[['any','Any add-ons'],['yes','With add-ons'],['no','No add-ons']]):''}
+    ${S.ph!=='any'||S.st!=='any'||S.tab==='items'&&(S.ty!=='any'||S.ad!=='any')?`<button class="clear-all" onclick="S.ph=S.st=S.ty=S.ad='any';bar();drawList()">Clear filters</button>`:''}<span class="grow"></span><span id="foldAll"></span>`; }
+const shown=()=>{ const q=S.q.trim().toLowerCase(), o=cur().cats; return cur().items.filter(i=>(S.cat==='all'||i.cat===S.cat)&&(S.tab!=='items'||(S.ty==='any'||hasSubs(i)===(S.ty==='subs'))&&(S.ad==='any'||addonsOf(i).length>0===(S.ad==='yes')))&&(!q||(i.name+' '+i.desc+(S.tab==='items'?' '+i.subs.map(x=>x.name).join(' '):'')).toLowerCase().includes(q))&&(S.ph==='any'||pst(i.img)===S.ph)&&(S.st==='any'||i.on===(S.st==='on'))).sort((a,b)=>o.indexOf(a.cat)-o.indexOf(b.cat)); };
+function drawList(){ const l=shown(), all=cur().items, miss=all.filter(i=>!i.img).length, ws=S.tab==='items'?l.filter(hasSubs):[], open=ws.some(i=>!S.shut.has(i.id));
+  $('#foldAll').innerHTML=ws.length?`<button class="linkb" onclick="foldAll(${open})"><span class="ms">${open?'unfold_less':'unfold_more'}</span>${open?'Hide':'Show'} all sub-items</button>`:'';
+  $('#need').innerHTML=S.tab==='images'&&miss?`<div class="need"><span class="ms">photo_camera</span><div class="grow"><b>${plural(miss,'item')}</b> ${miss===1?'has':'have'} no photo, so customers see only the name and price.<div class="prog"><i style="width:${(all.length-miss)/all.length*100}%"></i></div></div>${S.ph==='none'?'':`<button class="btn btn-sm btn-sec" onclick="S.ph='none';bar();drawList()">Show missing</button>`}</div>`:'';
+  $('#list').innerHTML=!l.length?`<div class="empty"><div class="circ"><span class="ms">search_off</span></div><p style="color:var(--ink-2);font-weight:500">No items match</p><button class="btn btn-sec2" onclick="S.q='';S.ph=S.st=S.ty=S.ad='any';S.cat='all';render()">Clear filters</button></div>`:S.tab==='items'?table(l):grid(l); }
+
+/* ---- Items tab ---- */
+function table(l){ return `<div class="tblwrap" style="margin-bottom:20px"><table class="t tight" style="min-width:960px"><thead><tr><th>ID</th><th>Photo</th><th>Item name</th><th>Category</th><th class="num">Price</th><th class="num">Discount</th><th>Add-ons</th><th>Order</th><th>Status</th><th style="text-align:right">Action</th></tr></thead><tbody>${l.map(i=>row(i)+(hasSubs(i)&&!S.shut.has(i.id)?i.subs.map((s,k)=>subRow(i,s,k)).join(''):'')).join('')}</tbody></table></div>`; }
+const ordBtns=(nm,n,len,fn)=>`<span class="ord"><button class="ib s" ${n?'':'disabled'} aria-label="Move ${nm} up" onclick="${fn}-1)"><span class="ms">keyboard_arrow_up</span></button><b>${n+1}</b><button class="ib s" ${n<len-1?'':'disabled'} aria-label="Move ${nm} down" onclick="${fn}1)"><span class="ms">keyboard_arrow_down</span></button></span>`;
+function adBtn(i){ const g=addonsOf(i), n=g.reduce((t,x)=>t+x.opts.length,0), nm=esc(i.name); return g.length?`<button class="adb" data-ad="${i.id}" onclick="addonBox(${i.id})" title="${g.map(x=>esc(x.name)).join(', ')}" aria-label="Add-ons for ${nm}: ${plural(g.length,'group')}, ${plural(n,'option')}"><span class="ms">playlist_add_check</span><span><b>${plural(g.length,'group')}</b><small>${plural(n,'option')}</small></span></button>`:`<button class="adb none" data-ad="${i.id}" onclick="addonBox(${i.id})" aria-label="Add add-ons to ${nm}"><span class="ms">add</span>Add</button>`; }
+function row(i){ const sib=cur().items.filter(x=>x.cat===i.cat), nm=esc(i.name), cm=catMeta(S.pid,i.cat), open=!S.shut.has(i.id);
+  return `<tr style="cursor:default" data-id="${i.id}" class="${i.on?'':'off'} ${hasSubs(i)&&open?'par':''}"><td style="color:var(--ink-3)">${i.id}</td><td>${thumb(i)}</td>
+    <td class="wrap"><div class="nm">${nm}</div>${i.desc?`<div class="ds">${esc(i.desc)}</div>`:''}<div class="kind"><span class="tag proc">Main item</span>${hasSubs(i)?`<button class="linkb" data-fold="${i.id}" aria-expanded="${open}" onclick="fold(${i.id})">${plural(i.subs.length,'sub-item')}<span class="ms">${open?'expand_less':'expand_more'}</span></button>`:''}</div></td>
+    <td class="ct">${esc(i.cat)}${cm.on?'':'<div class="sub2">Category is inactive</div>'}</td><td class="num" style="color:var(--ink)">${priceTxt(i)}</td><td class="num">${i.disc?`<span class="ttag orange">${i.disc}% off</span>`:cm.disc?`<div>${cm.disc}%</div><div class="sub2">from category</div>`:'<span style="color:var(--muted)">None</span>'}</td><td>${adBtn(i)}</td>
+    <td>${ordBtns(nm,sib.indexOf(i),sib.length,`move(${i.id},`)}</td>
+    <td><label class="swl"><input type="checkbox" class="sw" ${i.on?'checked':''} aria-label="${nm} active" onchange="setOn(${i.id},this.checked)"><span>${i.on?'Active':'Inactive'}</span></label></td>
+    <td><div class="acts2"><button class="ib" data-ed="${i.id}" onclick="editBox(${i.id})" aria-label="Edit ${nm}" title="Edit"><span class="ms">edit</span></button><button class="ib" data-du="${i.id}" onclick="dupBox(${i.id})" aria-label="Duplicate ${nm}" title="Duplicate"><span class="ms">content_copy</span></button><button class="ib dl" onclick="del(${i.id})" aria-label="Delete ${nm}" title="Delete"><span class="ms">delete</span></button></div></td></tr>`; }
+/* a sub-item sits right under its main item and shares its category, discount and add-ons */
+function subRow(i,s,k){ const nm=esc(s.name), full=`${esc(i.name)}, ${nm}`;
+  return `<tr style="cursor:default" class="srow ${i.on&&s.on?'':'off'} ${k===i.subs.length-1?'last':''}"><td></td><td class="elb"></td>
+    <td class="wrap" colspan="2"><div class="nm">${nm}</div>${s.desc?`<div class="ds">${esc(s.desc)}</div>`:''}<div class="kind"><span class="tag info">Sub-item</span><span class="of">of ${esc(i.name)}</span></div></td>
+    <td class="num" style="color:var(--ink)">${money(s.price)}</td><td colspan="2" class="same">Same as main item</td>
+    <td>${ordBtns(full,k,i.subs.length,`moveSub(${i.id},${k},`)}</td>
+    <td><label class="swl"><input type="checkbox" class="sw" ${s.on?'checked':''} aria-label="${full} active" onchange="setSubOn(${i.id},${k},this.checked)"><span>${s.on?'Active':'Inactive'}</span></label></td>
+    <td><div class="acts2"><button class="ib" onclick="editBox(${i.id},${k})" aria-label="Edit ${full}" title="Edit"><span class="ms">edit</span></button><button class="ib dl" onclick="delSub(${i.id},${k})" aria-label="Delete ${full}" title="Delete"><span class="ms">delete</span></button></div></td></tr>`; }
+function fold(id){ S.shut.has(id)?S.shut.delete(id):S.shut.add(id); drawList(); $(`[data-fold="${id}"]`)?.focus({preventScroll:true}); }
+function foldAll(shut){ shown().filter(hasSubs).forEach(i=>shut?S.shut.add(i.id):S.shut.delete(i.id)); drawList(); $('#foldAll button')?.focus({preventScroll:true}); }
+function moveSub(id,k,d){ const a=item(id).subs; if(!a[k+d]) return; [a[k],a[k+d]]=[a[k+d],a[k]]; saveDB(); drawList(); }
+function setSubOn(id,k,on){ const i=item(id), s=i.subs[k]; s.on=on; saveDB(); drawList(); toast(`${esc(i.name)}, ${esc(s.name)} is now ${on?'active':'inactive'}`,'',()=>{ s.on=!on; saveDB(); drawList(); }); }
+/* without its last sub-item, the main item goes back to one price */
+function delSub(id,k){ const i=item(id), old=i.subs, price=i.price, s=old[k]; i.subs=old.filter(x=>x!==s); i.price=i.subs.length?fromPrice(i):+s.price; saveDB(); bar(); drawList(); toast(`${esc(s.name)} deleted from ${esc(i.name)}${i.subs.length?'':`, which now has one price of ${money(i.price)}`}`,'',()=>{ i.subs=old; i.price=price; saveDB(); drawList(); }); }
+function thumb(i){ const s=pst(i.img); return `<button class="th ${s==='none'?'none':''}" onclick="photo(${i.id})" aria-label="${s==='none'?'Add a photo for':'Change the photo of'} ${esc(i.name)}" title="${s==='none'?'Add photo':s==='low'?'Low quality photo':'Change photo'}">${s==='none'?'<span class="ms">add_photo_alternate</span>':`<img src="${imgSrc(i.img)}" alt="" loading="lazy">${s==='low'?'<span class="lowq"><span class="ms">priority_high</span></span>':''}`}</button>`; }
+function move(id,d){ const a=cur().items, i=item(id), sib=a.filter(x=>x.cat===i.cat), o=sib[sib.indexOf(i)+d]; if(!o) return; const x=a.indexOf(i), y=a.indexOf(o); a[x]=o; a[y]=i; saveDB(); drawList(); }
+function setOn(id,on){ const i=item(id); i.on=on; saveDB(); drawList(); toast(`${esc(i.name)} is now ${on?'active':'inactive'}`,'',()=>{ i.on=!on; saveDB(); drawList(); }); }
+function del(id){ const pid=S.pid, a=cur().items, i=item(id), at=a.indexOf(i); a.splice(at,1); saveDB(); render(); toast(`${esc(i.name)} deleted`,'',()=>{ DB[pid].items.splice(at,0,i); saveDB(); render(); }); }
+
+/* ---- Product images tab ---- */
+function grid(l){ const by={}; l.forEach(i=>(by[i.cat]=by[i.cat]||[]).push(i));
+  return Object.entries(by).map(([c,its])=>{ const a=cur().items.filter(i=>i.cat===c); return `<section class="catb"><h3>${esc(c)}<small>${a.filter(i=>i.img).length} of ${a.length} with a photo</small></h3><div class="igrid">${its.map(card).join('')}</div></section>`; }).join(''); }
+function card(i){ const s=pst(i.img), nm=esc(i.name); return `<article class="icard" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');photo(${i.id},event.dataTransfer.files[0])">
+    <button class="im ${s==='none'?'none':''}" onclick="photo(${i.id})" aria-label="${s==='none'?'Add a photo for':'Change the photo of'} ${nm}">${s==='none'?'<span class="ms">add_photo_alternate</span><b>Add photo</b>':`<img src="${imgSrc(i.img)}" alt="" loading="lazy">`}</button>${s==='low'?'<span class="tag warn lq">Low quality</span>':''}
+    <div class="cap"><div class="grow"><div class="nm">${nm}</div><div class="pr">${priceTxt(i)}${i.on?'':' · Inactive'}</div></div>${i.img?`<button class="ib s dl" onclick="setImg(${i.id},null)" aria-label="Remove the photo of ${nm}" title="Remove photo"><span class="ms">delete</span></button>`:''}</div></article>`; }
+function photo(id,file){ const i=item(id); photoBox({name:i.name,desc:i.desc,price:priceTxt(i),img:i.img},img=>setImg(id,img),file); }
+function setImg(id,img){ const i=item(id), prev=i.img; i.img=img; saveDB(); render(); toast(img?`Photo ${prev?'updated':'added'} for ${esc(i.name)}`:`Photo removed from ${esc(i.name)}`,'',()=>{ i.img=prev; saveDB(); render(); }); }
+
+/* ---- Edit item popup. ED = {id, F: working copy, mode, nc: typing a new category, dirty, ph: the photo popup is open on top} ---- */
+let ED=null;
+const clone=o=>JSON.parse(JSON.stringify(o)), newSub=()=>({name:'',price:'',desc:'',on:true});
+function editBox(id,k){ const i=item(id); ED={id,F:{...clone(i),desc:i.desc||'',disc:i.disc||''},mode:hasSubs(i)?'subs':'one',nc:false,dirty:false,ph:false}; drawED(); setTimeout(()=>{ const f=$(k==null?'#x_name':'#x_sn'+k); f?.scrollIntoView({block:'center'}); f?.focus({preventScroll:true}); },40); }
+const edPrice=()=>{ if(ED.mode==='one') return money(ED.F.price); const p=ED.F.subs.map(s=>+s.price).filter(v=>v>0); return p.length?(p.length>1?'From ':'')+money(Math.min(...p)):money(0); };
+const p2=v=>v===''||v==null?'':(+v).toFixed(2);
+function drawED(){ const F=ED.F, s=pst(F.img), top=$('#mdl .mdl-b')?.scrollTop||0, subs=ED.mode==='subs';
+  modal(`<div class="mdl-h"><h3>Edit item<div class="sub2" style="font-weight:400;white-space:normal">${esc(restOf(S.pid).name)}</div></h3><button class="xbtn" onclick="edCancel()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b" onkeydown="if(event.key==='Enter'&&!event.isComposing&&event.target.matches('input.inp')){event.preventDefault();edSave()}">
+    <div class="edtop"><div class="edph"><button class="th ${F.img?'':'none'}" onclick="edPhoto()" ${dndAttr('edDrop')} aria-label="${F.img?'Change photo':'Add photo'}">${F.img?`<img src="${imgSrc(F.img)}" alt="">${s==='low'?'<span class="lowq" title="Low quality photo"><span class="ms">priority_high</span></span>':''}`:'<span class="ms">add_photo_alternate</span>'}</button><button class="linkb" onclick="edPhoto()">${F.img?'Change photo':'Add photo'}</button></div>
+      <div><div class="fld"><label class="lbl12" for="x_name">Item Title <span class="req">*</span></label><input class="inp" id="x_name" maxlength="80" value="${esc(F.name)}" oninput="edSet('name',this.value)"><span class="ferr" id="xe_name"></span></div>
+      <div class="fld"><div class="lblrow"><label class="lbl12" for="x_cat">Category <span class="req">*</span></label><button class="linkb" onclick="ED.nc=!ED.nc;ED.F.cat=ED.nc?'':item(ED.id).cat;ED.dirty=true;drawED();$('#x_cat').focus()">${ED.nc?'Choose existing':'Add new category'}</button></div>
+        ${ED.nc?`<input class="inp" id="x_cat" maxlength="40" placeholder="New category name" value="${esc(F.cat)}" oninput="edSet('cat',this.value)">`:`<select class="inp" id="x_cat" onchange="edSet('cat',this.value)">${cur().cats.map(c=>`<option value="${esc(c)}" ${F.cat===c?'selected':''}>${esc(c)}${catMeta(S.pid,c).on?'':' (inactive)'}</option>`).join('')}</select>`}<span class="ferr" id="xe_cat"></span></div></div></div>
+    <div class="fld"><div class="lblrow"><label class="lbl12" for="x_desc">Description</label><span class="cnt" id="x_dc">${F.desc.length}/200</span></div><textarea class="inp" id="x_desc" maxlength="200" placeholder="What's in it and how it's served" oninput="edSet('desc',this.value);$('#x_dc').textContent=this.value.length+'/200'">${esc(F.desc)}</textarea></div>
+    <div class="modes"><label class="rad"><input type="radio" name="xm" ${subs?'':'checked'} onchange="edMode('one')"><span><b>One price</b><small>The item is sold in one size</small></span></label><label class="rad"><input type="radio" name="xm" ${subs?'checked':''} onchange="edMode('subs')"><span><b>Sub-items</b><small>Sizes or versions, each with its own price</small></span></label></div>
+    ${subs?`<div class="subs"><div class="subr hd"><span>Item name</span><span>Price</span><span>Short description</span><span>Status</span></div>${F.subs.map((x,i)=>`<div class="subr"><div><input class="inp" id="x_sn${i}" maxlength="60" placeholder="e.g. 12 inch" aria-label="Sub-item ${i+1} name" value="${esc(x.name)}" oninput="edSub(${i},'name',this)"></div>
+        <div class="pfx" id="x_sp${i}"><i>£</i><input class="inp" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Sub-item ${i+1} price" value="${p2(x.price)}" oninput="edSub(${i},'price',this)"></div>
+        <div class="d"><input class="inp" maxlength="120" placeholder="Description (optional)" aria-label="Sub-item ${i+1} description" value="${esc(x.desc)}" oninput="edSub(${i},'desc',this)"></div>
+        <label class="swl"><input type="checkbox" class="sw" ${x.on?'checked':''} aria-label="Sub-item ${i+1} active" onchange="ED.F.subs[${i}].on=this.checked;ED.dirty=true;this.nextElementSibling.textContent=this.checked?'Active':'Inactive'"><span>${x.on?'Active':'Inactive'}</span></label>
+        <button class="ib dl" ${F.subs.length>1?'':'disabled'} aria-label="Remove sub-item ${i+1}" title="Remove" onclick="ED.F.subs.splice(${i},1);ED.dirty=true;drawED()"><span class="ms">delete</span></button></div>`).join('')}<span class="ferr" id="xe_subs"></span>
+      <div><button class="linkb" onclick="ED.F.subs.push(newSub());ED.dirty=true;drawED();$('#x_sn${F.subs.length}').focus()"><span class="ms">add</span>Add sub-item</button></div></div>`:''}
+    <div class="g2">${subs?'':`<div class="fld"><label class="lbl12" for="x_price">Price <span class="req">*</span></label><div class="pfx" id="xw_price"><i>£</i><input class="inp" id="x_price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${p2(F.price)}" oninput="edSet('price',this.value)"></div><span class="ferr" id="xe_price"></span></div>`}
+      <div class="fld"><label class="lbl12" for="x_disc">Discount</label><div class="pfx" id="xw_disc"><input class="inp" id="x_disc" type="number" min="0" max="90" placeholder="None" value="${F.disc}" oninput="edSet('disc',this.value)"><i class="e">%</i></div><span class="ferr" id="xe_disc"></span></div></div>
+    <label class="swrow"><span class="tx">Active<small>Turn off to hide the item from customers</small></span><input type="checkbox" class="sw" ${F.on?'checked':''} onchange="edSet('on',this.checked)"></label></div>
+  <div class="mdl-f"><button class="btn btn-sec2 fl" onclick="edDup()"><span class="ms">content_copy</span>Duplicate</button><button class="btn btn-sec2" onclick="edCancel()">Cancel</button><button class="btn btn-primary" onclick="edSave()">Save changes</button></div>`,'ed'); $('#mdl .mdl-b').scrollTop=top; }
+const edEl=k=>$('#xw_'+k)||$('#x_'+k);
+function edBad(k,m){ edEl(k)?.classList.toggle('bad',!!m); const e=$('#xe_'+k); if(e) e.textContent=m; }
+function edSet(k,v){ ED.F[k]=v; ED.dirty=true; edBad(k,''); if(k==='cat') edBad('name',''); }
+function edSub(i,k,inp){ ED.F.subs[i][k]=inp.value; ED.dirty=true; (k==='price'?inp.parentNode:inp).classList.remove('bad'); if(!$('#mdl .subs .bad')) $('#xe_subs').textContent=''; }
+function edMode(m){ ED.mode=m; ED.dirty=true; if(m==='subs'&&!ED.F.subs.length) ED.F.subs=[{...newSub(),price:ED.F.price},newSub()]; drawED(); $(`#mdl input[name=xm]:checked`).focus(); }
+/* the photo popup uses the same window, so the edit popup steps aside and comes back with everything still typed in */
+function edPhoto(file){ const me=ED, F=me.F; me.ph=true; photoBox({name:F.name,desc:F.desc,price:edPrice(),img:F.img},img=>{ F.img=img; me.dirty=true; if(ED===me){ drawED(); $('#mdl .edph .th').focus(); } },file); }
+const edDrop=fs=>fs[0]&&edPhoto(fs[0]);
+function okToClose(){ return AD?!AD.dirty||confirm('Discard your changes to these add-ons?'):!ED||ED.ph||!ED.dirty||confirm('Discard your changes to this item?'); }
+function edCancel(){ if(okToClose()) closeModal(); }
+function edClosed(){ if(ED.ph){ ED.ph=false; drawED(); $('#mdl .edph .th').focus(); return; } const id=ED.id; ED=null; $(`[data-ed="${id}"]`)?.focus({preventScroll:true}); }
+function edCheck(){ const F=ED.F, c=F.cat.trim().replace(/\s+/g,' '), n=F.name.trim().toLowerCase(), E={name:'',cat:'',price:'',disc:'',subs:''};
+  if(!c) E.cat='Enter a category name.'; else if(ED.nc&&cur().cats.some(x=>x.toLowerCase()===c.toLowerCase())) E.cat=`“${c}” already exists. Choose it from the list instead.`;
+  if(!n) E.name='Enter an item title.'; else if(cur().items.some(i=>i.id!==ED.id&&i.cat===c&&i.name.toLowerCase()===n)) E.name=`${c} already has an item with this title.`;
+  if(ED.mode==='one'&&!(+(+F.price).toFixed(2)>0)) E.price='Enter a price above £0.';
+  if(F.disc!==''&&!(+F.disc>=0&&+F.disc<=90)) E.disc='Enter a discount from 0 to 90%.';
+  if(ED.mode==='subs'){ const seen=new Set(); F.subs.forEach((s,i)=>{ const k=s.name.trim().toLowerCase(), nb=!k||seen.has(k), pb=!(+(+s.price).toFixed(2)>0); seen.add(k); $('#x_sn'+i).classList.toggle('bad',nb); $('#x_sp'+i).classList.toggle('bad',pb); E.subs=E.subs||(nb?(k?`“${s.name.trim()}” is used twice.`:'Give every sub-item a name.'):pb?'Give every sub-item a price above £0.':''); }); }
+  Object.entries(E).forEach(([k,m])=>edBad(k,m)); return !Object.values(E).some(Boolean); }
+function edSave(){ if(!edCheck()){ const f=$('#mdl .bad'); f?.scrollIntoView({block:'center'}); (f?.matches('input,select')?f:f?.querySelector('input'))?.focus({preventScroll:true}); return toast('Check the fields marked in red','err'); }
+  const pid=S.pid, d=cur(), F=ED.F, i=item(ED.id), old={...i}, c=F.cat.trim().replace(/\s+/g,' '), added=!d.cats.includes(c), subs=ED.mode==='subs'?F.subs.map(s=>({name:s.name.trim(),price:+(+s.price).toFixed(2),desc:s.desc.trim(),on:s.on})):[];
+  if(added) d.cats.push(c); Object.assign(i,{cat:c,name:F.name.trim(),desc:F.desc.trim(),price:subs.length?Math.min(...subs.map(s=>s.price)):+(+F.price).toFixed(2),disc:+F.disc||0,img:F.img,on:F.on,subs});
+  const kept=saveDB(); render(); closeModal();
+  if(kept) toast(`${esc(i.name)} updated${old.cat===c?'':` and moved to ${esc(c)}`}`,'',()=>{ Object.assign(i,old); if(added&&!d.items.some(x=>x.cat===c)) d.cats.splice(d.cats.indexOf(c),1); saveDB(); if(S.pid===pid) render(); }); }
+
+/* ---- Add-ons popup. AD = {id, G: working copy of the linked groups, open: groups shown in full, dirty} ---- */
+let AD=null;
+const grp=g=>(cur().addGroups||[]).find(x=>x.gid===g.gid), gone=g=>(grp(g)?.opts||[]).filter(o=>!g.opts.some(x=>x.name===o.name));
+function addonBox(id){ const G=clone(addonsOf(item(id))); AD={id,G,open:new Set(G.slice(0,1).map(g=>g.gid)),dirty:false}; drawAD(); setTimeout(()=>$('#mdl .agt, #adNew')?.focus(),40); }
+function drawAD(foc){ const i=item(AD.id), G=AD.G, top=$('#mdl .mdl-b')?.scrollTop||0, free=(cur().addGroups||[]).filter(g=>!G.some(x=>x.gid===g.gid));
+  modal(`<div class="mdl-h"><span class="th adth">${i.img?`<img src="${imgSrc(i.img)}" alt="">`:'<span class="ms">restaurant_menu</span>'}</span><h3>Add-ons<div class="sub2" style="font-weight:400;white-space:normal">${esc(i.name)} · ${priceTxt(i)}${hasSubs(i)?` · also used by its ${plural(i.subs.length,'sub-item')}`:''}</div></h3><button class="xbtn" onclick="adCancel()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b" style="padding-top:8px">${G.map((g,n)=>{ const open=AD.open.has(g.gid), nm=esc(g.name), out=gone(g); return `<section class="ag"><div class="agh"><button class="agt" aria-expanded="${open}" onclick="adFold(${n})"><span class="ms">${open?'expand_less':'expand_more'}</span><span><b>${nm}</b><small>${plural(g.opts.length,'option')}</small></span></button>
+      ${G.length>1?`<button class="ib s" data-f="g${n}u" ${n?'':'disabled'} onclick="adGroup(${n},-1)" aria-label="Move ${nm} up" title="Move group up"><span class="ms">keyboard_arrow_up</span></button><button class="ib s" data-f="g${n}d" ${n<G.length-1?'':'disabled'} onclick="adGroup(${n},1)" aria-label="Move ${nm} down" title="Move group down"><span class="ms">keyboard_arrow_down</span></button>`:''}
+      <button class="agx" onclick="adUnlink(${n})" aria-label="Remove the group ${nm} from this item">Remove group</button></div>
+      ${open?`<div class="agl" data-g="${n}">${g.opts.map((o,k)=>{ const on=esc(o.name); return `<div class="ago" data-k="${k}"><span class="ms grip ${g.opts.length>1?'':'no'}" title="Drag to move" aria-hidden="true">drag_indicator</span><span class="no">${k+1}</span><span class="nx"><span class="nm">${on}</span><span class="pr">${+o.price?'+'+money(o.price):'Free'}</span></span><button class="ib s" data-f="${n}-${k}u" ${k?'':'disabled'} onclick="adMove(${n},${k},${k-1},'u')" aria-label="Move ${on} up"><span class="ms">keyboard_arrow_up</span></button><button class="ib s" data-f="${n}-${k}d" ${k<g.opts.length-1?'':'disabled'} onclick="adMove(${n},${k},${k+1},'d')" aria-label="Move ${on} down"><span class="ms">keyboard_arrow_down</span></button><button class="ib s dl" onclick="adDrop(${n},${k})" aria-label="Remove ${on}" title="Remove"><span class="ms">close</span></button></div>`; }).join('')}</div>
+      ${out.length?`<div class="agb"><span>Removed: ${out.map(o=>esc(o.name)).join(', ')}</span><button class="linkb" data-f="b${n}" onclick="adBack(${n})">Put back</button></div>`:''}`:''}</section>`; }).join('')||`<div class="adnone"><span class="ms">playlist_add</span><b>No add-ons yet</b><span>Link a group, such as toppings or sauces, so customers can add extras to this item.</span></div>`}
+    ${free.length?`<div class="fld"><label class="lbl12" for="adNew">Link ${G.length?'another':'an'} add-on group</label><select class="inp" id="adNew" onchange="adLink(+this.value)"><option value="">Choose a group…</option>${free.map(g=>`<option value="${g.gid}">${esc(g.name)} (${plural(g.opts.length,'option')})</option>`).join('')}</select></div>`:!G.length?`<div class="sub2" style="white-space:normal;text-align:center">${esc(restOf(S.pid).name)} has no add-on groups to link yet.</div>`:''}</div>
+  <div class="mdl-f" style="align-items:center"><span class="sub2" style="flex:1;white-space:normal">Changes here are for this item only.</span><button class="btn btn-sec2" onclick="adCancel()">Cancel</button><button class="btn btn-primary" onclick="adSave()" ${AD.dirty?'':'disabled'}>Save changes</button></div>`,'mid');
+  $('#mdl .mdl-b').scrollTop=top; $$('#mdl .agl').forEach(bindAD);
+  if(foc){ const e=$(`#mdl [data-f="${foc}"]`); (e&&!e.disabled?e:$(`#mdl [data-f="${foc.slice(0,-1)}${foc.endsWith('u')?'d':'u'}"]`))?.focus({preventScroll:true}); } }
+const adDo=(f,foc)=>{ f(); AD.dirty=true; drawAD(foc); };
+function adFold(n){ const g=AD.G[n].gid; AD.open.has(g)?AD.open.delete(g):AD.open.add(g); drawAD(); $$('#mdl .agt')[n].focus({preventScroll:true}); }
+function adGroup(n,d){ adDo(()=>AD.G.splice(n+d,0,AD.G.splice(n,1)[0]),`g${n+d}${d<0?'u':'d'}`); }
+function adMove(n,k,to,dir){ adDo(()=>{ const a=AD.G[n].opts; a.splice(to,0,a.splice(k,1)[0]); },dir&&`${n}-${to}${dir}`); }
+/* a group with nothing left in it is taken off the item */
+function adDrop(n,k){ if(AD.G[n].opts.length===1) return adUnlink(n); adDo(()=>AD.G[n].opts.splice(k,1)); ($$('#mdl .agl[data-g="'+n+'"] .dl')[Math.min(k,AD.G[n].opts.length-1)])?.focus({preventScroll:true}); }
+function adBack(n){ adDo(()=>AD.G[n].opts.push(...clone(gone(AD.G[n])))); }
+function adUnlink(n){ adDo(()=>AD.G.splice(n,1)); $('#adNew')?.focus(); }
+function adLink(gid){ const g=cur().addGroups.find(x=>x.gid===gid); if(g) adDo(()=>{ AD.G.push(clone(g)); AD.open=new Set([gid]); }); $$('#mdl .agt').pop()?.focus(); $$('#mdl .ag').pop()?.scrollIntoView({block:'nearest'}); }
+function bindAD(b){ const n=+b.dataset.g, rows=()=>$$('.ago',b), sc=$('#mdl .mdl-b'); let d=null, t=0;      // same drag as Categories: works with mouse and touch
+  const clear=()=>rows().forEach(r=>r.classList.remove('dt','db')), mark=()=>{ const rs=rows(); clear(); let g=rs.findIndex(r=>{ const q=r.getBoundingClientRect(); return d.y<q.top+q.height/2; }); if(g<0) g=rs.length; d.gap=g; if(g!==d.k&&g!==d.k+1) g<rs.length?rs[g].classList.add('dt'):rs[g-1].classList.add('db'); };
+  const tick=()=>{ if(!d||!b.isConnected) return; const q=sc.getBoundingClientRect(), v=d.y<q.top+36?-8:d.y>q.bottom-36?8:0; if(v){ sc.scrollTop+=v; mark(); } t=requestAnimationFrame(tick); };
+  const end=save=>{ if(!d) return; const {k,gap,moved}=d; cancelAnimationFrame(t); d=null; clear(); rows().forEach(r=>r.classList.remove('drg')); document.body.classList.remove('dragging'); const to=gap>k?gap-1:gap; if(save&&moved&&to!==k) adMove(n,k,to); };
+  b.onpointerdown=e=>{ const g=e.target.closest('.grip:not(.no)'); if(!g||e.button) return; e.preventDefault(); const k=+g.closest('.ago').dataset.k; d={k,y:e.clientY,y0:e.clientY,gap:k}; try{ g.setPointerCapture(e.pointerId); }catch(_){} };
+  b.onpointermove=e=>{ if(!d) return; d.y=e.clientY; if(!d.moved){ if(Math.abs(d.y-d.y0)<5) return; d.moved=true; rows()[d.k].classList.add('drg'); document.body.classList.add('dragging'); t=requestAnimationFrame(tick); } mark(); };
+  b.onpointerup=()=>end(true); b.onpointercancel=()=>end(false); }
+function adCancel(){ if(okToClose()) closeModal(); }
+function adClosed(){ const id=AD.id; AD=null; document.body.classList.remove('dragging'); $(`[data-ad="${id}"]`)?.focus({preventScroll:true}); }
+function adSave(){ const pid=S.pid, i=item(AD.id), old=i.addons; i.addons=AD.G; const kept=saveDB(); bar(); drawList(); closeModal(); if(kept) toast(`Add-ons updated for ${esc(i.name)}`,'',()=>{ i.addons=old; saveDB(); if(S.pid===pid) render(); }); }
+
+/* ---- Duplicate popup. The original stays in view on the left the whole time, so it's always clear where the copy comes from.
+   DU = {id, pid: restaurant to copy to, cat, nc: typing a new category, name, typed: the title was changed by hand, photo, addons, disc, on} ---- */
+let DU=null;
+const edDup=()=>{ if(!okToClose()) return; const id=ED.id; ED=null; dupBox(id); };
+function dupBox(id){ const i=item(id); DU={id,pid:0,cat:'',nc:false,name:i.name,typed:false,photo:!!i.img,addons:addonsOf(i).length>0,disc:!!i.disc,on:i.on,tried:false}; drawDU(); setTimeout(()=>$('#duTo')?.focus(),40); }
+const duCat=()=>DU.cat.trim().replace(/\s+/g,' '), duHas=(c,n)=>!!DU.pid&&DB[DU.pid].items.some(x=>x.cat===c&&x.name.toLowerCase()===n.trim().toLowerCase());
+function duErr(){ const c=duCat(), E={pid:'',cat:'',name:''}, r=restOf(DU.pid);
+  if(!r) E.pid='Choose the restaurant to copy to.'; else if(!c) E.cat=DU.nc?'Enter a category name.':'Choose a category.'; else if(DU.nc&&DB[DU.pid].cats.some(x=>x.toLowerCase()===c.toLowerCase())) E.cat=`“${c}” already exists. Choose it from the list instead.`;
+  if(!DU.name.trim()) E.name='Enter an item title.'; else if(c&&duHas(c,DU.name)) E.name=`${r.name} already has “${DU.name.trim()}” in ${c}. Change the title or category.`;
+  return E; }
+/* a copy placed beside its original needs a different title */
+function duTitle(){ if(DU.typed) return; const n=item(DU.id).name, c=duCat(); DU.name=n; if(DU.pid===S.pid&&duHas(c,n)){ let k=1; do DU.name=`${n} (copy${k>1?' '+k:''})`; while(duHas(c,DU.name)&&++k); } }
+function duRest(pid){ const c=item(DU.id).cat, d=DB[pid]; DU.tried=false; DU.pid=pid; DU.nc=!d.cats.length; DU.cat=DU.nc?c:d.cats.find(x=>x.toLowerCase()===c.toLowerCase())||''; duTitle(); drawDU(); $(DU.cat&&!DU.nc?'#duTo':'#duCat').focus(); }
+function duSetCat(v){ DU.cat=v; duTitle(); drawDU(); $('#duCat').focus(); }
+function duNew(on){ DU.nc=on; DU.cat=on&&!DB[DU.pid].cats.includes(item(DU.id).cat)?item(DU.id).cat:''; duTitle(); drawDU(); $('#duCat').focus(); }
+function duHint(){ const c=duCat(), src=item(DU.id).cat, r=restOf(DU.pid); if(!r) return 'Choose a restaurant first'; if(DU.nc) return `A new category will be added to ${esc(r.name)}`;
+  if(!c) return DB[DU.pid].cats.some(x=>x.toLowerCase()===src.toLowerCase())?'':`${esc(r.name)} has no “${esc(src)}” category. <button class="linkb" onclick="duNew(true)">Create it</button>`;
+  const m=catMeta(DU.pid,c), a=[]; if(!m.on) a.push('This category is inactive, so customers won’t see the item yet'); if(m.disc) a.push(`${m.disc}% category discount applies here`); return a.join('. '); }
+function duState(){ const E=duErr(), r=restOf(DU.pid), i=item(DU.id), c=duCat(), show=k=>DU.tried||k==='name'&&!!DU.name.trim()||k==='cat'&&DU.nc&&!!c;      // clashes show straight away, empty fields only after trying to save
+  ['pid','cat','name'].forEach(k=>{ const m=show(k)?E[k]:''; $('#de_'+k).textContent=m; $({pid:'#duTo',cat:'#duCat',name:'#duName'}[k]).classList.toggle('bad',!!m); });
+  $('#duSum').innerHTML=`From <b>${esc(restOf(S.pid).name)}</b> to <b>${r?esc(r.name)+(DU.pid===S.pid?' (same restaurant)':''):'…'}</b>${r&&c?`, ${esc(c)}`:''}`;
+  $('#duGo').textContent=!r?'Duplicate item':DU.pid===S.pid?'Duplicate here':`Duplicate to ${r.name}`; return E; }
+function drawDU(){ const i=item(DU.id), from=restOf(S.pid), to=restOf(DU.pid), d=to&&DB[DU.pid], ad=addonsOf(i), same=DU.pid===S.pid, fresh=d&&!same?ad.filter(g=>!(d.addGroups||[]).some(x=>x.name===g.name)):[], top=$('#mdl .mdl-b')?.scrollTop||0;
+  const opt=(k,t,s)=>`<label class="duo"><input type="checkbox" ${DU[k]?'checked':''} onchange="DU.${k}=this.checked"><span><b>${t}</b><small>${s}</small></span></label>`;
+  const opts=(i.img?opt('photo','Photo','Use the same photo'):'')+(ad.length?opt('addons','Add-ons',`${ad.map(g=>esc(g.name)).join(', ')}${fresh.length?`<br>${esc(to.name)} doesn’t have ${fresh.length===1?ad.length===1?'this group':`“${esc(fresh[0].name)}”`:'these groups'} yet, so ${fresh.length===1?'it':'they'}’ll be added`:''}`):'')+(i.disc?opt('disc','Discount',`${i.disc}% off`):'');
+  modal(`<div class="mdl-h"><h3>Duplicate item</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b"><div class="dup">
+    <section class="duc from" aria-label="Copying from"><p class="duh"><span class="ms">logout</span>Copying from</p>
+      <div class="dur"><span class="ms">storefront</span><div><small>Restaurant</small><b>${esc(from.name)}</b></div></div><div class="dur"><span class="ms">category</span><div><small>Category</small><b>${esc(i.cat)}</b></div></div>
+      <div class="dui"><span class="th adth">${i.img?`<img src="${imgSrc(i.img)}" alt="">`:'<span class="ms">restaurant_menu</span>'}</span><div><b>${esc(i.name)}</b><span>${priceTxt(i)}${hasSubs(i)?` · ${plural(i.subs.length,'sub-item')}`:''}</span></div></div>
+      <p class="duk"><span class="ms">lock</span>The original stays as it is</p></section>
+    <span class="dua" aria-hidden="true"><span class="ms">arrow_forward</span></span>
+    <section class="duc to" aria-label="Copying to"><p class="duh"><span class="ms">login</span>Copying to</p>
+      <div class="fld"><label class="lbl12" for="duTo">Restaurant <span class="req">*</span></label><div id="duR"></div><span class="ferr" id="de_pid"></span></div>
+      <div class="fld"><div class="lblrow"><label class="lbl12" for="duCat">Category <span class="req">*</span></label>${d&&d.cats.length?`<button class="linkb" onclick="duNew(${!DU.nc})">${DU.nc?'Choose existing':'Add new'}</button>`:''}</div>
+        ${DU.nc?`<input class="inp" id="duCat" maxlength="40" placeholder="New category name" value="${esc(DU.cat)}" oninput="DU.cat=this.value;duState()">`:`<select class="inp" id="duCat" ${d?'':'disabled'} onchange="duSetCat(this.value)"><option value="">Select category</option>${d?d.cats.map(c=>`<option value="${esc(c)}" ${DU.cat===c?'selected':''}>${esc(c)}${catMeta(DU.pid,c).on?'':' (inactive)'}</option>`).join(''):''}</select>`}<span class="ferr" id="de_cat"></span>${duHint()?`<span class="hint">${duHint()}</span>`:''}</div>
+      <div class="fld"><label class="lbl12" for="duName">Item title for the copy <span class="req">*</span></label><input class="inp" id="duName" maxlength="80" value="${esc(DU.name)}" oninput="DU.name=this.value;DU.typed=true;duState()"><span class="ferr" id="de_name"></span></div></section></div>
+    ${opts?`<div><p class="lblh">Copy these too</p><div class="duos">${opts}</div></div>`:''}
+    <label class="swrow"><span class="tx">Active<small>Customers can see the copy straight away. Turn off to check it first.</small></span><input type="checkbox" class="sw" ${DU.on?'checked':''} onchange="DU.on=this.checked"></label></div>
+  <div class="mdl-f" style="align-items:center"><span class="dusum" id="duSum" aria-live="polite"></span><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="duGo" onclick="duSave()"></button></div>`,'ed');
+  restPicker('#duR',DU.pid,duRest,{id:'duTo',ph:'Select restaurant',count:x=>x===DB[S.pid]?'Copying from here':plural(x.items.length,'item')}); duState(); $('#mdl .mdl-b').scrollTop=top; }
+function duClosed(){ const id=DU.id; DU=null; $(`[data-du="${id}"]`)?.focus({preventScroll:true}); }
+function duSave(){ DU.tried=true; const E=duState(); if(Object.values(E).some(Boolean)){ $('#mdl .bad')?.focus(); return toast('Check the fields marked in red','err'); }
+  const from=S.pid, pid=DU.pid, d=DB[pid], i=item(DU.id), c=duCat(), id=Math.max(0,...d.items.map(x=>x.id))+1, newCat=!d.cats.includes(c), newG=[];
+  const addons=!DU.addons?[]:addonsOf(i).map(g=>{ const full=(cur().addGroups||[]).find(x=>x.gid===g.gid)||g; let t=(d.addGroups=d.addGroups||[]).find(x=>x.name===g.name); if(!t){ t={...clone(full),gid:Math.max(0,...d.addGroups.map(x=>x.gid))+1}; d.addGroups.push(t); newG.push(t); } return {...clone(g),gid:t.gid}; });
+  const x={...clone(i),id,cat:c,name:DU.name.trim(),img:DU.photo?clone(i.img):null,disc:DU.disc?i.disc:0,on:DU.on,addons};
+  if(newCat) d.cats.push(c); d.items.splice(pid===from&&c===i.cat?d.items.indexOf(i)+1:d.items.length,0,x);
+  const kept=saveDB(), undo=()=>{ d.items.splice(d.items.indexOf(x),1); if(newCat&&!d.items.some(y=>y.cat===c)) d.cats.splice(d.cats.indexOf(c),1); d.addGroups=(d.addGroups||[]).filter(g=>!newG.includes(g)); saveDB(); render(); };
+  closeModal(); if(pid===from){ render(); seeItem(id); }
+  if(kept) toast(pid===from?`${esc(x.name)} added to ${esc(c)}`:`${esc(i.name)} copied from ${esc(restOf(from).name)} to <b>${esc(restOf(pid).name)}</b>, ${esc(c)}. <a class="lnk" href="items.html?pid=${pid}" onclick="event.preventDefault();goItem(${pid},${id})">View copy</a>`,'',undo); }
+function goItem(pid,id){ Object.assign(S,{pid,tab:'items',cat:'all',q:'',ph:'any',st:'any',ty:'any',ad:'any',shut:new Set()}); render(); seeItem(id); }
+function seeItem(id){ const r=$(`#list tr[data-id="${id}"]`); if(!r) return; r.scrollIntoView({block:'center'}); r.classList.add('hit'); setTimeout(()=>r.classList.remove('hit'),2500); $('.ib',r.lastElementChild)?.focus({preventScroll:true}); }
+
+/* ---- Upload many: each file is matched to an item by its file name ---- */
+let BK=null, bkN=0;
+function onModalClose(){ if(DU) return duClosed(); if(AD) return adClosed(); if(ED) return edClosed(); if(BK){ BK.forEach(b=>URL.revokeObjectURL(b.url)); BK=null; } }
+function bulkBox(){ BK=[]; modal('','wide'); drawBK(); }
+const toks=s=>s.toLowerCase().replace(/\.[a-z]+$/,'').replace(/&/g,' ').split(/[^a-z0-9]+/).filter(w=>w&&!/^(img|image|photo|pic|dsc|copy|final|new|and)$/.test(w));
+const sim=(a,b)=>{ const n=b.filter(w=>a.includes(w)).length; return n?2*n/(a.length+b.length):0; };
+function matchAll(){ const used=new Set(BK.filter(b=>b.iid).map(b=>b.iid)), c=[]; BK.filter(b=>!b.iid&&!b.seen).forEach(b=>cur().items.forEach(i=>{ const s=sim(toks(b.name),toks(i.name)); if(s>=.66) c.push({b,i,s}); }));
+  c.sort((x,y)=>y.s-x.s).forEach(({b,i})=>{ if(!b.iid&&!used.has(i.id)){ b.iid=i.id; b.auto=true; used.add(i.id); } }); BK.forEach(b=>b.seen=true); }
+async function bkFiles(fs){ const me=BK, bad=[]; for(const f of fs){ const e=badFile(f); if(e){ bad.push(e); continue; } try{ const r=await readImg(f); if(BK!==me){ URL.revokeObjectURL(r.url); return; } BK.push({k:++bkN,name:f.name,...r,iid:0}); }catch(_){ bad.push(`${f.name} couldn't be read as a photo`); } }
+  matchAll(); drawBK(); if(bad.length) toast(bad.length===1?esc(bad[0]):`${bad.length} files were skipped. Use JPG, PNG or WebP up to 10MB.`,'err'); }
+function drawBK(){ const d=cur(), cnt={}; BK.forEach(b=>{ if(b.iid) cnt[b.iid]=(cnt[b.iid]||0)+1; }); const go=BK.filter(b=>b.iid).length, dup=Object.values(cnt).some(n=>n>1), skip=BK.length-go;
+  const stp=b=>!b.iid?'<span class="tag grey">Choose an item</span>':cnt[b.iid]>1?'<span class="tag err">Used twice</span>':item(b.iid).img?'<span class="tag warn">Replaces photo</span>':pst(b)==='low'?'<span class="tag warn">Low quality</span>':`<span class="tag ok">${b.auto?'Matched by name':'Ready'}</span>`;
+  $('#mdl').innerHTML=`<div class="mdl-h"><h3>Upload many photos<div class="sub2" style="font-weight:400;white-space:normal">${esc(restOf(S.pid).name)} · name each file after its item and it's matched for you</div></h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>
+  <div class="mdl-b" style="padding-top:8px"><label class="upz" tabindex="0" ${keyOpen} ${dndAttr('bkAdd')}>${BK.length?'':'<span class="circ"><span class="ms">photo_library</span></span>'}<span class="t1"><b>${BK.length?'Add more photos':'Choose photos'}</b> or drag them here</span><span class="t2">JPG, PNG or WebP · up to 10MB each · for example “chicken-korma.jpg”</span>${fileIn('bkFiles',true)}</label>
+  ${BK.length?`<div class="bkl">${BK.map(b=>`<div class="bkr"><img src="${b.url}" alt=""><div style="min-width:0"><div class="fn" title="${esc(b.name)}">${esc(b.name)}</div><div class="fd">${b.w} × ${b.h} px</div></div>
+    <div class="sl"><select class="inp" aria-label="Item for ${esc(b.name)}" onchange="bkSet(${b.k},+this.value)"><option value="0">Choose an item…</option>${d.cats.map(c=>`<optgroup label="${esc(c)}">${d.items.filter(i=>i.cat===c).map(i=>`<option value="${i.id}" ${b.iid===i.id?'selected':''}>${esc(i.name)}${i.img?' (has a photo)':''}</option>`).join('')}</optgroup>`).join('')}</select></div>
+    <div class="bg">${stp(b)}</div><button class="ib dl x" onclick="bkDel(${b.k})" aria-label="Take ${esc(b.name)} out"><span class="ms">close</span></button></div>`).join('')}</div>`:''}
+  ${dup?'<div class="note"><span class="ms">warning</span><div>Two photos are set for the same item. Each item has one photo, so change or take out one of them.</div></div>':''}</div>
+  <div class="mdl-f" style="align-items:center"><span class="sub2" style="flex:1;white-space:normal">${BK.length?`Photos are cropped to a square from the centre.${skip?` ${plural(skip,'photo')} without an item won't be saved.`:''}`:''}</span><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="bkSave()" ${go&&!dup?'':'disabled'}>Save ${go?plural(go,'photo'):'photos'}</button></div>`; }
+const bkAdd=fs=>bkFiles([...fs]);
+function bkSet(k,v){ const b=BK.find(x=>x.k===k); b.iid=v; b.auto=false; drawBK(); }
+function bkDel(k){ const i=BK.findIndex(x=>x.k===k); URL.revokeObjectURL(BK[i].url); BK.splice(i,1); drawBK(); }
+function bkSave(){ const pid=S.pid, done=BK.filter(b=>b.iid).map(b=>{ const i=item(b.iid), prev=i.img, m=Math.min(b.w,b.h); i.img={src:toJpg(b.im,(b.w-m)/2,(b.h-m)/2,m),w:b.w,h:b.h}; return [i,prev]; });
+  closeModal(); saveDB(); render(); toast(`${plural(done.length,'photo')} saved`,'',()=>{ done.forEach(([i,p])=>i.img=p); saveDB(); if(S.pid===pid) render(); }); }
+
+render();
+{ const f=sessionStorage.getItem('dgItemFlash'); if(f){ sessionStorage.removeItem('dgItemFlash'); toast(esc(f)); } }
+</script>
+</body>
+</html>
