@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tickets.css">
+<style>
+.segtabs{display:flex;border:1px solid var(--border);border-radius:6px;padding:3px;background:#fff;margin:20px 20px 0;overflow-x:auto;scrollbar-width:none}
+.segtabs::-webkit-scrollbar{display:none}
+.segtabs button{flex:1 0 auto;height:44px;border:0;background:none;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-weight:600;color:var(--ink-2);font-size:14px;position:relative;white-space:nowrap}
+.segtabs button+button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--border)}
+.segtabs button .ms{font-size:18px;color:var(--ink-3)}
+.segtabs button .c{font-weight:400}
+.segtabs button:hover:not(.sel){color:var(--orange)}.segtabs button:hover:not(.sel) .ms{color:var(--orange)}
+.segtabs button.sel{background:var(--orange);color:#fff}
+.segtabs button.sel::before,.segtabs button.sel+button::before{display:none}
+.segtabs button.sel .ms{color:#fff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px}
+.cmp div{padding:8px 12px;border-top:1px solid var(--border)}
+.cmp div:nth-child(-n+2){border-top:0;background:var(--head);font-weight:600;color:var(--ink-2)}
+.cmp div:nth-child(odd){border-right:1px solid var(--border);color:var(--ink-3)}
+.notes h5{margin:14px 16px 0;font-size:13px;color:var(--ink)}
+.card h2,.conv h2{font-size:14px;font-weight:600;margin:0;color:var(--ink)}
+.ink{color:var(--ink)}
+/* raise */
+.rg{display:grid;grid-template-columns:minmax(0,760px) minmax(240px,320px);gap:20px;align-items:start}
+.rcard{padding:24px}.rfoot{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.nxt{padding:20px}.nxt ol{list-style:none;counter-reset:n;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:16px}
+.nxt li{counter-increment:n;position:relative;padding-left:36px;color:var(--ink-3);font-size:13px}.nxt li b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.nxt li::before{content:counter(n);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--orange-tint);color:#b35f25;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.okcard{padding:40px 24px;max-width:760px}.okact{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+/* lists */
+.ppl{padding:16px 20px}.ppl>div{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:1px 1px 4px}
+.pp{display:flex;align-items:center;gap:10px;border:1px solid var(--border);border-radius:8px;background:#fff;padding:8px 14px 8px 10px;text-align:left;flex:1 0 auto}
+.pp:hover{border-color:var(--orange-3)}.pp.sel{border-color:var(--orange);background:var(--orange-page);box-shadow:0 0 0 1px var(--orange)}
+.pp b{display:block;font-weight:500;color:var(--ink);white-space:nowrap}.pp small{font-size:12px;color:var(--ink-3)}.pp span:not(.tava){flex:1}.pp strong{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.fsel{width:180px!important;height:38px!important}.tsum{color:var(--ink-3)}
+.tt td{height:68px}.tt .ti{white-space:normal;width:34%;min-width:240px}.tt .ti .sub2{white-space:normal;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.tl{display:flex;align-items:center;gap:8px}.tl b{font-weight:500;color:var(--ink)}.tl .ttag{height:20px;padding:2px 8px}a.oid{text-decoration:none}a.oid:hover{color:var(--orange)}
+.nr{font-size:12px;font-weight:500;color:#b35f25;display:inline-flex;align-items:center;gap:5px}.nr::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.et{color:var(--ink-2);font-weight:500;font-size:15px}
+/* one ticket */
+.tg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.tcol{display:flex;flex-direction:column;gap:20px;min-width:0}
+.okb{border-color:#a9dfb4;background:#f4fdf6}.okb .ms.fill{color:var(--green)}.okb .btn .ms{color:#fff}
+.tmain{padding:20px}.thd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.thd h2{font-size:18px}.pgl{margin:4px 0 20px;white-space:normal;font-size:13px}
+.tact{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}.step.bad .sl{color:var(--red);font-weight:600}
+.conv{padding:20px;display:flex;flex-direction:column;gap:16px}
+.msg{display:flex;gap:12px}.msg>div{flex:1;min-width:0;border:1px solid var(--border);border-radius:8px;padding:10px 14px;background:#fff}.msg.me>div{background:var(--orange-page);border-color:#f6dcc8}
+.msg header{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline}.msg header b{font-weight:600;color:var(--ink)}.msg small{font-size:12px;color:var(--ink-3)}.msg p{margin:4px 0 0;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.att{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.att img{width:96px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--border);display:block}.att .fil{margin:0;background:#fff;max-width:240px}
+.sysl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3);padding-left:44px}.sysl .ms{font-size:16px;flex:none}.sysl span:not(.ms){flex:1}.sysl small{font-size:12px;white-space:nowrap}.sysl.esc{color:#c62a14}
+.rep{border-top:1px solid var(--border);padding-top:16px}.rep .iscs{margin-bottom:10px}.repf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.repf .hint{margin:0}
+.dl{display:flex;flex-direction:column;gap:12px}.kvr{display:grid;grid-template-columns:112px 1fr;gap:8px}.kvr>span{color:var(--ink-3);font-size:13px}.kvr .sug{display:block;width:max-content;margin:3px 0 0}.nosug .kvr .sug{display:none}.kvr>div{color:var(--ink);overflow-wrap:anywhere}.kvr small{display:block;font-size:12px;color:var(--ink-3)}.kvr a{color:inherit}
+.trybtn{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.notes p{margin:0;padding:12px 16px;font-size:13px;color:var(--ink-2)}
+@media (max-width:1240px){.tg{grid-template-columns:minmax(0,1fr) 300px}}
+@media (max-width:1000px){.tg,.rg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.rcard{padding:16px}.segtabs{margin:12px 12px 0}.fsel{flex:1}.tsum{width:100%}.sysl{padding-left:0;align-items:flex-start;flex-wrap:wrap}.sysl small{width:100%;padding-left:24px}.step .st{font-size:10px}.rfoot .btn-primary{flex:1}.msg .tava{display:none}.banner{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" data-nav="orders" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <div data-nav="tickets">
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="tkSub">
+              <a href="#raise" data-v="raise">Raise Ticket</a>
+              <a href="#history" data-v="history">Ticket History <span class="cnt" id="cHist">0</span></a>
+              <a href="#team" data-v="team" id="navTeam">Team Tickets <span class="cnt" id="cTeam">0</span></a>
+            </div>
+          </div>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot">
+      <hr>
+      <div class="items">
+        <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+        <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"></div>
+    </header>
+    <div class="bodyhead"><div class="ttl"><span id="crumbs" style="display:contents"></span><h1 id="pageTitle">Tickets</h1></div><div class="acts" id="headActs"></div></div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>How tickets work</button>
+<div class="notes" id="notes">
+  <h4><span>How tickets work</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <p>Click the name at the top right to see the panel as customer care, Finance or another team.</p>
+  <div class="trybtn"><button class="btn btn-sm btn-sec" onclick="TK.skip()">Move time forward 1 day</button><button class="btn btn-sm btn-sec2" onclick="TK.toggleSug()">Show or hide “Suggestion” labels</button><button class="btn btn-sm btn-sec2" onclick="TK.reset()">Reset sample data</button></div>
+  <h4><span>Suggested, not agreed yet</span></h4>
+  <ol>
+    <li><b>Statuses:</b> New, Accepted, Resolved, and Escalated when nobody replies in 1 day.</li>
+    <li><b>Priority:</b> Normal or Urgent.</li>
+    <li><b>Attachments:</b> up to 3 JPG, PNG or PDF files, 5 MB each.</li>
+    <li><b>Issue list:</b> each issue picks a team, which can be changed.</li>
+    <li><b>Refunds on a ticket:</b> only Finance and the super admin.</li>
+  </ol>
+</div>
+
+<script src="orders-data.js"></script>
+<script src="tickets.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const V={view:'history',id:'',tab:{history:'all',team:'wait'},q:'',team:'',by:'',page:1,draft:{}};
+const PER=10;
+const TITLES={raise:'Raise Ticket',history:'Ticket History',team:'Team Tickets'};
+const {TEAMS,ISSUES,user}=TK;
+const bySm=t=>esc(user(t.by).n);
+
+/* ---------- shell ---------- */
+function route(){ const [v,id='']=(location.hash||'#history').slice(1).split('/'); const was=V.view;
+  V.view=v==='t'?'t':TITLES[v]?v:'history'; if(V.view==='team'&&TK.isSuper()) V.view='history'; V.id=id;
+  if(was!==V.view&&V.view!=='t'&&was!=='t'){ V.q=V.team=V.by=''; V.page=1; } closeModal(); $('#app').classList.remove('nav-open'); render(); window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+function head(){ const t=V.view==='t'?TK.byId(V.id):null, back=TK.isSuper()||(t&&t.by===TK.me.id)?'history':'team';
+  $('#crumbs').innerHTML=`<a class="crumb" href="#history">Tickets</a><span class="ms sm crumb-sep">chevron_right</span>${V.view==='t'?`<a class="crumb" href="#${back}">${TITLES[back]}</a><span class="ms sm crumb-sep">chevron_right</span>`:''}`;
+  const ti=V.view==='t'?V.id:TITLES[V.view]; $('#pageTitle').textContent=ti; document.title=ti+' · DeliveryGuru Admin';
+  $('#headActs').innerHTML=V.view==='raise'?'':`<a class="btn btn-primary" href="#raise"><span class="ms">add</span>Raise ticket</a>`;
+  $$('#tkSub a').forEach(a=>a.classList.toggle('sel',a.dataset.v===(V.view==='t'?back:V.view)));
+  $('#navTeam').classList.toggle('hide',TK.isSuper());
+  const badge=(id,n,t)=>{ const e=$(id); e.textContent=n; e.title=t; e.classList.toggle('hide',!n); };
+  badge('#cHist',TK.isSuper()?TK.all().filter(x=>x.st==='escalated').length:TK.raised().filter(TK.unread).length,TK.isSuper()?'Escalated tickets':'New updates'); badge('#cTeam',TK.teamList().filter(TK.waiting).length,'Waiting for a reply'); }
+function render(){ head(); ({raise:pgRaise,history:pgList,team:pgList,t:pgTicket})[V.view](); }
+
+/* ---------- 1. Raise Ticket ---------- */
+function pgRaise(){ $('#content').innerHTML=`<div class="rg"><section class="card rcard"><div id="tkBox"></div><div class="rfoot"><button class="btn btn-sec2" onclick="TK.clear();pgRaise()">Clear</button><button class="btn btn-primary" onclick="raiseIt()"><span class="ms">send</span>Raise ticket</button></div></section>
+  <aside class="card nxt"><h2>What happens next</h2><ol><li><b>The team is notified</b>by email as soon as you raise the ticket.</li><li><b>They reply within 1 day</b>You see the reply in Ticket History.</li><li><b>No reply in 1 day?</b>The ticket goes to the super admin automatically.</li></ol></aside></div>`; TK.form($('#tkBox')); }
+function raiseIt(){ const t=TK.submit(); if(!t) return; head();
+  $('#content').innerHTML=`<section class="card okcard">${TK.sent(t)}<div class="okact"><a class="btn btn-sec2" href="#t/${t.id}">View ticket</a><button class="btn btn-primary" onclick="pgRaise()">Raise another ticket</button></div></section>`; $('#tkOk').focus(); }
+
+/* ---------- 3 + 4. Ticket History and Team Tickets ---------- */
+const HT=[['all','All',null,()=>true],['new','New','mark_email_unread',t=>t.st==='new'],['escalated','Escalated','warning',t=>t.st==='escalated'],['accepted','Accepted','handyman',t=>t.st==='accepted'],['resolved','Resolved','task_alt',t=>t.st==='resolved']];
+const TT=[['wait','Needs a reply','mark_email_unread',TK.waiting],HT[3],HT[4],HT[0]];
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+function base(){ const team=V.view==='team', q=V.q.trim().toLowerCase().replace(/\s/g,'');
+  return (team?TK.teamList():TK.raised()).filter(t=>(!V.by||t.by===V.by)&&(!V.team||t.team===V.team)&&(!q||[t.id,t.text,ISSUES[t.issue].l,user(t.by).n,t.order?[t.order.id,t.order.name,t.order.partner].join(' '):''].join(' ').toLowerCase().replace(/\s/g,'').includes(q))); }
+function people(){ const all=TK.all(), c={}; all.forEach(t=>c[t.by]=(c[t.by]||0)+1); const L=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  return `<section class="card ppl"><h2>Tickets raised by</h2><div>${L.map(([id,n])=>`<button class="pp ${V.by===id?'sel':''}" aria-pressed="${V.by===id}" onclick="V.by=V.by==='${id}'?'':'${id}';V.page=1;render()">${TK.ava(user(id))}<span><b>${esc(user(id).n)}</b><small>${user(id).title}</small></span><strong>${n}</strong></button>`).join('')}</div></section>`; }
+function pgList(){ const team=V.view==='team', sup=TK.isSuper(), mine=team?TK.teamList():TK.raised(), tabs=team?TT:HT;
+  if(!mine.length){ $('#content').innerHTML=`<section class="card empty"><div class="circ"><span class="ms">${team?'inbox':'confirmation_number'}</span></div><p class="et">${team?`No tickets for ${TEAMS[TK.me.team].n} yet`:'You have not raised any tickets yet'}</p><p>${team?'When someone raises a ticket for your team, it shows here and you get an email.':'Raise a ticket when a customer or restaurant has a problem another team needs to fix.'}</p>${team?'':'<a class="btn btn-primary" href="#raise"><span class="ms">add</span>Raise ticket</a>'}</section>`; return; }
+  const b=base(), k=V.tab[V.view], L=b.filter(tabs.find(x=>x[0]===k)[3]), pages=Math.max(1,Math.ceil(L.length/PER)); if(V.page>pages) V.page=pages; const rows=L.slice((V.page-1)*PER,V.page*PER);
+  const orders=new Set(mine.filter(t=>t.order).map(t=>t.order.id)).size, any=V.q||V.team||V.by;
+  $('#content').innerHTML=`${sup?people():''}<section class="card">
+    <div class="segtabs" role="tablist" aria-label="Ticket status">${tabs.map(([key,l,ic,fn])=>`<button role="tab" aria-selected="${k===key}" class="${k===key?'sel':''}" onclick="V.tab[V.view]='${key}';V.page=1;render()">${ic?`<span class="ms">${ic}</span>`:''}${l} <span class="c">(${b.filter(fn).length})</span></button>`).join('')}</div>
+    <div class="toolbar"><label class="search"><span class="ms">search</span><input id="q" placeholder="Ticket, order number or customer" value="${esc(V.q)}" oninput="V.q=this.value;V.page=1;keep()"></label>
+      ${team?'':`<select class="inp fsel" aria-label="Team" onchange="V.team=this.value;V.page=1;render()"><option value="">All teams</option>${Object.entries(TEAMS).map(([id,x])=>`<option value="${id}" ${V.team===id?'selected':''}>${x.n}</option>`).join('')}</select>`}
+      ${any?'<button class="clear-all" onclick="V.q=V.team=V.by=\'\';V.page=1;render()">Clear all</button>':''}<span class="grow"></span>
+      <span class="tsum">${team?`${plural(mine.length,'ticket')} sent to ${TEAMS[TK.me.team].n}`:sup?`${plural(mine.length,'ticket')} raised for ${plural(orders,'order')}`:`You raised ${plural(mine.length,'ticket')} for ${plural(orders,'order')}`}</span></div>
+    ${rows.length?`<div class="tblwrap"><table class="t tt"><thead><tr><th>Ticket</th><th>Issue</th><th>Order</th>${team||sup?'<th>Raised by</th>':''}${team?'':'<th>Sent to</th>'}<th>Status and progress</th></tr></thead><tbody>${rows.map(t=>tr(t,team,sup)).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">Page ${V.page} of ${pages} <span>(${L.length} Records)</span></div><span class="grow"></span><div class="pages"><button class="pg nav" ${V.page<2?'disabled':''} onclick="V.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${Array.from({length:pages},(_,i)=>`<button class="pg ${i+1===V.page?'sel':''}" onclick="V.page=${i+1};render()">${i+1}</button>`).join('')}<button class="pg nav" ${V.page>=pages?'disabled':''} onclick="V.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">${team&&k==='wait'&&!any?'done_all':'manage_search'}</span></div><p class="et">${team&&k==='wait'&&!any?'No tickets are waiting for a reply':any?'No tickets match':'No tickets here'}</p><p>${any?'Try another tab or clear the filters.':team&&k==='wait'?'Accepted and resolved tickets are in the other tabs.':'Tickets move between the tabs as the team works on them.'}</p></div>`}</section>`;
+  const s=$('.segtabs'), on=$('.segtabs .sel'); if(s.scrollWidth>s.clientWidth) s.scrollLeft=on.offsetLeft-(s.clientWidth-on.offsetWidth)/2; }
+function tr(t,team,sup){ const un=TK.unread(t);
+  return `<tr class="${t.st==='escalated'?'late':''}" onclick="location.hash='#t/${t.id}'"><td><a class="oid" href="#t/${t.id}" onclick="event.stopPropagation()">${t.id}</a><div class="sub2">${TK.ago(t.at)}</div></td>
+    <td class="ti"><div class="tl"><b>${ISSUES[t.issue].l}</b>${t.pri==='urgent'?'<span class="ttag red">Urgent</span>':''}</div><div class="sub2">${esc(t.text)}</div></td>
+    <td>${t.order?`<div class="ink">${t.order.id}</div><div class="sub2">${esc(t.order.name)}</div>`:'<span class="sub2">Not about an order</span>'}</td>
+    ${team||sup?`<td><div class="ink">${bySm(t)}</div><div class="sub2">${user(t.by).title}</div></td>`:''}${team?'':`<td><div class="ink">${TEAMS[t.team].n}</div><div class="sub2">${esc(TK.toName(t))}</div></td>`}
+    <td><div class="tl">${TK.tag(t)}${un?'<span class="nr">New update</span>':''}</div><div class="sub2">${TK.progress(t)}</div></td></tr>`; }
+function keep(){ const p=$('#q').selectionStart; pgList(); const q=$('#q'); q.focus(); q.setSelectionRange(p,p); }
+
+/* ---------- One ticket: what the team works in, and what the person who raised it follows ---------- */
+const isBug=t=>t.issue==='tech'||t.team==='tech';
+const quicks=t=>['We will fix it.',...(isBug(t)?['Not a bug. ']:[]),'Please send more details: ',...(t.order&&!isBug(t)?['We have called the restaurant.']:[])];
+function pgTicket(){ const t=TK.byId(V.id);
+  if(!t||!TK.canSee(t)){ $('#content').innerHTML=`<section class="card empty"><div class="circ"><span class="ms">lock</span></div><p class="et">${t?'You cannot open this ticket':'Ticket not found'}</p><p>${t?'You can open tickets you raised and tickets sent to your team.':'Check the ticket number.'}</p><a class="btn btn-sec" href="#history">Go to Ticket History</a></section>`; return; }
+  const un=TK.unread(t); TK.see(t); if(un) head();
+  const act=TK.canAct(t), mine=t.by===TK.me.id, o=t.order, open=t.st!=='resolved', rf=TK.canRefund(t);
+  const acts=[]; if(act&&TK.waiting(t)) acts.push(`<button class="btn btn-primary" onclick="doAccept()"><span class="ms">check</span>Accept ticket</button>`);
+  if(act&&open) acts.push(`<button class="btn ${TK.waiting(t)?'btn-sec2':'btn-primary'}" onclick="mdResolve()"><span class="ms">task_alt</span>Resolve</button>`);
+  if(rf&&open&&!isBug(t)) acts.push(`<button class="btn btn-sec2" onclick="mdResolve('refund')"><span class="ms">undo</span>Refund customer</button>`);
+  if(act&&open) acts.push(`<button class="btn btn-sec2" onclick="mdMove()"><span class="ms">forward</span>Send to someone else</button>`);
+  if(mine&&!act&&open) acts.push(`<button class="btn btn-sec2" onclick="mdClose()"><span class="ms">close</span>Close ticket</button>`);
+  if(!open&&(mine||act)) acts.push(`<button class="btn btn-sec2" onclick="TK.reopen(cur());done('Ticket reopened')"><span class="ms">replay</span>Reopen</button>`);
+  const esc1=t.log.find(l=>l.esc), acc=[...t.log].reverse().find(l=>/accepted the ticket$/.test(l.txt)&&l.k==='sys'), res=[...t.log].reverse().find(l=>/^(Resolved|Closed) by/.test(l.txt));
+  const steps=[['Raised',t.at,'done']]; if(t.st==='escalated') steps.push(['Escalated',esc1.t,'bad']); steps.push(['Accepted',t.who||!open?(acc&&acc.t):0,!open?'done':t.st==='accepted'?'cur':''],['Resolved',!open&&res?res.t:0,!open?'done':'']);
+  const ban=t.st==='escalated'?`<div class="banner"><span class="ms fill">warning</span><div class="grow"><b>${TEAMS[t.team].n} did not reply within 1 day.</b> ${TK.isSuper()?'It has been escalated to you. Accept it, reply, or send it to someone else.':act?'It is now with the super admin too. You can still accept it or reply.':'It has been escalated to the super admin.'}</div></div>`
+    :TK.canSend(t)?`<div class="banner okb"><span class="ms fill">check_circle</span><div class="grow"><b>${money(t.refund)} has been refunded.</b> Tell ${TK.first(o.name)} it arrives in ${TK.REFUND_DAYS}.</div><button class="btn btn-sm btn-primary" onclick="mdEmail()"><span class="ms">mail</span>Email customer</button></div>`:'';
+  $('#content').innerHTML=`${ban}<div class="tg"><div class="tcol">
+    <section class="card tmain"><div class="thd"><h2>${ISSUES[t.issue].l}</h2>${TK.tag(t).replace('class="tag','class="tag lg')}${t.pri==='urgent'?'<span class="ttag red">Urgent</span>':''}</div><div class="sub2 pgl">${TK.progress(t)}</div>
+      <div class="stepper">${steps.map(([l,at,c])=>`<div class="step ${c}"><span class="ind"></span><span class="sl">${l}</span><span class="st">${at?when(at):'—'}</span></div>`).join('')}</div>${acts.length?`<div class="tact">${acts.join('')}</div>`:''}</section>
+    <section class="card conv"><h2>Conversation</h2>${msg(t.by,t.at,t.text,t.files)}${[...t.log].sort((a,b)=>a.t-b.t).map(l=>l.k==='msg'?msg(l.by,l.t,l.txt):`<div class="sysl ${l.esc?'esc':''}"><span class="ms">${l.esc?'warning':'info'}</span><span>${esc(l.txt)}</span><small>${when(l.t)}</small></div>`).join('')}
+      ${open?`<div class="rep"><label class="fl" for="rp">Reply</label>${act?`<div class="iscs">${quicks(t).map((x,i)=>`<button class="isc" onclick="quick(${i})">${x.trim().replace(/[.:]$/,'')}</button>`).join('')}</div>`:''}<textarea class="inp" id="rp" maxlength="1000" placeholder="${act?`${first(t.by)} sees your reply here and gets an email`:`Add more details for ${TEAMS[t.team].n}`}" oninput="V.draft['${t.id}']=this.value;this.nextElementSibling.classList.remove('show')">${esc(V.draft[t.id]||'')}</textarea><div class="err-t">Write a reply first.</div>
+        <div class="repf"><span class="hint">${act&&!mine&&TK.waiting(t)?'Replying also accepts the ticket.':''}</span><button class="btn btn-primary" onclick="doReply()"><span class="ms">send</span>Send reply</button></div></div>`:''}</section></div>
+    <aside class="tcol"><section class="sec"><div class="sec-h"><span class="ms">confirmation_number</span>Ticket details</div><div class="sec-b dl">
+        ${kv('Raised by',`${bySm(t)}<small>${user(t.by).title}</small>`)}${kv('Sent to',`${TEAMS[t.team].n}<small>${esc(TK.toName(t))}</small>`)}${t.who?kv('Accepted by',esc(user(t.who).n)):''}${kv('Raised',when(t.at))}${TK.waiting(t)?kv('Reply due by',`<span class="${t.st==='escalated'?'pg-bad':''}">${when(t.due)}</span>`):''}${kv('Priority '+TK.SUG,t.pri==='urgent'?'Urgent':'Normal')}${t.outcome?kv('Result',esc(t.outcome)):''}</div></section>
+      ${o?`<section class="sec"><div class="sec-h"><span class="ms">receipt_long</span>Order ${o.id}<span class="grow"></span>${TK.me.role!=='dept'?`<a class="btn btn-sm btn-sec" href="index.html#all/${o.id}">Open order</a>`:''}</div><div class="sec-b dl">
+        ${kv('Customer',`${esc(o.name)}<small><a href="tel:${o.phone}">${o.phone}</a></small><small>${esc(o.email)}</small>`)}${kv('Restaurant',`${esc(o.partner)}<small><a href="tel:${o.pph.replace(/\s/g,'')}">${o.pph}</a></small>`)}${kv('Placed',when(o.placed))}${kv('Items',o.items.map(i=>`${i[0]}× ${esc(i[1])}`).join('<br>'))}${kv('Total',`${money(o.total)}<small>${o.pay==='card'?'Paid by card':o.paid?'Cash, paid':'Cash, not paid yet'}${o.refunded?` · ${money(o.refunded)} refunded`:''}</small>`)}</div></section>`:''}</aside></div>`; }
+const when=TK.when, first=id=>TK.first(user(id).n), cur=()=>TK.byId(V.id);
+const kv=(k,v)=>`<div class="kvr"><span>${k}</span><div>${v}</div></div>`;
+const msg=(by,at,txt,files=[])=>{ const u=user(by); return `<article class="msg ${by===TK.me.id?'me':''}">${TK.ava(u)}<div><header><b>${esc(u.n)}</b><small>${u.title} · ${when(at)}</small></header><p>${esc(txt)}</p>${files.length?`<div class="att">${files.map(f=>f.src?`<a href="${f.src}" download="${esc(f.n)}" title="${esc(f.n)}"><img src="${f.src}" alt="${esc(f.n)}"></a>`:`<span class="fil"><span class="ms">description</span><span>${esc(f.n)}</span></span>`).join('')}</div>`:''}</div></article>`; };
+function done(m){ closeModal(); render(); toast(m); }
+function doAccept(){ TK.accept(cur()); done(`Ticket accepted. ${first(cur().by)} has been notified`); }
+function quick(i){ const r=$('#rp'); r.value=quicks(cur())[i]; V.draft[V.id]=r.value; r.focus(); r.setSelectionRange(r.value.length,r.value.length); }
+function doReply(){ const r=$('#rp'); if(!r.value.trim()){ r.nextElementSibling.classList.add('show'); r.focus(); return; } const t=cur(); TK.reply(t,r.value); delete V.draft[V.id]; done(t.by===TK.me.id?'Reply sent':`Reply sent. ${first(t.by)} has been notified`); }
+const mh=t=>`<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>`;
+const mf=(l,fn)=>`<div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="mGo" onclick="${fn}">${l}</button></div>`;
+/* resolve: say what the result was; Finance and the super admin can refund here */
+function mdResolve(k='fixed'){ const t=cur(), o=t.order, rf=TK.canRefund(t), opts=[['fixed','Fixed'],...(isBug(t)?[['notbug','Not a bug']]:[]),...(rf?[['refund','Refund the customer']]:[]),['none','No action needed']];
+  modal(`${mh('Resolve '+t.id)}<div class="mdl-b"><div class="radios" role="radiogroup" aria-label="Result">${opts.map(([v,l])=>`<label class="rad"><input type="radio" name="rs" value="${v}" ${v===k?'checked':''} onchange="rsMode()">${l}</label>`).join('')}</div>
+    ${rf?`<div id="rsR"><label class="fl" for="rsA">Amount to refund (£)</label><input class="inp" id="rsA" type="number" step="0.01" min="0.01" max="${TK.left(o)}" value="${TK.left(o).toFixed(2)}" oninput="rsMode()"><div class="err-t" id="rsE">Enter an amount between £0.01 and ${money(TK.left(o))}.</div><div class="hint">Goes back to ${TK.first(o.name)}'s card in ${TK.REFUND_DAYS}.</div></div>`:''}
+    <div><label class="fl" for="rsT">Reply to ${first(t.by)} <i>optional</i></label><textarea class="inp" id="rsT" maxlength="1000">${esc(V.draft[t.id]||'')}</textarea></div></div>${mf('Resolve ticket','doResolve()')}`); rsMode(); }
+const rsv=()=>$('input[name=rs]:checked').value, amt=()=>+(+$('#rsA').value).toFixed(2), amtOk=()=>amt()>0&&amt()<=TK.left(cur().order);
+function rsMode(){ const r=rsv()==='refund', b=$('#rsR'); if(b) b.classList.toggle('hide',!r); $('#mGo').textContent=r?(amtOk()?`Refund ${money(amt())} and resolve`:'Refund and resolve'):'Resolve ticket'; if(r&&amtOk()) $('#rsE').classList.remove('show'); }
+function doResolve(){ const v=rsv(), t=cur(), r=v==='refund'; if(r&&!amtOk()){ $('#rsE').classList.add('show'); $('#rsA').focus(); return; }
+  const a=r?amt():0; TK.resolve(t,{fixed:'Fixed',notbug:'Not a bug',none:'No action needed',refund:'Refunded '+money(a)}[v],$('#rsT').value,a); delete V.draft[V.id]; done(`Ticket resolved. ${first(t.by)} has been notified`); }
+function mdMove(){ const t=cur(); modal(`${mh('Send '+t.id+' to someone else')}<div class="mdl-b"><div><label class="fl" for="mvT">Team</label><select class="inp" id="mvT" onchange="mvP()">${Object.entries(TEAMS).map(([k,x])=>`<option value="${k}" ${k===t.team?'selected':''}>${x.n}</option>`).join('')}</select></div><div><label class="fl" for="mvP">Person</label><select class="inp" id="mvP"></select></div><div class="hint" style="margin:0">They get an email, and the 1 day to reply starts again.</div></div>${mf('Send ticket','doMove()')}`); mvP(); }
+function mvP(){ const k=$('#mvT').value; $('#mvP').innerHTML=`<option value="">Anyone in ${TEAMS[k].n}</option>`+TK.inTeamNow(k).filter(u=>u.id!==TK.me.id).map(u=>`<option value="${u.id}">${esc(u.n)}</option>`).join(''); }
+function doMove(){ const t=cur(), k=$('#mvT').value; TK.move(t,k,$('#mvP').value); const m=`Ticket sent to ${TEAMS[k].n}`; if(!TK.canSee(t)){ closeModal(); location.hash='#team'; toast(m); } else done(m); }
+function mdClose(){ modal(`${mh('Close '+cur().id+'?')}<div class="mdl-b">Close it if the problem is already solved. ${TEAMS[cur().team].n} stops working on it. You can reopen it later.</div>${mf('Close ticket',"TK.resolve(cur(),'No longer needed','',0);done('Ticket closed')")}`); }
+function mdEmail(){ const t=cur(), o=t.order; modal(`${mh('Email customer')}<div class="mdl-b"><div><label class="fl" for="emT">To</label><input class="inp" id="emT" value="${esc(o.email)}" readonly></div><div><label class="fl" for="emS">Subject</label><input class="inp" id="emS" value="Your refund for order ${o.id}"></div><div><label class="fl" for="emB">Message</label><textarea class="inp" id="emB" style="min-height:216px">Hi ${TK.first(o.name)},
+
+We have refunded ${money(t.refund)} for your order ${o.id} from ${esc(o.partner)}. It will reach your card in ${TK.REFUND_DAYS}.
+
+Sorry for the trouble.
+
+DeliveryGuru Customer Care</textarea></div></div>${mf('Send email',"TK.emailed(cur());done('Email sent to '+TK.first(cur().order.name))")}`); $('#emB').focus(); }
+
+/* ---------- helpers ---------- */
+let back=null;
+function modal(h){ back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); setTimeout(()=>{ const f=$('#mdl input:checked, #mdl select, #mdl textarea, #mdl .btn-primary'); f&&f.focus(); },30); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); if(back&&back.isConnected) back.focus(); }
+function closeMenus(){}
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+function toast(m){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${m}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=e=>{ const b=e.currentTarget, o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#tkSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
+TK.shell(); route();
+setInterval(()=>{ const hit=TK.tick(); if(V.view==='raise'||$('#modal').classList.contains('show')||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return hit&&head(); render(); },30000);
+</script>
+</body>
+</html>
