@@ -52,6 +52,10 @@ const newId = () => { let id; do { id = String(10000000 + Math.floor(rnd()*89999
 
 /* the long reference the live admin shows on rejected / refunded orders, e.g. GR202609160813022236 */
 function refOf(p,t){ const w=p.n.split(' '), d=new Date(t); return (w.length>1?w.map(x=>x[0]).join('').slice(0,3):p.n.slice(0,3)).toUpperCase()+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+(2231+PARTNERS.indexOf(p)); }
+/* Delivery orders only: the delivery person picks the food up, then sets off. The order stays "Ready to Deliver" until it arrives. */
+function pickUp(o, picked, onway){
+  if(picked){ o.stageAt.picked=picked; o.log.push({t:picked,txt:'Order picked up from <b>'+esc(o.partner.n)+'</b>'}); }
+  if(onway){ o.stageAt.onway=onway; o.log.push({t:onway,txt:'Delivery person on the way to <b>'+esc(o.customer.name)+'</b>'}); } }
 function makeOrder(status, ageMin, opts={}){
   const p = opts.partner || pick(PARTNERS);
   const type = opts.type || (rnd()<.55?'delivery':'collection');
@@ -82,7 +86,8 @@ function makeOrder(status, ageMin, opts={}){
   if(pay==='card') L(placed+20000,'Card payment of <b>'+money(total)+'</b> confirmed',true);
   const t = m => Math.min(NOW, placed + m*60000);
   if(['kitchen','ready','completed','refunded'].includes(status)){ o.stageAt.kitchen=t(2+Math.floor(rnd()*3)); L(o.stageAt.kitchen,'Accepted by <b>'+p.n+'</b> — order in kitchen'); }
-  if(['ready','completed','refunded'].includes(status)){ o.stageAt.ready=t(lead-8-Math.floor(rnd()*6)); L(o.stageAt.ready,'Marked <b>ready to deliver</b>'); }
+  if(['ready','completed','refunded'].includes(status)){ o.stageAt.ready=t(lead-8-Math.floor(rnd()*6)); L(o.stageAt.ready,'Marked <b>ready to '+(type==='delivery'?'deliver':'collect')+'</b>'); }
+  if(type==='delivery'&&['completed','refunded'].includes(status)) pickUp(o, Math.min(NOW,o.stageAt.ready+120000), Math.min(NOW,o.stageAt.ready+180000));
   if(['completed','refunded'].includes(status)){ o.stageAt.completed=t(lead-2+Math.floor(rnd()*8)); L(o.stageAt.completed, type==='delivery'?'Delivered to customer':'Collected by customer'); if(pay==='cash') L(o.stageAt.completed+5000,'Cash payment of <b>'+money(total)+'</b> recorded',true); }
   if(status==='refunded'){ o.paid=true; o.refunded=total; o.reason=opts.reason??pick(REFUND_REASONS.slice(1)); o.stageAt.refunded=t(opts.refundAfter||lead+30); L(o.stageAt.refunded,'Full refund of <b>'+money(total)+'</b> issued'+(o.reason?' — '+o.reason:'')); }
   if(status==='rejected'){ o.reason=opts.reason||pick(REJECT_REASONS.slice(0,4)); o.stageAt.rejected=t(3); L(o.stageAt.rejected,'Rejected by <b>'+p.n+'</b> — '+o.reason); if(pay==='card'){ o.refunded=total; L(o.stageAt.rejected+30000,'Card payment of <b>'+money(total)+'</b> refunded automatically',true);} }
@@ -120,4 +125,6 @@ if(BUSY){ const R=(a,b)=>a+Math.floor(rnd()*(b-a+1)), span=Math.max(60,Math.floo
   for(let k=0;k<62;k++) ORDERS.push(makeOrder('kitchen',R(4,30),{dueIn:k<7?-R(1,14):R(2,42)}));
   for(let k=0;k<34;k++) ORDERS.push(makeOrder('ready',R(20,45),{dueIn:k<5?-R(1,11):R(1,24)}));
   for(let k=0;k<395;k++) ORDERS.push(makeOrder(k%31===30?'rejected':k%53===52?'refunded':'completed',62+R(0,span))); }
+// show each point of a delivery: on the way, picked up, still waiting at the restaurant
+ORDERS.filter(o=>o.status==='ready'&&o.type==='delivery').forEach((o,i)=>{ const r=o.stageAt.ready, at=f=>r+(NOW-r)*f; if(i%3===0) pickUp(o,at(.4),at(.6)); else if(i%3===1) pickUp(o,at(.8)); });
 ORDERS.sort((a,b)=>b.placed-a.placed);

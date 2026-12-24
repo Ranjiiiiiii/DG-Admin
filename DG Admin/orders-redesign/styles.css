@@ -264,6 +264,7 @@ tr:hover .oid .cp{opacity:1}
 .dr-top{display:flex;align-items:center;gap:10px}
 .dr-top h2{font-size:18px;font-weight:600;margin:0;display:flex;align-items:center;gap:6px}
 .dr-top .grow{flex:1}
+@media (max-width:720px){.dr-top{flex-wrap:wrap}.dr-top h2{white-space:nowrap}.dr-top .tag,.dr-top .ttag{order:2}}
 .dr-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-3)}
 .dr-meta span{display:inline-flex;align-items:center;gap:4px}
 .dr-meta .ms{font-size:16px}
@@ -274,6 +275,19 @@ tr:hover .oid .cp{opacity:1}
 .sec-h .ms{font-size:20px;color:var(--ink-3)}
 .sec-h .grow{flex:1}
 .sec-b{padding:16px}
+/* Accordion section: the whole header opens and closes it */
+.acch{position:relative}
+.accb{flex:1;align-self:stretch;margin:-12px 0;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.accb::after{content:"";position:absolute;inset:0;border-radius:8px}
+.accb:focus-visible{outline:0}.accb:focus-visible::after{outline:2px solid var(--blue);outline-offset:2px}
+.acch:hover .accv{color:var(--orange)}
+.acch>.btn{position:relative;z-index:1}
+.accv{transition:transform .18s ease}
+.accb[aria-expanded="true"]~.accv{transform:rotate(180deg)}
+.acch:has(.accb[aria-expanded="false"]){border-radius:8px}
+.sec-b[hidden]{display:none!important}
+.notesec{display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){.accv{transition:none}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .kv{display:flex;flex-direction:column;gap:4px}
 .kv .k{font-size:12px;color:var(--ink-3)}

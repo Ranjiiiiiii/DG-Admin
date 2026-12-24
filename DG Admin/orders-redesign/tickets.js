@@ -204,14 +204,16 @@ const sent=t=>`<div class="tkok"><span class="ms fill">check_circle</span><h2 ta
 const chip=(id,k)=>`<button class="isc" onclick="TK.open('${id}','${k}')"><span class="ms">${ISSUES[k].ic}</span>${ISSUES[k].l}</button>`;
 const row=t=>`<a class="tkr" href="tickets.html#t/${t.id}"><span class="grow"><b>${ISSUES[t.issue].l}</b><small>${t.id} · ${TEAMS[t.team].n} · ${progress(t)}</small></span>${t.pri==='urgent'?'<span class="ttag red">Urgent</span>':''}${tag(t)}<span class="ms sm">chevron_right</span></a>`;
 function orderSec(o){ const L=forOrder(o.id), wait=late(o)&&(o.status==='new'||o.status==='preorder');
-  return `<section class="sec" id="tkSec"><div class="sec-h"><span class="ms">confirmation_number</span>Tickets${L.length?` <span class="tag grey plain">${L.length}</span>`:''}<span class="grow"></span><button class="btn btn-sm btn-sec" onclick="TK.open('${o.id}')"><span class="ms">add</span>Raise ticket</button></div><div class="sec-b tksec">
+  /* opens by itself only when there is something to see: an open ticket, or a restaurant that has not answered */
+  const on=ACC.tk??(wait||L.some(t=>t.st!=='resolved'));
+  return `<section class="sec" id="tkSec"><div class="sec-h acch">${accBtn('tk','confirmation_number',`Tickets${L.length?` <span class="tag grey plain">${L.length}</span>`:''}`,on)}<button class="btn btn-sm btn-sec" onclick="TK.open('${o.id}')"><span class="ms">add</span>Raise ticket</button><span class="ms accv">expand_more</span></div><div class="sec-b tksec" id="acc-tk" ${on?'':'hidden'}>
     ${wait?`<div class="note"><span class="ms">call</span><div><b>The restaurant has not accepted this order.</b> Call ${esc(o.partner.n)} on <a href="tel:${o.partner.ph.replace(/\s/g,'')}">${o.partner.ph}</a>, or raise a ticket.</div></div>`:''}
     ${L.length?`<div class="tkl">${L.map(row).join('')}</div>`:''}
     <div><span class="fl">${L.length?'Another issue with this order?':'What issue is the customer facing?'}</span><div class="iscs">${Object.keys(ISSUES).map(k=>chip(o.id,k)).join('')}</div></div></div></section>`; }
 function open(id,issue){ const o=ORDERS.find(x=>x.id===id); closeMenus();
   modal(`<div class="mdl-h"><h3>Raise ticket</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b" id="tkBox"></div>
     <div class="mdl-f"><button class="btn btn-sec2" onclick="TK.cancel()">Cancel</button><button class="btn btn-primary" onclick="TK.send('${id}')"><span class="ms">send</span>Raise ticket</button></div>`); $('#mdl').classList.add('tkm'); form($('#tkBox'),{order:o,issue}); }
-function send(id){ const t=submit(); if(!t) return; render(); if(S.open) drawer();
+function send(id){ const t=submit(); if(!t) return; ACC.tk=undefined; render(); if(S.open) drawer();
   $('#mdl').innerHTML=`<div class="mdl-b" style="padding-top:28px">${sent(t)}</div><div class="mdl-f"><a class="btn btn-sec2" href="tickets.html#t/${t.id}">View ticket</a><button class="btn btn-primary" onclick="closeModal()">Back to order</button></div>`; $('#tkOk').focus(); }
 const cancel=()=>{ clear(); closeModal(); };
 const orderLog=o=>forOrder(o.id).map(t=>({t:t.at,txt:`Ticket <b>${t.id}</b> raised by ${esc(user(t.by).n)}: ${ISSUES[t.issue].l}`}));

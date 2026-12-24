@@ -887,24 +887,31 @@ function tbDoEdit(id){ const b=tbGet(id), n=tbDraft(id); $('#er_time').textConte
 function openOrder(id){ closeMenus(); S.open=id; drawer(); $('#drawer').classList.add('show'); $('#scrim').classList.add('show'); setTimeout(()=>$('#drClose')&&$('#drClose').focus(),50); }
 function closeOrder(){ S.open=null; $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
 $('#scrim').onclick = closeOrder;
+/* Accordion sections at the end of the panel. A choice lasts while the same order is open; the next order starts fresh. */
+const ACC={id:null,tk:undefined,note:false};
+const accBtn=(k,ic,html,on)=>`<button class="accb" type="button" aria-expanded="${on}" aria-controls="acc-${k}" onclick="togAcc('${k}',this)"><span class="ms">${ic}</span>${html}</button>`;
+function togAcc(k,b){ const on=b.getAttribute('aria-expanded')!=='true', p=$('#acc-'+k); ACC[k]=on; b.setAttribute('aria-expanded',on); p.hidden=!on;
+  if(on) p.closest('.sec').scrollIntoView({block:'nearest',behavior:'smooth'}); }
 function drawer(){
   const o = ORDERS.find(x=>x.id===S.open); if(!o) return;
+  if(ACC.id!==o.id) Object.assign(ACC,{id:o.id,tk:undefined,note:false});
   const st = STAGES[o.status];
-  const flow = (o.status==='preorder' || o.log[0].txt.startsWith('Pre-order')) ? ['preorder','kitchen','ready','completed'] : ['new','kitchen','ready','completed'];
-  const flowLbl = {preorder:'Pre-order placed',new:'Placed',kitchen:'In Kitchen',ready:'Ready to Deliver',completed:o.type==='delivery'?'Delivered':'Collected'};
+  const dlv = o.type==='delivery', readyL = dlv?'Ready to Deliver':'Ready to Collect';
+  const flow = [(o.status==='preorder' || o.log[0].txt.startsWith('Pre-order'))?'preorder':'new','kitchen',...(dlv?['picked','onway']:['ready']),'completed'];
+  const flowLbl = {preorder:'Pre-order placed',new:'Placed',kitchen:'In Kitchen',ready:readyL,picked:'Order Picked',onway:'Delivery person on the way',completed:dlv?'Delivered':'Collected'};
   const at = {preorder:o.placed,new:o.placed,...o.stageAt};
   const ended = ['rejected','refunded'].includes(o.status);
-  const curIdx = flow.indexOf(o.status);
+  const curIdx = flow.indexOf(dlv&&o.status==='ready' ? (o.stageAt.onway?'onway':'picked') : o.status);
   const stepper = o.status==='rejected'
     ? `<div class="stepper">${[['Placed',o.placed,'done'],['Rejected',o.stageAt.rejected,'bad']].map(([l,t,c])=>`<div class="step ${c}"><span class="ind"></span><span class="sl" ${c==='bad'?'style="color:var(--red);font-weight:600"':''}>${l}</span><span class="st">${fmtTime(t)}</span></div>`).join('')}</div>`
     : `<div class="stepper">${flow.map((s,k)=>{ const done = o.status==='completed'||o.status==='refunded' ? true : k<curIdx; const cur=k===curIdx && o.status!=='completed';
-        return `<div class="step ${done?'done':cur?'cur':''}"><span class="ind"></span><span class="sl">${flowLbl[s]}</span><span class="st">${at[s]?fmtTime(at[s]):'—'}</span></div>`; }).join('')}</div>`;
+        return `<div class="step ${done?'done':cur?'cur':''}"><span class="ind"></span><span class="sl">${flowLbl[s]}</span><span class="st">${at[s]?fmtTime(at[s]):cur?'Waiting':'—'}</span></div>`; }).join('')}</div>`;
   let primary = '';
   if(RO()) primary = `<button class="btn btn-primary" onclick="TK.open('${o.id}')"><span class="ms">confirmation_number</span>Raise ticket</button>`;
   else if(o.status==='new') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','kitchen')"><span class="ms">check</span>Accept · send to kitchen</button>`;
   else if(o.status==='preorder' && !o.accepted) primary = `<button class="btn btn-primary" onclick="acceptPre('${o.id}')"><span class="ms">check</span>Accept pre-order</button>`;
   else if(o.status==='preorder') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','kitchen')"><span class="ms">skillet</span>Start now · send to kitchen</button>`;
-  else if(o.status==='kitchen') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','ready')"><span class="ms">arrow_forward</span>Mark Ready to Deliver</button>`;
+  else if(o.status==='kitchen') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','ready')"><span class="ms">arrow_forward</span>Mark ${readyL}</button>`;
   else if(o.status==='ready') primary = `<button class="btn btn-primary" onclick="advance('${o.id}','completed')"><span class="ms">done_all</span>Mark Completed</button>`;
   const qty = o.items.reduce((s,it)=>s+it.qty,0);
   const d = dueIn(o);
@@ -912,7 +919,7 @@ function drawer(){
   $('#drawer').innerHTML = `
   <div class="dr-h">
     <div class="dr-top"><h2 id="drTitle">Order ${o.id} <button class="xbtn" title="Copy order ID" onclick="copy('${o.id}')"><span class="ms xs">content_copy</span></button></h2>
-      ${statusTag(o).replace('class="tag','class="tag lg')}${late(o)?'<span class="ttag red">Needs attention</span>':''}
+      ${statusTag(o).replace('class="tag','class="tag lg').replace('Ready to Deliver',readyL)}${late(o)?'<span class="ttag red">Needs attention</span>':''}
       <span class="grow"></span>
       <button class="btn btn-sm btn-icon" title="Previous order (K)" onclick="step(-1)"><span class="ms">keyboard_arrow_up</span></button>
       <button class="btn btn-sm btn-icon" title="Next order (J)" onclick="step(1)"><span class="ms">keyboard_arrow_down</span></button>
@@ -929,14 +936,15 @@ function drawer(){
       <button class="btn btn-sec2" onclick="toast('Receipt sent to printer')"><span class="ms">print</span>Print</button>
       ${RO()?'':`<button class="btn btn-sec2" onclick="TK.open('${o.id}')"><span class="ms">confirmation_number</span>Raise ticket</button>`}
       ${!RO()&&isActive(o)?`<button class="btn btn-sec2" onclick="toast('Order resent to ${esc(o.partner.n)}')"><span class="ms">send</span>Resend to partner</button>`:''}
+      ${isActive(o)?`<button class="btn btn-sec2" onclick="toast('Tracking page for order ${o.id} opens here')"><span class="ms">location_on</span>Track Order</button>`:''}
     </div>
   </div>
   <div class="dr-b" data-o="${o.id}">
     <section class="sec"><div class="sec-b">${stepper}${o.reason?`<div class="note" style="margin-top:14px;${o.status==='rejected'?'background:#fff6f5;border-color:#f8c5bd;color:#a3271a':'background:#eaf4ff;border-color:#c4dcf7;color:#0d4f9c'}"><span class="ms" style="color:${o.status==='rejected'?'var(--red)':'var(--blue)'}">info</span><div><b>${o.status==='rejected'?'Rejected':'Refund'} reason:</b> ${esc(o.reason)}${o.refunded?` · ${money(o.refunded)} refunded`:''}</div></div>`:''}</div></section>
     <div class="grid2">
-      <section class="sec"><div class="sec-h"><span class="ms">person</span>${o.type==='delivery'?'Deliver to':'Customer'}</div><div class="sec-b" style="display:flex;flex-direction:column;gap:12px">
+      <section class="sec"><div class="sec-h"><span class="ms">person</span>Customer</div><div class="sec-b" style="display:flex;flex-direction:column;gap:12px">
         <div class="kv"><span class="k">Name</span><span class="v">${esc(o.customer.name)}</span></div>
-        ${o.type==='delivery'?`<div class="kv"><span class="k">Address</span><span class="v">${esc(o.customer.addr)}</span></div>`:''}
+        ${dlv?`<div class="kv"><span class="k">Delivery address</span><span class="v" style="display:flex;align-items:flex-start;gap:6px"><span>${esc(o.customer.addr)}</span><button class="xbtn" style="flex:none" onclick="copy('${esc(o.customer.addr)}')" title="Copy address" aria-label="Copy delivery address"><span class="ms xs">content_copy</span></button></span></div>`:''}
         <div class="kv"><span class="k">Contact</span><span class="v contact"><a href="tel:${o.customer.phone}">${o.customer.phone}</a><button class="xbtn" onclick="copy('${o.customer.phone}')" title="Copy"><span class="ms xs">content_copy</span></button></span><span class="v" style="font-size:13px;color:var(--ink-3)">${esc(o.customer.email)}</span></div>
         ${o.customer.instr?`<div class="note"><span class="ms">sticky_note_2</span><div><b>Instructions:</b> ${esc(o.customer.instr)}</div></div>`:''}
       </div></section>
@@ -960,10 +968,10 @@ function drawer(){
       </div>
     </div></section>
     <section class="sec"><div class="sec-h"><span class="ms">history</span>Activity</div><div class="sec-b">
-      <div class="log">${[...o.log,...TK.orderLog(o)].sort((a,b)=>b.t-a.t).map(l=>`<div class="lg ${l.sys?'sys':''}"><i></i><div class="tx">${l.txt}</div><span class="tm">${fmtTime(l.t)}</span></div>`).join('')}</div>
+      <div class="log">${[...o.log,...TK.orderLog(o)].reverse().sort((a,b)=>b.t-a.t).map(l=>`<div class="lg ${l.sys?'sys':''}"><i></i><div class="tx">${l.txt}</div><span class="tm">${fmtTime(l.t)}</span></div>`).join('')}</div>
     </div></section>
     ${TK.orderSec(o)}
-    <section class="sec"><div class="sec-h"><span class="ms">edit_note</span>Internal note <span class="sub2" style="font-weight:400">· only visible to admins</span></div><div class="sec-b" style="display:flex;flex-direction:column;gap:10px">
+    <section class="sec"><div class="sec-h acch">${accBtn('note','edit_note','Internal note <span class="sub2" style="font-weight:400">· only visible to admins</span>',!!ACC.note)}<span class="ms accv">expand_more</span></div><div class="sec-b notesec" id="acc-note" ${ACC.note?'':'hidden'}>
       <textarea class="inp" id="noteTx" placeholder="e.g. Customer called — asked for extra sauce"></textarea>
       <div style="display:flex;justify-content:flex-end"><button class="btn btn-sm btn-sec" onclick="addNote('${o.id}')">Add note</button></div>
     </div></section>
@@ -973,11 +981,11 @@ function drawer(){
 function step(dir){ const list = S.view==='all'||S.pw ? filtered() : ORDERS; const k = list.findIndex(o=>o.id===S.open); const n=list[k+dir]; if(n){ S.open=n.id; drawer(); } }
 function advance(id,to){ const o=ORDERS.find(x=>x.id===id); const snap=JSON.stringify({s:o.status,a:o.stageAt,l:o.log.length,p:o.paid});
   o.status=to; o.stageAt[to]=Date.now();
-  const msg = {kitchen:'Accepted — order sent to kitchen',ready:'Marked <b>Ready to Deliver</b>',completed:o.type==='delivery'?'Marked <b>Delivered</b>':'Marked <b>Collected</b>'}[to];
+  const msg = {kitchen:'Accepted — order sent to kitchen',ready:`Marked <b>Ready to ${o.type==='delivery'?'Deliver':'Collect'}</b>`,completed:o.type==='delivery'?'Marked <b>Delivered</b>':'Marked <b>Collected</b>'}[to];
   o.log.push({t:Date.now(),txt:msg+' by Steve Harrington (admin)'});
   if(to==='completed' && o.pay==='cash' && !o.paid){ o.paid=true; o.log.push({t:Date.now()+1,txt:'Cash payment of <b>'+money(o.total)+'</b> recorded',sys:true}); }
   render(); if(S.open) drawer();
-  toast(`${o.id} → ${STAGES[to].label}`, ()=>{ const s=JSON.parse(snap); o.status=s.s; o.stageAt=s.a; o.log.length=s.l; o.paid=s.p; render(); if(S.open) drawer(); }); }
+  toast(`${o.id} → ${to==='ready'&&o.type!=='delivery'?'Ready to Collect':STAGES[to].label}`, ()=>{ const s=JSON.parse(snap); o.status=s.s; o.stageAt=s.a; o.log.length=s.l; o.paid=s.p; render(); if(S.open) drawer(); }); }
 function acceptPre(id){ const o=ORDERS.find(x=>x.id===id); o.accepted=true; o.log.push({t:Date.now(),txt:'Pre-order accepted by Steve Harrington (admin) for '+dayLabel(o.due)+', '+fmtTime(o.due)});
   render(); if(S.open) drawer(); toast('Pre-order '+o.id+' accepted', ()=>{ o.accepted=false; o.log.pop(); render(); if(S.open) drawer(); }); }
 function addNote(id){ const v=$('#noteTx').value.trim(); if(!v) return; const o=ORDERS.find(x=>x.id===id); o.log.push({t:Date.now(),txt:'Note by <b>'+esc(TK.me.n)+'</b>: '+esc(v)}); drawer(); toast('Note added'); }
