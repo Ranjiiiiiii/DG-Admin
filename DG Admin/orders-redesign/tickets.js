@@ -1,25 +1,13 @@
 /* =========================================================
    TICKETS — people, rules, sample tickets and the Raise Ticket form.
-   Loaded after orders-data.js by index.html (order details) and tickets.html.
+   Loaded after roles.js and orders-data.js by index.html (order details) and tickets.html.
    Everything is kept in sessionStorage, so it lasts until the browser tab is closed.
    ========================================================= */
 const TK=(()=>{
 const HOUR=36e5, SLA=24*HOUR;            // the team has one day to respond
 const REFUND_DAYS='5 to 7 days';
-const TEAMS={care:{n:'Customer Care',ic:'support_agent'},fin:{n:'Finance',ic:'account_balance'},tech:{n:'Technical',ic:'build'},mkt:{n:'Marketing',ic:'campaign'},hotel:{n:'Hotel Maintenance',ic:'storefront'}};
-/* role: super = every menu · care = order details + tickets · dept = tickets only.
-   Added and edited on admin-users.html. st: on = active, inv = invited, off = deactivated */
-const ROLES={super:{n:'Super Admin',ic:'shield_person',d:'Every menu, and all tickets'},care:{n:'Customer Care',ic:'support_agent',d:'Order details and tickets only'},dept:{n:'Department',ic:'groups',d:'Tickets only, for one team'}};
-const seedUsers=()=>{ const now=Date.now(), D=24*HOUR; return [
-  ['steve','Steve Harrington','super','admin',0.1,620],
-  ['aisha','Aisha Rahman','care','care',0.4,410],['callum','Callum Reid','care','care',1.5,265],
-  ['meera','Meera Nair','dept','fin',3,390],['owen','Owen Clarke','dept','fin',7,140],
-  ['rahul','Rahul Menon','dept','tech',2,388],['jess','Jess Palmer','dept','tech',26,96],
-  ['lena','Lena Fischer','dept','mkt',20,301],['tom','Tom Walsh','dept','mkt',75,120],
-  ['karim','Karim Haddad','dept','hotel',5,210],['nicole','Nicole Boyd','dept','hotel',30,88],
-  ['priya','Priya Shah','care','care',0,1,'inv'],['daniel','Daniel Price','care','care',24*41,330,'off'],
-].map(([id,n,role,team,h,d,st='on'],i)=>({id,n,role,team,st,email:n.toLowerCase().replace(' ','.')+'@deliveryguru.co.uk',ph:'07700 900'+(114+i*37),last:st==='inv'?0:now-h*HOUR,added:now-d*D})); };
-const SEE_AS=['steve','aisha','meera','rahul','karim','lena'];
+/* roles, users and who is logged in live in roles.js. A role that gets tickets is a team */
+const {TEAMS,USERS,get,put,isSuper,ava,initials,fixU,user}=AC, me=AC.me;
 const ISSUES={
   accept:{l:'Order not accepted',ic:'notifications_paused',team:'hotel',ph:'e.g. Placed 15 minutes ago and the restaurant has not accepted it. The customer is asking if it is coming.'},
   late:{l:'Late or not delivered',ic:'schedule',team:'hotel',ph:'e.g. Due at 7:15 pm, still not here at 8 pm. The restaurant is not answering the phone.'},
@@ -32,18 +20,9 @@ const ISSUES={
 };
 const ST={new:{l:'New',tag:'info'},escalated:{l:'Escalated',tag:'err'},accepted:{l:'Accepted',tag:'proc'},resolved:{l:'Resolved',tag:'ok'}};
 const SUG='<span class="sug" title="Not discussed yet. This is a suggested option.">Suggestion</span>';
-const get=(k,d)=>{ try{ const v=sessionStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } };
-const put=(k,v)=>{ try{ sessionStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
-const USERS=get('dgUsers',null)||seedUsers();
-const fixU=u=>{ if(u.role!=='dept') u.team=u.role==='super'?'admin':'care'; u.title=u.role==='dept'?TEAMS[u.team].n:ROLES[u.role].n; return u; };
-USERS.forEach(fixU);
-const saveU=()=>put('dgUsers',USERS); saveU();
+const saveU=()=>put('dgUsers',USERS);
 const inTeamNow=k=>USERS.filter(u=>u.team===k&&u.st==='on'); // people who can log in and take a ticket
-const user=id=>USERS.find(u=>u.id===id)||USERS[0];
-let me=user(get('dgUser','steve'));
 const clock=()=>Date.now()+get('dgSkew',0);
-const initials=n=>esc(n.split(' ').map(x=>x[0]).join('').slice(0,2));
-const ava=u=>`<span class="tava t-${u.team}" aria-hidden="true">${initials(u.n)}</span>`;
 const first=n=>esc(n.split(' ')[0]);
 const when=t=>dayLabel(t)+', '+fmtTime(t);
 const ago=t=>{ const m=Math.floor((clock()-t)/60000); return m<1?'just now':fmtDur(m)+' ago'; };
@@ -81,11 +60,10 @@ function tick(){ let hit=false; T.forEach(t=>{ if(t.st==='new'&&clock()>=t.due){
 tick(); save();
 
 /* ---------- who can see and do what ---------- */
-const isSuper=()=>me.role==='super';
 const inTeam=t=>t.team===me.team;
 const canSee=t=>isSuper()||t.by===me.id||inTeam(t);
 const canAct=t=>isSuper()||inTeam(t);
-const canRefund=t=>(isSuper()||me.team==='fin')&&canAct(t)&&t.order&&t.order.pay==='card'&&left(t.order)>0;
+const canRefund=t=>AC.may('refund')&&canAct(t)&&t.order&&t.order.pay==='card'&&left(t.order)>0;
 const left=o=>+(o.total-o.refunded).toFixed(2);
 const byNew=(a,b)=>b.at-a.at;
 const up=t=>isSuper()&&t.st==='escalated'?0:1; // the super admin sees escalated tickets first
@@ -97,7 +75,7 @@ const lastMsg=t=>[...t.log].reverse().find(l=>l.k==='msg');
 /* anything another person did since you last opened it */
 const unread=t=>{ const l=[...t.log].reverse().find(l=>l.by&&l.by!==me.id); return t.by===me.id&&!!l&&l.t>(t.seen[me.id]||0); };
 const see=t=>{ if(unread(t)){ t.seen[me.id]=clock(); save(); } };
-const canSend=t=>t.st==='resolved'&&t.refund>0&&!t.emailed&&(isSuper()||me.team==='care')&&canSee(t);
+const canSend=t=>t.st==='resolved'&&t.refund>0&&!t.emailed&&AC.lvl('o.all')>0&&canSee(t); // whoever deals with customers tells them
 const tag=t=>`<span class="tag ${ST[t.st].tag}">${ST[t.st].l}</span>`;
 function progress(t){
   if(t.st==='new'){ const m=Math.round((t.due-clock())/60000); return `<span class="${m<180?'pg-warn':''}">Reply due in ${fmtDur(m)}</span>`; }
@@ -125,7 +103,7 @@ const openFor=id=>T.filter(t=>t.st!=='resolved'&&(t.to===id||t.who===id));
 /* they leave the team, so a colleague has to be able to pick those tickets up */
 function release(u,why){ openFor(u.id).forEach(t=>{ t.to=''; if(t.who===u.id){ t.who=''; t.st='new'; t.due=clock()+SLA; } log(t,{k:'sys',txt:`${u.n} ${why}. Open to anyone in ${TEAMS[t.team].n}`}); }); save(); }
 function addUser(d){ const u=fixU({...d,id:'u'+Date.now(),st:'inv',last:0,added:clock(),mine:1}); USERS.push(u); saveU(); return u; }
-function editUser(u,d){ if(d.role!==u.role||(d.role==='dept'&&d.team!==u.team)) release(u,'moved to another team'); Object.assign(u,d); fixU(u); saveU(); }
+function editUser(u,d){ if(d.role!==u.role) release(u,'moved to another team'); Object.assign(u,d); fixU(u); saveU(); }
 function setUser(u,st){ if(st==='off') release(u,'no longer has access'); u.st=st; saveU(); }
 function dropInvite(u){ USERS.splice(USERS.indexOf(u),1); saveU(); }
 /* a refund made on a ticket also shows on the order */
@@ -134,22 +112,10 @@ function applyRefunds(){ T.forEach(t=>{ if(!t.refund) return; const o=ORDERS.fin
   if(o.refunded>=o.total){ o.status='refunded'; o.stageAt.refunded=at; } o.log.push({t:at,txt:`Refund of <b>${money(add)}</b> issued from ticket <b>${t.id}</b>`}); }); }
 applyRefunds();
 
-/* ---------- top-right user, and which menus this person gets ---------- */
-function shell(){ document.body.classList.toggle('r-lim',!isSuper()); document.body.classList.toggle('r-care',me.role==='care'); document.body.classList.toggle('r-dept',me.role==='dept'); document.body.classList.toggle('nosug',!!get('dgNoSug',false));
-  const w=document.querySelector('.who'); if(!w) return;
-  w.innerHTML=`<button class="whob" id="whoB" aria-haspopup="menu" aria-expanded="false" aria-label="${esc(me.n)}, ${me.title}. See the panel as someone else"><span class="tx"><span class="nm">${esc(me.n)}</span><span class="rl">${me.id==='steve'?'Managing Director · Super Admin':me.title}</span></span><span class="ava">${initials(me.n)}</span><span class="ms sm">expand_more</span></button>
-    <div class="menu right whom" role="menu"><p>Prototype only: see the panel as</p>${USERS.filter(u=>u.id===me.id||(u.st==='on'&&SEE_AS.includes(u.id))||(u.mine&&u.st!=='off')).map(u=>{ const id=u.id; return `<button class="opt ${u.id===me.id?'sel':''}" role="menuitemradio" aria-checked="${u.id===me.id}" onclick="TK.seeAs('${id}')">${ava(u)}<span><b>${esc(u.n)}</b><small>${u.title} · ${u.role==='super'?'all menus':u.role==='care'?'orders and tickets':'tickets only'}</small></span></button>`; }).join('')}</div>`;
-  const b=w.querySelector('#whoB'), m=w.querySelector('.whom');
-  b.onclick=e=>{ e.stopPropagation(); const on=m.classList.toggle('show'); b.setAttribute('aria-expanded',on); }; }
-document.addEventListener('click',e=>{ if(!e.target.closest('.who')) document.querySelectorAll('.whom.show').forEach(m=>{ m.classList.remove('show'); m.previousElementSibling.setAttribute('aria-expanded',false); }); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const m=document.querySelector('.whom.show'); if(m){ m.classList.remove('show'); m.previousElementSibling.setAttribute('aria-expanded',false); m.previousElementSibling.focus(); } } });
-function seeAs(id){ put('dgUser',id); me=user(id); me.st='on'; me.last=clock(); saveU(); // the first login accepts the invite
-  if(/admin-users/.test(location.pathname)){ if(isSuper()) location.reload(); else location.href=me.role==='care'?'index.html#all':'tickets.html#team'; return; }
-  const on=/tickets\.html/.test(location.pathname);
-  if(!on&&me.role==='dept') location.href='tickets.html#team'; else if(on){ location.hash=isSuper()||me.role==='care'?'#history':'#team'; location.reload(); } else { location.hash='#all'; location.reload(); } }
+/* ---------- prototype controls ---------- */
 function skip(){ put('dgSkew',get('dgSkew',0)+SLA); tick(); location.reload(); }
-function reset(){ ['dgTickets','dgSkew','dgUsers','dgUser'].forEach(k=>sessionStorage.removeItem(k)); location.reload(); }
-function toggleSug(){ put('dgNoSug',!get('dgNoSug',false)); shell(); }
+function reset(){ ['dgTickets','dgSkew','dgUsers','dgUser','dgRoles'].forEach(k=>sessionStorage.removeItem(k)); location.reload(); }
+function toggleSug(){ put('dgNoSug',!get('dgNoSug',false)); AC.shell(); }
 
 /* =========================================================
    RAISE TICKET FORM — same form on the Raise Ticket page and inside an order
@@ -157,7 +123,7 @@ function toggleSug(){ put('dgNoSug',!get('dgNoSug',false)); shell(); }
 let F=null; const drafts={};
 const blank=o=>({order:o||null,issue:'',team:'',to:'',text:'',pri:'normal',files:[],err:{},auto:true,q:'',locked:!!o});
 function form(el,opt={}){ const key=opt.order?opt.order.id:'page'; F=drafts[key]||(drafts[key]=blank(opt.order&&snap(opt.order))); F.key=key; F.el=el; F.opt=opt; F.err={}; if(opt.issue) setIssue(opt.issue,true); draw(); }
-const canFind=()=>me.role!=='dept';
+const canFind=()=>AC.lvl('o.all')>0;
 const ordLine=o=>`<b>${o.id}</b> · ${esc(o.name)} · ${esc(o.partner)}<small>${o.type==='delivery'?'Delivery':'Collection'} · ${money(o.total)} · ${o.pay==='card'?'Card':'Cash'} · ${when(o.placed)}</small>`;
 function draw(focus){ const f=F, i=ISSUES[f.issue], people=inTeamNow(f.team), E=k=>f.err[k]?`<div class="err-t show" id="e-${k}">${f.err[k]}</div>`:'';
   const ord=f.order?`<div class="tko"><span class="ms">receipt_long</span><div>${ordLine(f.order)}</div>${f.locked?'':`<button class="xbtn" type="button" aria-label="Remove order" onclick="TK.f.order(null)"><span class="ms sm">close</span></button>`}</div>`
@@ -175,7 +141,7 @@ function draw(focus){ const f=F, i=ISSUES[f.issue], people=inTeamNow(f.team), E=
         ${f.files.length<3?`<label class="filb"><input type="file" class="sr" data-fk="file" multiple accept="image/jpeg,image/png,application/pdf" onchange="TK.f.file(this.files)"><span class="ms">attach_file</span>Add a photo or PDF</label>`:''}${E('file')||'<div class="hint">Up to 3 files, 5 MB each</div>'}</div></div>
   </div>`;
   if(focus){ const x=f.el.querySelector(`[data-fk="${focus}"]`); x&&x.focus(); } }
-function setIssue(k,quiet){ F.issue=k; delete F.err.issue; if(F.auto||!F.team){ const n=ISSUES[k].team; if(n!==F.team) F.to=''; F.team=n; F.auto=true; if(n) delete F.err.team; } if(!quiet) draw('i-'+k); }
+function setIssue(k,quiet){ F.issue=k; delete F.err.issue; if(F.auto||!F.team){ const d=ISSUES[k].team, n=Object.keys(TEAMS).includes(d)?d:''; if(n!==F.team) F.to=''; F.team=n; F.auto=true; if(n) delete F.err.team; } if(!quiet) draw('i-'+k); }
 let hits=[], hi=0;
 const f={
   issue:k=>setIssue(k), team:v=>{ F.team=v; F.to=''; F.auto=false; delete F.err.team; draw('team'); }, to:v=>{ F.to=v; }, pri:k=>{ F.pri=k; draw('p-'+k); },
@@ -219,6 +185,6 @@ const cancel=()=>{ clear(); closeModal(); };
 const orderLog=o=>forOrder(o.id).map(t=>({t:t.at,txt:`Ticket <b>${t.id}</b> raised by ${esc(user(t.by).n)}: ${ISSUES[t.issue].l}`}));
 const mark=o=>{ const n=forOrder(o.id).filter(t=>t.st!=='resolved').length; return n?`<span class="ms xs tkmk" role="img" title="${n} open ticket${n>1?'s':''}" aria-label="${n} open ticket${n>1?'s':''}">confirmation_number</span>`:''; };
 
-return {TEAMS,ROLES,USERS,inTeamNow,openFor,addUser,editUser,setUser,dropInvite,ISSUES,ST,SUG,REFUND_DAYS,f,user,clock,ava,first,when,ago,toName,snap,left,ordLine,tick,isSuper,inTeam,canSee,canAct,canRefund,canSend,raised,teamList,forOrder,waiting,unread,see,lastMsg,tag,progress,accept,reply,resolve,reopen,move,emailed,shell,seeAs,skip,reset,toggleSug,form,submit,clear,sent,orderSec,open,send,cancel,orderLog,mark,
-  get me(){return me;}, all:()=>T, byId:id=>T.find(t=>t.id===id), skewed:()=>get('dgSkew',0)>0};
+return {TEAMS,USERS,inTeamNow,openFor,addUser,editUser,setUser,dropInvite,ISSUES,ST,SUG,REFUND_DAYS,f,user,clock,ava,first,when,ago,toName,snap,left,ordLine,tick,isSuper,inTeam,canSee,canAct,canRefund,canSend,raised,teamList,forOrder,waiting,unread,see,lastMsg,tag,progress,accept,reply,resolve,reopen,move,emailed,shell:AC.shell,skip,reset,toggleSug,form,submit,clear,sent,orderSec,open,send,cancel,orderLog,mark,
+  me, all:()=>T, byId:id=>T.find(t=>t.id===id), skewed:()=>get('dgSkew',0)>0};
 })();

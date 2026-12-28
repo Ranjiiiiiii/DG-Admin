@@ -42,6 +42,37 @@
 input.inp.bad,select.inp.bad{border-color:var(--red)}
 .can{padding:20px}.can ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--ink-2)}.can li{display:flex;gap:10px}.can li .ms{font-size:18px;color:var(--green);flex:none}.can li.no{color:var(--ink-3)}.can li.no .ms{color:var(--muted)}.can p{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
 .acc{display:flex;flex-direction:column;gap:12px}.kvr{display:grid;grid-template-columns:92px 1fr;gap:8px}.kvr>span:first-child{color:var(--ink-3);font-size:13px}.kvr>div{color:var(--ink)}.acc .btn{width:100%}.acc hr{border:0;border-top:1px solid var(--border);margin:4px 0;width:100%}
+/* role management */
+.lk{color:var(--orange);font-weight:500;text-decoration:none;font-size:13px}.lk:hover{text-decoration:underline}
+.flr{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ric{width:36px;height:36px;border-radius:8px;background:var(--orange-page);color:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex:none}.ric .ms{font-size:20px}
+.rt td{white-space:normal}.rt td:first-child{min-width:240px}.rt .cop2{min-width:200px;max-width:340px}.rt .ra{white-space:nowrap}
+.stk{display:flex;align-items:center;gap:10px;white-space:nowrap}.stk>span:first-child{display:inline-flex}.stk .tava{width:30px;height:30px;font-size:11px;border:2px solid #fff;margin-left:-4px}.stk .tava:first-child{margin-left:0}
+.rh2{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}.rh2>div:first-child{flex:1;min-width:220px}.rh2 h2{font-size:16px}.rh2 p{margin:4px 0 0;font-size:13px;color:var(--ink-3)}
+.mxw{border:1px solid var(--border);border-radius:8px;overflow:clip}
+.mx{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.mx thead th{position:sticky;top:64px;z-index:2;height:44px;padding:6px 8px;background:#b35f25;color:#fff;font-weight:500;font-size:13px;line-height:16px;text-align:center}.mx thead th:first-child{text-align:left;padding-left:16px}
+.mx thead tr th:nth-child(2){background:#c96a28}.mx thead tr th:nth-child(3){background:#dd7225}.mx thead tr th:nth-child(4){background:#f47822}
+.mx .c1{width:auto}.mx .c2{width:104px}
+.mx td,.mx tbody th{border-top:1px solid var(--border-2);height:46px;padding:0;font-weight:400;text-align:center;font-size:14px;color:var(--ink-2)}
+.mx tbody th{text-align:left;padding:6px 12px 6px 16px}.mx .nmx{display:flex;align-items:center;gap:10px;color:var(--ink)}.mx .nmx .ms{font-size:20px;color:var(--ink-3)}.mx .nmx small{color:var(--ink-3);font-size:12px;font-weight:400}
+.mx .menu1 .nmx{font-weight:500}.mx button.nmx{border:0;background:none;padding:4px 0;text-align:left;width:100%}.mx button.nmx:hover{color:var(--orange)}.mx button.nmx:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.mx .car{transition:transform .15s;margin-left:auto}.mx .on .car{transform:rotate(180deg)}
+.mx .pg1 th{padding-left:46px}.mx .pg1 th,.mx .pg1 td{background:#fcfcfc}
+.mx .grp th{height:34px;padding:0 16px;background:var(--head);font-size:12px;font-weight:600;color:var(--ink-3)}
+.mx td label{display:flex;align-items:center;justify-content:center;height:46px;cursor:pointer}.mx td label:hover{background:var(--orange-page)}
+.mx input[type=radio]{appearance:none;width:20px;height:20px;border:1.5px solid #bfbfbf;border-radius:50%;margin:0;cursor:pointer;display:grid;place-content:center;background:#fff}
+.mx input[type=radio]:checked{border-color:var(--orange)}.mx input[type=radio]:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.mx input[type=radio][value="0"]:checked{border-color:#8b8f99}.mx input[type=radio][value="0"]:checked::after{background:#8b8f99}
+.mx input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.mx input:disabled{opacity:.6;cursor:not-allowed}.mx .na{color:var(--muted);font-size:13px}
+.mx .lockd{font-size:13px;color:var(--ink-3);padding:0 12px}.mx .lockd .ms{font-size:16px;vertical-align:-3px;margin-right:4px}
+.pmr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--border-2)}.pmr:first-of-type{border-top:0}.pmr .tx{flex:1;min-width:0}.pmr b{font-weight:500;color:var(--ink);display:block}.pmr small{font-size:13px;color:var(--ink-3)}.pmr .sw:disabled{opacity:.45;cursor:not-allowed}
+.fbar{position:sticky;bottom:0;z-index:3;background:#fff;margin:24px -24px -24px;padding:16px 24px;border-top:1px solid var(--border);border-radius:0 0 8px 8px;display:flex;align-items:center;justify-content:flex-end;gap:12px}.fbar .grow{font-size:13px;color:var(--ink-3)}
+.stick{position:sticky;top:84px}
+.pv{background:var(--side-grad);border-radius:8px;padding:14px 10px;color:#fff;font-size:13px;margin-top:14px;max-height:52vh;overflow:auto}.pv div{display:flex;align-items:center;gap:10px;min-height:32px;padding:0 8px}.pv .ms{font-size:18px}.pv .s{min-height:26px;margin-left:16px;border-left:1px solid rgba(255,255,255,.5);padding-left:18px}.pv .v{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}.pv .v .ms{font-size:15px}
+.ppl2{display:flex;flex-direction:column;gap:10px}.ppl2 a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}.ppl2 a:hover{color:var(--orange)}.ppl2 .tag{margin-left:auto}
+@media (max-width:1000px){.stick{position:static}.pv{max-height:none}}
+@media (max-width:720px){.rolef .notes-fab{bottom:88px}.mx .nmx small{white-space:nowrap}.fbar{margin:20px -16px -16px;padding:12px 16px}.fbar .grow{display:none}.fbar .btn-primary{flex:1}.mx .c2{width:62px}.mx thead th{font-size:12px;padding:6px 4px}.mx .pg1 th{padding-left:26px}.mx tbody th{padding-left:12px}.mx .menu1 .nmx>.ms:first-child{display:none}.mx .menu1 .nmx{flex-wrap:wrap;gap:2px 8px;position:relative;padding-right:22px}.mx .menu1 .car{position:absolute;right:0;top:4px}}
 .trybtn{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.notes p{margin:0;padding:12px 16px;font-size:13px;color:var(--ink-2)}
 @media (max-width:1000px){.rg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.rcard{padding:16px}.segtabs{margin:12px 12px 0}.fsel{flex:1}.roles{grid-template-columns:1fr}.rfoot .btn-primary{flex:1}}
@@ -79,7 +110,7 @@ input.inp.bad,select.inp.bad{border-color:var(--red)}
           <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
           <div>
             <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></button>
-            <div class="sub" id="auSub"><a href="#list" data-v="list">User List</a><a href="#new" data-v="new">Add User</a></div>
+            <div class="sub" id="auSub"><a href="#list" data-v="list">User List</a><a href="#new" data-v="new">Add User</a><a href="#roles" data-v="roles">Role Management</a></div>
           </div>
           <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
@@ -112,7 +143,7 @@ input.inp.bad,select.inp.bad{border-color:var(--red)}
 <button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>How roles work</button>
 <div class="notes" id="notes">
   <h4><span>How roles work</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
-  <p>The role decides which menus a person gets. To check one, open the ⋮ menu of any active user and choose <b>See the panel as</b>. Restaurants are not admin users, so they never see tickets.</p>
+  <p>Each user has one role. The role decides which pages they can open, and whether they can change them. To check a role, open the ⋮ menu of a user who has it and choose <b>See the panel as</b>. Restaurants are not admin users, so they never see any of this.</p>
   <div class="trybtn"><button class="btn btn-sm btn-sec2" onclick="TK.toggleSug()">Show or hide “Suggestion” labels</button><button class="btn btn-sm btn-sec2" onclick="TK.reset()">Reset sample data</button></div>
   <h4><span>Suggested, not agreed yet</span></h4>
   <ol>
@@ -120,15 +151,19 @@ input.inp.bad,select.inp.bad{border-color:var(--red)}
     <li><b>Deactivate, not delete:</b> old tickets keep showing who raised them.</li>
     <li><b>Open tickets go back to the team</b> when a person is deactivated or changes team.</li>
     <li><b>You cannot change your own role</b> or deactivate yourself, so there is always one super admin.</li>
+    <li><b>Three levels for each page:</b> No access, View only and Full access.</li>
+    <li><b>Refunding and deleting orders</b> each need their own permission.</li>
+    <li><b>Super Admin cannot be edited or deleted,</b> and only super admins can open Admin Users.</li>
   </ol>
 </div>
 <div class="fm" id="fm" role="menu"></div>
 
+<script src="roles.js"></script>
 <script src="orders-data.js"></script>
 <script src="tickets.js"></script>
 <script>
 const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
-const {TEAMS,ROLES}=TK, PER=10, DEPTS=['fin','tech','mkt','hotel'];
+const {TEAMS}=TK, PER=10, roleOf=u=>AC.role(u.role), rn=r=>esc(r.n);
 const V={view:'list',id:'',tab:'all',q:'',role:'',page:1,hl:''};
 const ST={on:['Active','ok'],inv:['Invited','info'],off:['Deactivated','grey']};
 const tag=u=>`<span class="tag ${ST[u.st][1]}">${ST[u.st][0]}</span>`;
@@ -137,39 +172,39 @@ const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'
 const last=u=>{ if(!u.last) return 'Not logged in yet'; const h=Math.floor((TK.clock()-u.last)/36e5); return h<1?TK.ago(u.last):h<24?h+'h ago':day(u.last); };
 
 /* ---------- shell ---------- */
-function route(){ const [v,id='']=(location.hash||'#list').slice(1).split('/'); V.view=v==='edit'&&byId(id)?'edit':v==='new'?'new':'list'; V.id=id; closeModal(); menuOff(); $('#app').classList.remove('nav-open');
-  if(V.view!=='list') F=start(V.view==='edit'?byId(id):null); render(); window.scrollTo(0,0); }
+function route(){ const [v,id='',from='']=(location.hash||'#list').slice(1).split('/'); const rl=AC.roles().find(r=>r.id===id);
+  V.view=v==='edit'&&byId(id)?'edit':v==='role'&&(rl||id==='new')?'role':['new','roles'].includes(v)?v:'list'; V.id=id; closeModal(); menuOff(); $('#app').classList.remove('nav-open');
+  if(V.view==='edit') F=start(byId(id)); if(V.view==='new'){ F=start(null); if(rl) F.role=id; } if(V.view==='role') R=startRole(rl,AC.roles().find(r=>r.id===from)); render(); window.scrollTo(0,0); }
 window.addEventListener('hashchange',route);
-function render(){ const u=V.view==='edit'?byId(V.id):null, ti=u?'Edit User':V.view==='new'?'Add User':'User List';
-  $('#crumbs').innerHTML=`<a class="crumb" href="#list">Admin Users</a><span class="ms sm crumb-sep">chevron_right</span>${u?'<a class="crumb" href="#list">User List</a><span class="ms sm crumb-sep">chevron_right</span>':''}`;
-  $('#pageTitle').textContent=ti; document.title=ti+' · DeliveryGuru Admin'; $('#headActs').innerHTML=V.view==='list'?'<a class="btn btn-primary" href="#new"><span class="ms">person_add</span>Add user</a>':'';
-  $$('#auSub a').forEach(a=>a.classList.toggle('sel',a.dataset.v===(u?'list':V.view))); V.view==='list'?pgList():pgForm(); }
+function render(){ document.body.classList.toggle('rolef',V.view==='role'); const v=V.view, u=v==='edit'?byId(V.id):null, ti=u?'Edit User':v==='new'?'Add User':v==='roles'?'Role Management':v==='role'?(R.r?(R.lock?rn(R.r):'Edit Role'):'Add Role'):'User List', sep='<span class="ms sm crumb-sep">chevron_right</span>', up=u?['#list','User List']:v==='role'?['#roles','Role Management']:null;
+  $('#crumbs').innerHTML=`<a class="crumb" href="#list">Admin Users</a>${sep}${up?`<a class="crumb" href="${up[0]}">${up[1]}</a>${sep}`:''}`;
+  $('#pageTitle').innerHTML=ti; document.title=$('#pageTitle').textContent+' · DeliveryGuru Admin'; $('#headActs').innerHTML=v==='list'?'<a class="btn btn-primary" href="#new"><span class="ms">person_add</span>Add user</a>':v==='roles'?'<a class="btn btn-primary" href="#role/new"><span class="ms">add</span>Add role</a>':'';
+  $$('#auSub a').forEach(a=>a.classList.toggle('sel',a.dataset.v===(u?'list':v==='role'?'roles':v))); ({list:pgList,roles:pgRoles,role:pgRole})[v]?({list:pgList,roles:pgRoles,role:pgRole})[v]():pgForm(); }
 
 /* ---------- User List ---------- */
 const TABS=[['all','All Users',null],['on','Active','check_circle'],['inv','Invited','mail'],['off','Deactivated','person_off']];
 const inTab=k=>u=>k==='all'||u.st===k;
-function base(){ const q=V.q.trim().toLowerCase(); return TK.USERS.filter(u=>(!V.role||u.role===V.role||u.team===V.role)&&(!q||[u.n,u.email,u.ph,u.ph.replace(/\s/g,'')].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)); }
+function base(){ const q=V.q.trim().toLowerCase(); return TK.USERS.filter(u=>(!V.role||u.role===V.role)&&(!q||[u.n,u.email,u.ph,u.ph.replace(/\s/g,'')].join(' ').toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)); }
 function pgList(){ const b=base(), L=b.filter(inTab(V.tab)), pages=Math.max(1,Math.ceil(L.length/PER)), any=V.q||V.role;
   if(V.hl){ const i=L.findIndex(u=>u.id===V.hl); if(i>=0) V.page=Math.floor(i/PER)+1; } if(V.page>pages) V.page=pages; const rows=L.slice((V.page-1)*PER,V.page*PER);
   $('#content').innerHTML=`<section class="card"><div class="segtabs" role="tablist" aria-label="User status">${TABS.map(([k,l,ic])=>`<button role="tab" aria-selected="${V.tab===k}" class="${V.tab===k?'sel':''}" onclick="V.tab='${k}';V.page=1;render()">${ic?`<span class="ms">${ic}</span>`:''}${l} <span class="c">(${b.filter(inTab(k)).length})</span></button>`).join('')}</div>
     <div class="toolbar"><label class="search"><span class="ms">search</span><input id="q" placeholder="Name, email or phone" value="${esc(V.q)}" oninput="V.q=this.value;V.page=1;keep()"></label>
-      <select class="inp fsel" aria-label="Role" onchange="V.role=this.value;V.page=1;render()"><option value="">All roles</option>${[['super','Super Admin'],['care','Customer Care'],...DEPTS.map(k=>[k,TEAMS[k].n])].map(([k,l])=>`<option value="${k}" ${V.role===k?'selected':''}>${l}</option>`).join('')}</select>
+      <select class="inp fsel" aria-label="Role" onchange="V.role=this.value;V.page=1;render()"><option value="">All roles</option>${AC.roles().map(r=>`<option value="${r.id}" ${V.role===r.id?'selected':''}>${rn(r)}</option>`).join('')}</select>
       ${any?'<button class="clear-all" onclick="V.q=V.role=\'\';V.page=1;render()">Clear all</button>':''}</div>
     ${rows.length?`<div class="tblwrap"><table class="t"><thead><tr><th>Name</th><th>Role</th><th class="cop">Can open</th><th>Last login</th><th>Status</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>
       <div class="pager"><div class="info">Page ${V.page} of ${pages} <span>(${L.length} Records)</span></div><span class="grow"></span><div class="pages"><button class="pg nav" ${V.page<2?'disabled':''} onclick="V.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${Array.from({length:pages},(_,i)=>`<button class="pg ${i+1===V.page?'sel':''}" onclick="V.page=${i+1};render()">${i+1}</button>`).join('')}<button class="pg nav" ${V.page>=pages?'disabled':''} onclick="V.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
     :`<div class="empty"><div class="circ"><span class="ms">${any?'manage_search':'group'}</span></div><p class="et">${any?'No users match':V.tab==='inv'?'No invites are waiting':'No deactivated users'}</p><p>${any?'Try another tab or clear the filters.':V.tab==='inv'?'Everyone you invited has logged in.':'People you deactivate show here. You can activate them again.'}</p></div>`}</section>`;
   V.hl=''; const s=$('.segtabs'), on=$('.segtabs .sel'); if(s.scrollWidth>s.clientWidth) s.scrollLeft=on.offsetLeft-(s.clientWidth-on.offsetWidth)/2; }
-const OPENS={super:'Every menu',care:'Order details, Tickets',dept:'Tickets'};
 const tr=u=>`<tr class="${u.st==='off'?'off':''} ${V.hl===u.id?'hl':''}" onclick="location.hash='#edit/${u.id}'"><td><div class="un">${TK.ava(u)}<div><button onclick="event.stopPropagation();location.hash='#edit/${u.id}'">${esc(u.n)}</button>${isMe(u)?' <span class="you">(you)</span>':''}<div class="sub2">${esc(u.email)}</div></div></div></td>
-  <td class="rl2"><div class="ink">${ROLES[u.role].n}</div>${u.role==='dept'?`<div class="sub2">${TEAMS[u.team].n}</div>`:''}</td><td class="rl2 cop">${OPENS[u.role]}</td><td class="rl2">${last(u)}</td><td>${tag(u)}</td>
+  <td class="rl2"><div class="ink">${u.title}</div></td><td class="rl2 cop">${AC.brief(roleOf(u),1)}</td><td class="rl2">${last(u)}</td><td>${tag(u)}</td>
   <td onclick="event.stopPropagation()"><div class="ra"><a class="btn btn-sm btn-sec" href="#edit/${u.id}">Edit</a><button class="btn btn-sm btn-icon" aria-label="More actions for ${esc(u.n)}" aria-haspopup="menu" onclick="menuOn(this,'${u.id}')"><span class="ms">more_vert</span></button></div></td></tr>`;
 function keep(){ const p=$('#q').selectionStart; pgList(); const q=$('#q'); q.focus(); q.setSelectionRange(p,p); }
 
 /* row menu: fixed, so the table cannot cut it off */
 let mBtn=null;
-function menuOn(b,id){ if(mBtn===b){ menuOff(); return; } const u=byId(id), m=$('#fm'), it=(ic,l,fn,c='')=>`<button role="menuitem" class="${c}" onclick="menuOff();${fn}"><span class="ms">${ic}</span>${l}</button>`; mBtn=b;
-  m.innerHTML=it('edit','Edit user',`location.hash='#edit/${id}'`)+acts(u).map(a=>it(...a)).join('')+(u.st==='off'||isMe(u)?'':`<hr>${it('visibility',`See the panel as ${TK.first(u.n)}${u.st==='inv'?' (accepts the invite)':''}`,`TK.seeAs('${id}')`)}`);
-  m.classList.add('show'); const r=b.getBoundingClientRect(), h=m.offsetHeight, w=m.offsetWidth; m.style.left=Math.max(8,r.right-w)+'px'; m.style.top=(r.bottom+6+h>innerHeight?Math.max(8,r.top-h-6):r.bottom+6)+'px'; m.querySelector('button').focus({preventScroll:true}); }
+const it=(ic,l,fn,c='')=>`<button role="menuitem" class="${c}" onclick="menuOff();${fn}"><span class="ms">${ic}</span>${l}</button>`;
+function menuOn(b,id){ if(mBtn===b){ menuOff(); return; } const u=byId(id); showMenu(b,it('edit','Edit user',`location.hash='#edit/${id}'`)+acts(u).map(a=>it(...a)).join('')+(u.st==='off'||isMe(u)?'':`<hr>${it('visibility',`See the panel as ${TK.first(u.n)}${u.st==='inv'?' (accepts the invite)':''}`,`AC.seeAs('${id}')`)}`)); }
+function showMenu(b,h){ const m=$('#fm'); mBtn=b; m.innerHTML=h; m.classList.add('show'); const r=b.getBoundingClientRect(), ht=m.offsetHeight, w=m.offsetWidth; m.style.left=Math.max(8,r.right-w)+'px'; m.style.top=(r.bottom+6+ht>innerHeight?Math.max(8,r.top-ht-6):r.bottom+6)+'px'; m.querySelector('button').focus({preventScroll:true}); }
 function menuOff(f){ $('#fm').classList.remove('show'); if(f&&mBtn) mBtn.focus(); mBtn=null; }
 document.addEventListener('click',e=>{ if(mBtn&&!e.target.closest('#fm')&&!mBtn.contains(e.target)) menuOff(); });
 document.addEventListener('scroll',()=>menuOff(),true);
@@ -184,22 +219,22 @@ const after=m=>{ closeModal(); render(); toast(m); };
 
 /* ---------- Add User and Edit User ---------- */
 let F=null;
-const start=u=>u?{u,n:u.n,email:u.email,ph:u.ph,role:u.role,team:u.role==='dept'?u.team:'',err:{}}:{u:null,n:'',email:'',ph:'',role:'',team:'',err:{}};
-function can(r,k){ const own='Raise tickets and follow the ones they raised', y=[], n=[];
-  if(r==='super'){ y.push('Open every menu','Accept, reject and refund orders','See all tickets, including the ones nobody replied to in 1 day','Add, edit and deactivate admin users'); }
-  if(r==='care'){ y.push('Open All Orders and see order details',own,'Reply to tickets sent to Customer Care','Email customers about their refund'); n.push('Accept, reject or refund orders','Any other menu'); }
-  if(r==='dept'){ y.push(own,k?`Accept, reply to and resolve tickets sent to ${TEAMS[k].n}`:'Accept, reply to and resolve tickets sent to their team'); if(k==='fin') y.push('Refund a customer from a ticket'); else if(k) n.push('Refund customers'); n.push('Orders and any other menu'); }
-  return y.map(x=>`<li><span class="ms fill" aria-label="Can">check_circle</span>${x}</li>`).concat(n.map(x=>`<li class="no"><span class="ms" aria-label="Cannot">block</span>${x}</li>`)).join(''); }
-const canBox=()=>`<h2>What ${F.role?ROLES[F.role].n==='Department'?(F.team?TEAMS[F.team].n:'this department'):ROLES[F.role].n:'this user'} can do</h2>${F.role?`<ul>${can(F.role,F.team)}</ul>`:'<p>Choose a role to see what they can open.</p>'}`;
+const start=u=>u?{u,n:u.n,email:u.email,ph:u.ph,role:u.role,err:{}}:{u:null,n:'',email:'',ph:'',role:'',err:{}};
+/* what a role can and cannot do, in words: beside Add User */
+function can(r){ if(AC.isSuper(r)) return ok(['Open every menu','Accept, reject, refund and delete orders','See all tickets, including the ones nobody replied to in 1 day','Add users, and decide what each role can open'],[]);
+  const L=AC.opens(r), names=l=>L.filter(x=>x.l===l).map(x=>esc(x.n)).join(', '), y=[], n=[]; if(names(2)) y.push('Open and change: '+names(2)); if(names(1)) y.push('View only: '+names(1));
+  y.push('Raise tickets and follow the ones they raised'); if(r.recv) y.push(`Accept, reply to and resolve tickets sent to ${rn(r)}`);
+  AC.may('refund',r)?y.push('Refund customers'):n.push('Refund customers'); AC.may('del',r)?y.push('Delete orders'):AC.canUse('del',r)&&n.push('Delete orders'); n.push('Any other menu'); return ok(y,n); }
+const ok=(y,n)=>y.map(x=>`<li><span class="ms fill" aria-label="Can">check_circle</span><span>${x}</span></li>`).concat(n.map(x=>`<li class="no"><span class="ms" aria-label="Cannot">block</span><span>${x}</span></li>`)).join('');
+const canBox=()=>{ const r=F.role&&AC.role(F.role); return `<div class="flr"><h2>What ${r?rn(r):'this user'} can do</h2>${r?`<a class="lk" href="#role/${r.id}">${AC.isSuper(r)?'View role':'Edit role'}</a>`:''}</div>${r?`<ul>${can(r)}</ul>`:'<p>Choose a role to see what they can open.</p>'}`; };
 function pgForm(focus){ const f=F, u=f.u, self=u&&isMe(u), E=k=>f.err[k]?`<div class="err-t show" id="e-${k}">${f.err[k]}</div>`:'', bad=k=>f.err[k]?`bad" aria-invalid="true" aria-describedby="e-${k}`:'';
-  const open=u?TK.openFor(u.id).length:0, moved=u&&(f.role!==u.role||(f.role==='dept'&&f.team!==u.team));
+  const open=u?TK.openFor(u.id).length:0, moved=u&&f.role!==u.role;
   const inp=(k,l,type,ph,req,hint='',ac='off')=>`<div><label class="fl" for="f-${k}">${l} ${req?'<span class="req">*</span>':'<i>optional</i>'}</label><input class="inp ${bad(k)}" id="f-${k}" type="${type}" autocomplete="${ac}" maxlength="80" placeholder="${ph}" value="${esc(f[k])}" oninput="F['${k}']=this.value;unerr('${k}')">${E(k)}${hint&&!f.err[k]?`<div class="hint">${hint}</div>`:''}</div>`;
   $('#content').innerHTML=`<div class="rg"><form class="card rcard" novalidate onsubmit="event.preventDefault();save()"><div class="tkf">
       ${inp('n','Full name','text','e.g. Sara Khan',1,'Shown on every ticket they raise.')}
       <div class="grid2">${inp('email','Email','email','name@deliveryguru.co.uk',1,'They log in with this email.')}${inp('ph','Phone','tel','e.g. 07700 900123',0)}</div>
-      <div role="radiogroup" aria-labelledby="l-role"><span class="fl" id="l-role">Role <span class="req">*</span></span><div class="roles">${Object.entries(ROLES).map(([k,r])=>`<label class="role"><input type="radio" name="role" value="${k}" ${f.role===k?'checked':''} ${self?'disabled':''} onchange="F.role='${k}';delete F.err.role;delete F.err.team;pgForm('[name=role]:checked')"><span class="ms">${r.ic}</span><b>${r.n}</b>${r.d}</label>`).join('')}</div>${E('role')}${self?'<div class="hint">You cannot change your own role. Ask another super admin.</div>':''}</div>
-      ${f.role==='dept'?`<div><label class="fl" for="f-team">Team <span class="req">*</span></label><select class="inp ${bad('team')}" id="f-team" onchange="F.team=this.value;delete F.err.team;pgForm('#f-team')"><option value="">Choose a team</option>${DEPTS.map(k=>`<option value="${k}" ${f.team===k?'selected':''}>${TEAMS[k].n}</option>`).join('')}</select>${E('team')}${f.team?`<div class="hint">They get an email when a ticket is raised for ${TEAMS[f.team].n}.</div>`:''}</div>`:''}
-      ${moved&&open?`<div class="note"><span class="ms">confirmation_number</span><div><b>${TK.first(u.n)} has ${plural(open,'open ticket')}.</b> When you save, ${open===1?'it goes':'they go'} back to ${u.role==='super'?'the team':TEAMS[u.team].n} so a colleague can pick ${open===1?'it':'them'} up.</div></div>`:''}
+      <div role="radiogroup" aria-labelledby="l-role"><div class="flr"><span class="fl" id="l-role">Role <span class="req">*</span></span><a class="lk" href="#roles">Manage roles</a></div><div class="roles">${AC.roles().map(r=>`<label class="role"><input type="radio" name="role" value="${r.id}" ${f.role===r.id?'checked':''} ${self?'disabled':''} onchange="F.role=this.value;delete F.err.role;pgForm('[name=role]:checked')"><span class="ms">${r.ic}</span><b>${rn(r)}</b>${AC.brief(r,1)}</label>`).join('')}</div>${E('role')}${self?'<div class="hint">You cannot change your own role. Ask another super admin.</div>':f.role&&AC.role(f.role).recv?`<div class="hint">They get an email when a ticket is raised for ${rn(AC.role(f.role))}.</div>`:''}</div>
+      ${moved&&open?`<div class="note"><span class="ms">confirmation_number</span><div><b>${TK.first(u.n)} has ${plural(open,'open ticket')}.</b> When you save, ${open===1?'it goes':'they go'} back to ${u.role==='super'?'the team':u.title} so a colleague can pick ${open===1?'it':'them'} up.</div></div>`:''}
       ${u?'':`<div class="hint" style="margin:0"><b class="ink">Next:</b> we email them a link to set their own password. ${TK.SUG}</div>`}</div>
       <div class="rfoot"><a class="btn btn-sec2" href="#list">Cancel</a><button class="btn btn-primary" type="submit">${u?'Save changes':'<span class="ms">send</span>Send invite'}</button></div></form>
     <div class="rcol"><aside class="card can" aria-live="polite">${canBox()}</aside>${u?`<section class="sec"><div class="sec-h"><span class="ms">key</span>Login</div><div class="sec-b acc"><div class="kvr"><span>Status</span><div>${tag(u)}</div></div><div class="kvr"><span>Last login</span><div>${last(u)}</div></div><div class="kvr"><span>${u.st==='inv'?'Invited on':'Added on'}</span><div>${day(u.added)}</div></div><hr>
@@ -208,14 +243,75 @@ function pgForm(focus){ const f=F, u=f.u, self=u&&isMe(u), E=k=>f.err[k]?`<div c
 function unerr(k){ if(!F.err[k]) return; delete F.err[k]; const e=$('#e-'+k), i=$('#f-'+k); e&&e.remove(); i&&(i.classList.remove('bad'),i.removeAttribute('aria-invalid')); }
 function save(){ const f=F, e=f.err={}, n=f.n.trim().replace(/\s+/g,' '), em=f.email.trim().toLowerCase(), ph=f.ph.trim(), dup=TK.USERS.find(u=>u.email===em&&u!==f.u);
   if(!n) e.n='Enter their full name.'; if(!em) e.email='Enter their email.'; else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) e.email='Enter a full email, like name@deliveryguru.co.uk.'; else if(dup) e.email=`${esc(dup.n)} already uses this email${dup.st==='off'?'. Activate them again instead':''}.`;
-  if(ph&&!/^\+?[\d\s()-]{10,18}$/.test(ph)) e.ph='Enter a full phone number, or leave it empty.'; if(!f.role) e.role='Choose what this person can do.'; if(f.role==='dept'&&!f.team) e.team='Choose their team, so tickets reach them.';
-  const k=['n','email','ph','role','team'].find(k=>e[k]); if(k){ pgForm(k==='role'?'[name=role]':'#f-'+k); return; }
-  const d={n,email:em,ph,role:f.role,team:f.team}; let u=f.u; if(u) TK.editUser(u,d); else u=TK.addUser(d);
+  if(ph&&!/^\+?[\d\s()-]{10,18}$/.test(ph)) e.ph='Enter a full phone number, or leave it empty.'; if(!f.role) e.role='Choose what this person can do.';
+  const k=['n','email','ph','role'].find(k=>e[k]); if(k){ pgForm(k==='role'?'[name=role]':'#f-'+k); return; }
+  const d={n,email:em,ph,role:f.role}; let u=f.u; if(u) TK.editUser(u,d); else u=TK.addUser(d);
   if(isMe(u)) TK.shell(); V.tab='all'; V.q=V.role=''; V.hl=u.id; F=null; location.hash='#list'; toast(f.u?`Changes to ${esc(u.n)} saved`:`Invite sent to ${esc(u.email)}`); }
+
+/* =========================================================
+   ROLE MANAGEMENT
+   ========================================================= */
+const usersOf=r=>AC.usersIn(r.id), openTk=r=>TK.all().filter(t=>t.team===r.id&&t.st!=='resolved');
+function pgRoles(){ $('#content').innerHTML=`<section class="card"><div class="tblwrap" style="margin-top:20px"><table class="t rt"><thead><tr><th>Role</th><th>Can open</th><th>Gets tickets</th><th>Users</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${AC.roles().map(r=>{ const U=usersOf(r), sup=AC.isSuper(r), on=U.filter(u=>u.st!=='off');
+  return `<tr class="${V.hl===r.id?'hl':''}" onclick="location.hash='#role/${r.id}'"><td><div class="un"><span class="ric"><span class="ms">${r.ic}</span></span><div><button onclick="event.stopPropagation();location.hash='#role/${r.id}'">${rn(r)}</button>${r.d?`<div class="sub2" style="white-space:normal">${esc(r.d)}</div>`:''}</div></div></td>
+    <td class="cop2">${AC.brief(r,3)}</td><td>${sup?'All tickets':r.recv?'Yes':'No'}</td><td>${U.length?`<span class="stk"><span aria-hidden="true">${on.slice(0,3).map(AC.ava).join('')}</span>${plural(U.length,'user')}</span>`:'<span class="sub2">No users yet</span>'}</td>
+    <td onclick="event.stopPropagation()"><div class="ra"><a class="btn btn-sm btn-sec" href="#role/${r.id}">${sup?'View':'Edit'}</a><button class="btn btn-sm btn-icon" aria-label="More actions for ${rn(r)}" aria-haspopup="menu" onclick="roleMenu(this,'${r.id}')"><span class="ms">more_vert</span></button></div></td></tr>`; }).join('')}</tbody></table></div><div class="pager"><div class="info">${plural(AC.roles().length,'role')}</div></div></section>`; V.hl=''; }
+function roleMenu(b,id){ if(mBtn===b){ menuOff(); return; } const r=AC.role(id), sup=AC.isSuper(r), who=usersOf(r).find(u=>u.st==='on'&&!isMe(u));
+  showMenu(b,(sup?'':it('edit','Edit role',`location.hash='#role/${id}'`))+it('person_add','Add a user with this role',`location.hash='#new/${id}'`)+(sup?'':it('content_copy','Duplicate role',`location.hash='#role/new/${id}'`))+(who?it('visibility',`See the panel as ${TK.first(who.n)}`,`AC.seeAs('${who.id}')`):'')+(sup?'':'<hr>'+it('delete','Delete role',`mdRole('${id}')`,'red'))); }
+
+/* ---------- Add Role and Edit Role ---------- */
+let R=null;
+const startRole=(r,from)=>{ const s=r||from||{p:{},may:{}}, x={r:r||null,lock:!!r&&AC.isSuper(r),n:r?r.n:'',d:r?r.d||'':'',from:from?from.id:'',p:{...s.p},recv:!!(r&&r.recv),may:{...s.may},op:{},err:''}; AC.MENUS.forEach(m=>x.op[m.n]=m.p.length>1&&allAt(x,m)<0); return x; };
+const cap=(k,l)=>Math.min(l,AC.PAGES[k].max), at=(x,k)=>x.lock?2:x.p[k]||0;
+/* the level every page of a menu shares, or -1 when they differ */
+const allAt=(x,m)=>[2,1,0].find(l=>m.p.every(([k])=>cap(k,at(x,k))===cap(k,l)))??-1;
+const draft=()=>R.lock?R.r:{id:'draft',n:R.n.trim()||'This role',p:R.p,recv:R.recv,may:R.may};
+function setLv(k,l,all){ const put=(k,l)=>{ l=cap(k,l); if(l) R.p[k]=l; else delete R.p[k]; }; if(all) AC.MENUS[k].p.forEach(([p])=>put(p,l)); else put(k,l); drawMx(all?`a${k}-${l}`:`${k}-${l}`); drawSide(); }
+function lvCells(name,cur,max,label,fn){ return [0,1,2].map(l=>`<td>${l>max?'<span class="na" title="There is nothing to edit on this page">–</span>':`<label><input type="radio" name="${name}" value="${l}" data-fk="${name}-${l}" aria-label="${label}: ${AC.LV[l]}" ${cur===l?'checked':''} ${R.lock?'disabled':''} onchange="${fn(l)}"></label>`}</td>`).join(''); }
+function drawMx(focus){ $('#mx').innerHTML=AC.MENUS.map((m,i)=>{ const g=m.g?`<tr class="grp"><th colspan="4" scope="colgroup">${m.g}</th></tr>`:'', nm=x=>`<span class="ms">${m.ic}</span><span>${esc(m.n)}${x||''}</span>`;
+    if(m.lock) return g+`<tr class="menu1"><th scope="row"><div class="nmx">${nm()}</div></th><td colspan="3" class="lockd">${m.lock==='super'?(R.lock?'<span class="ms">lock</span>Always on':'<span class="ms">lock</span>Super Admin only'):'<span class="ms">check</span>Always on, everyone can raise tickets'}</td></tr>`;
+    if(m.p.length===1){ const [k]=m.p[0]; return g+`<tr class="menu1"><th scope="row"><div class="nmx">${nm()}</div></th>${lvCells(k,cap(k,at(R,k)),AC.PAGES[k].max,esc(m.n),l=>`setLv('${k}',${l})`)}</tr>`; }
+    const op=R.op[m.n], a=allAt(R,m), n=m.p.filter(([k])=>at(R,k)).length;
+    return g+`<tr class="menu1"><th scope="row"><button type="button" class="nmx ${op?'on':''}" data-fk="m${i}" aria-expanded="${!!op}" onclick="R.op['${m.n}']=${!op};drawMx('m${i}')">${nm(` <small>${a<0||n?`${n} of ${m.p.length} pages`:`${m.p.length} pages`}</small>`)}<span class="ms car">expand_more</span></button></th>${lvCells('a'+i,a,2,'All '+esc(m.n)+' pages',l=>`setLv(${i},${l},1)`)}</tr>`
+      +(op?m.p.map(([k,t])=>`<tr class="pg1"><th scope="row">${esc(t)}</th>${lvCells(k,cap(k,at(R,k)),AC.PAGES[k].max,esc(t),l=>`setLv('${k}',${l})`)}</tr>`).join(''):''); }).join('');
+  if(focus){ const x=$(`#mx [data-fk="${focus}"]`); x&&x.focus({preventScroll:true}); } }
+/* right side: the menu this role ends up with, and the switches that depend on it */
+function drawSide(){ const r=draft(), n=Object.values(AC.PAGES).filter(p=>AC.lvl(p.k,r)).length, eye='<span class="v"><span class="ms">visibility</span>View only</span>';
+  $('#pvN').textContent=R.lock?'Every page':`${n} of ${Object.keys(AC.PAGES).length} pages, plus Tickets`;
+  $('#pv').innerHTML=AC.MENUS.map(m=>{ const row=(x='')=>`<div><span class="ms">${m.ic}</span>${esc(m.n)}${x}</div>`; if(m.lock) return m.lock==='tickets'||R.lock?row():''; const L=m.p.filter(([k])=>AC.lvl(k,r)); if(!L.length) return ''; const a=allAt(R,m), vw=k=>AC.lvl(k,r)===1&&AC.PAGES[k].max>1?eye:'';
+    return a>=0||m.p.length===1?row(vw(m.p[0][0])):row()+L.map(([k,t])=>`<div class="s">${esc(t)}${vw(k)}</div>`).join(''); }).join('');
+  Object.keys(AC.MAY).forEach(k=>{ const c=$('#m-'+k), can=AC.canUse(k,r); c.disabled=R.lock||!can; c.checked=R.lock||(can&&!!R.may[k]); $('#mh-'+k).textContent=can||R.lock?AC.MAY[k].d:k==='refund'?'Needs full access to orders, or tickets sent to this role':'Needs full access to orders'; }); }
+function pgRole(){ const r=R.r, lock=R.lock, U=r?usersOf(r):[], tk=r&&!lock?openTk(r).length:0, dis=lock?'disabled':'';
+  $('#content').innerHTML=`<div class="rg"><form class="card rcard" novalidate onsubmit="event.preventDefault();saveRole()">
+    ${lock?'<div class="note" style="margin-bottom:20px"><span class="ms">lock</span><div><b>This role cannot be changed.</b> Super Admin always opens every page, so nobody can lock the whole team out by mistake.</div></div>':`<div class="tkf" style="margin-bottom:28px"><div class="grid2"><div><label class="fl" for="r-n">Role name <span class="req">*</span></label><input class="inp" id="r-n" maxlength="40" autocomplete="off" placeholder="e.g. Content Editor" value="${esc(R.n)}" oninput="R.n=this.value;rErr('')"><div class="err-t" id="e-rn"></div></div>
+      <div><label class="fl" for="r-d">Description <i>optional</i></label><input class="inp" id="r-d" maxlength="80" autocomplete="off" placeholder="What this role is for" value="${esc(R.d)}" oninput="R.d=this.value"></div></div>
+      ${r?'':`<div><label class="fl" for="r-f">Copy access from <i>optional</i></label><select class="inp" id="r-f" onchange="copyFrom(this.value)"><option value="">Start with no access</option>${AC.roles().filter(x=>!AC.isSuper(x)).map(x=>`<option value="${x.id}" ${R.from===x.id?'selected':''}>${rn(x)}</option>`).join('')}</select><div class="hint">Saves time when the new role is close to one you already have.</div></div>`}</div>`}
+    <div class="rh2"><div><h2>Page access</h2><p>${lock?'Everything is on.':'Set a whole menu at once, or open it to set each page.'}</p></div>${lock?'':'<button type="button" class="btn btn-sm btn-sec2" id="opAll" onclick="openAll()">Show every page</button>'}</div>
+    <div class="mxw"><table class="mx"><colgroup><col class="c1"><col class="c2"><col class="c2"><col class="c2"></colgroup><thead><tr><th scope="col">Page</th>${AC.LV.map(l=>`<th scope="col">${l}</th>`).join('')}</tr></thead><tbody id="mx"></tbody></table></div>
+    <div class="hint"><b class="ink">View only:</b> they can open the page but not change it. <b class="ink">Full access:</b> they can add, edit and remove. ${TK.SUG}</div>
+    <div class="rh2" style="margin:28px 0 4px"><div><h2>Extra permissions</h2></div></div>
+    <div class="pmr"><div class="tx"><b id="l-recv">Tickets can be sent to this role</b><small>${lock?'Super admins already see every ticket.':tk?`${plural(tk,'open ticket')} with this team. Resolve ${tk===1?'it':'them'} or send ${tk===1?'it':'them'} to another team before turning this off.`:'It shows as a team on the Raise Ticket form, and gets a Team Tickets page.'}</small></div><input type="checkbox" class="sw" aria-labelledby="l-recv" ${R.recv||lock?'checked':''} ${lock||(tk&&R.recv)?'disabled':''} onchange="R.recv=this.checked;drawSide()"></div>
+    ${Object.entries(AC.MAY).map(([k,x])=>`<div class="pmr"><div class="tx"><b><span id="l-${k}">${x.n}</span> ${TK.SUG}</b><small id="mh-${k}"></small></div><input type="checkbox" class="sw" id="m-${k}" aria-labelledby="l-${k}" aria-describedby="mh-${k}" ${dis} onchange="R.may['${k}']=this.checked"></div>`).join('')}
+    <div class="fbar">${lock?'<a class="btn btn-sec2" href="#roles">Back to roles</a>':`<span class="grow">${U.length?`Changes apply to ${plural(U.length,'user')}`:''}</span><a class="btn btn-sec2" href="#roles">Cancel</a><button class="btn btn-primary" type="submit">${r?'Save changes':'Create role'}</button>`}</div></form>
+   <div class="rcol stick"><aside class="card can" aria-live="polite"><h2>Menu they will see</h2><p id="pvN"></p><div class="pv" id="pv"></div></aside>
+    ${r?`<section class="sec"><div class="sec-h"><span class="ms">group</span>Users with this role <span class="tag grey plain">${U.length}</span></div><div class="sec-b ppl2">${U.slice(0,5).map(u=>`<a href="#edit/${u.id}">${AC.ava(u)}<span>${esc(u.n)}${isMe(u)?' (you)':''}</span>${u.st==='on'?'':tag(u)}</a>`).join('')||'<span class="sub2">Nobody has this role yet.</span>'}${U.length>5?`<a class="lk" href="#list" onclick="V.role='${r.id}'">See all ${U.length}</a>`:''}<a class="btn btn-sec2" style="justify-content:center;color:var(--ink-2)" href="#new/${r.id}"><span class="ms">person_add</span>Add a user</a></div></section>`:''}</div></div>`;
+  drawMx(); drawSide(); }
+function openAll(){ const M=AC.MENUS.filter(m=>m.p.length>1), all=M.every(m=>R.op[m.n]); M.forEach(m=>R.op[m.n]=!all); drawMx(); $('#opAll').textContent=all?'Show every page':'Show menus only'; }
+function copyFrom(id){ const s=id&&AC.role(id); R.from=id; R.p=s?{...s.p}:{}; R.may=s?{...s.may}:{}; AC.MENUS.forEach(m=>{ if(m.p.length>1&&allAt(R,m)<0) R.op[m.n]=true; }); drawMx(); drawSide(); }
+function rErr(m){ const e=$('#e-rn'); e.textContent=m; e.classList.toggle('show',!!m); $('#r-n').classList.toggle('bad',!!m); }
+function saveRole(){ const n=R.n.trim().replace(/\s+/g,' '), dup=AC.roles().find(r=>r!==R.r&&r.n.toLowerCase()===n.toLowerCase()); if(!n||dup){ rErr(n?`There is already a role called ${dup.n}.`:'Give the role a name.'); $('#r-n').focus(); return; }
+  const d=draft(), m={}; Object.keys(AC.MAY).forEach(k=>{ if(AC.may(k,d)) m[k]=1; }); const isNew=!R.r, r=AC.saveRole(R.r&&R.r.id,{n,d:R.d.trim(),p:R.p,recv:R.recv?1:0,may:m}); V.hl=r.id; location.hash='#roles'; toast(isNew?`${esc(n)} created. You can now give it to a user`:`Changes to ${esc(n)} saved`); }
+/* deleting: nobody is left without a role, and no ticket without a team */
+function mdRole(id){ const r=AC.role(id), U=usersOf(r), n=openTk(r).length, rest=AC.roles().filter(x=>x!==r&&!AC.isSuper(x)), teams=rest.filter(x=>x.recv);
+  const sel=(i,l,L)=>`<div><label class="fl" for="${i}">${l} <span class="req">*</span></label><select class="inp" id="${i}" onchange="this.classList.remove('bad')"><option value="">Choose</option>${L.map(x=>`<option value="${x.id}">${rn(x)}</option>`).join('')}</select></div>`;
+  if((U.length&&!rest.length)||(n&&!teams.length)){ toast(U.length&&!rest.length?'Create another role first, so these users can move to it':'Turn on tickets for another role first, so the open tickets can move to it'); return; }
+  mdl(`Delete ${rn(r)}?`,`<div>${U.length||n?`This role is still in use. Choose where ${U.length&&n?'its users and open tickets':U.length?'its users':'its open tickets'} should go.`:'Nobody has this role, so nothing else changes.'}</div>${U.length?sel('dU',`Move ${plural(U.length,'user')} to`,rest):''}${n?sel('dT',`Send ${plural(n,'open ticket')} to`,teams):''}`,'Delete role',`dropRole('${id}')`); }
+function dropRole(id){ const r=AC.role(id), u=$('#dU'), t=$('#dT'); const bad=[u,t].filter(x=>x&&!x.value); if(bad.length){ bad.forEach(x=>x.classList.add('bad')); bad[0].focus(); return; }
+  if(t) openTk(r).forEach(x=>TK.move(x,t.value,'')); if(u) usersOf(r).slice().forEach(x=>TK.editUser(x,{role:u.value})); AC.dropRole(id); closeModal(); if(V.view==='role') location.hash='#roles'; else render(); toast(`${rn(r)} deleted`); }
 
 /* ---------- popups ---------- */
 const mdl=(t,b,l,fn,cancel='Cancel')=>modal(`<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">${cancel}</button><button class="btn btn-danger" onclick="${fn}">${l}</button></div>`);
-function mdOff(id){ const u=byId(id), n=TK.openFor(id).length, left=TK.inTeamNow(u.team).filter(x=>x!==u).length, team=u.role!=='super';
+function mdOff(id){ const u=byId(id), n=TK.openFor(id).length, left=TK.inTeamNow(u.team).filter(x=>x!==u).length, team=!!roleOf(u).recv;
   mdl(`Deactivate ${esc(u.n)}?`,`<div>They can no longer log in. Their old tickets stay, and you can activate them again at any time.</div>${n?`<div class="note"><span class="ms">confirmation_number</span><div><b>${plural(n,'open ticket')}</b> will ${team&&!left?`have nobody to answer ${n===1?'it':'them'}.`:`go back to the team so a colleague can pick ${n===1?'it':'them'} up.`}</div></div>`:''}${team&&!left?`<div class="note"><span class="ms">warning</span><div><b>Nobody else is active in ${TEAMS[u.team].n}.</b> New tickets for this team will wait 1 day, then go to the super admin.</div></div>`:''}`,'Deactivate',`TK.setUser(byId('${id}'),'off');after('${esc(TK.first(u.n))} can no longer log in')`); }
 function mdDrop(id){ const u=byId(id); mdl(`Cancel the invite for ${esc(u.n)}?`,`<div>The link we sent to ${esc(u.email)} stops working, and they are removed from the list.</div>`,'Cancel invite',`drop('${id}')`,'Keep invite'); }
 function drop(id){ const u=byId(id); TK.dropInvite(u); closeModal(); if(V.view==='edit') location.hash='#list'; else render(); toast(`Invite for ${esc(u.n)} cancelled`); }
@@ -232,7 +328,7 @@ $('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
 $('#navToggle').onclick=e=>{ const b=e.currentTarget, o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#auSub').classList.toggle('hide',!o); };
 $('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
 TK.shell();
-if(!TK.isSuper()) location.replace(TK.me.role==='care'?'index.html#all':'tickets.html#team'); // only the super admin manages users
+if(!AC.isSuper()) AC.deny('Admin Users'); // only the super admin manages users and roles
 else { route(); const sd=$('.side'); sd.scrollTop=sd.scrollHeight; } // Admin Users is near the bottom of the menu
 </script>
 </body>

@@ -188,7 +188,7 @@ table.t.tbl2{min-width:1180px}table.t.tbl2.nar{min-width:1040px}.tbl2 td{font-si
 @media (max-width:720px){.bodyhead .acts{flex-wrap:wrap;width:100%}.bodyhead .ttl{flex-wrap:wrap}.live{width:100%}.pwh .menu.right{right:auto;left:0}.pwst{grid-template-columns:1fr 1fr}.pwst>*{border-left:0;padding:8px 16px}.older{margin:0 12px 12px}.rlist.two{grid-template-columns:1fr}.rlist.two .ropt:nth-child(2){border-top:1px solid var(--border-2)}.rlist.two .ropt:nth-child(even):not(.rnew){border-left:0}}
 @media (max-width:1100px){.tbgrid{grid-template-columns:minmax(0,1fr)}.bklist{max-height:none}}
 @media (max-width:720px){.tbx-in{grid-template-columns:1fr 1fr;padding-left:16px}.dstrip{padding:12px}}
-.r-care .w-chk{display:none}
+.r-ro .w-chk{display:none}
 </style>
 </head>
 <body>
@@ -304,6 +304,7 @@ table.t.tbl2{min-width:1180px}table.t.tbl2.nar{min-width:1040px}.tbl2 td{font-si
   </ol>
 </div>
 
+<script src="roles.js"></script>
 <script src="orders-data.js"></script>
 <script src="tickets.js"></script>
 <script>
@@ -342,7 +343,7 @@ mkBooking(-5,'deleted',{deposit:20}); mkBooking(-1,'deleted',{reason:'Restaurant
    ========================================================= */
 const S = { view:'all', pw:'', pq:'', dFrom:'', dTo:'', tab:'all', q:'', date:'today', partners:new Set(), type:'any', pay:'any', sort:{k:'placed',d:-1}, page:1, per:10, sel:new Set(), open:null, tbTab:'new', tbRest:'', tbDay:startOfDay(), tbFrom:startOfDay(3), tbOpen:null, tbQ:'', tbWhen:'upcoming', tbDate:'', tbPer:25, tbPage:1 };
 const $ = (s,el=document)=>el.querySelector(s), $$ = (s,el=document)=>[...el.querySelectorAll(s)];
-const RO = () => TK.me.role==='care'; // customer care sees order details only: no accept, reject, refund or delete
+const RO = () => AC.lvl('o.'+S.view)<2; // view only on this page, e.g. customer care: no accept, reject, refund or delete
 const isActive = o => ['new','preorder','kitchen','ready'].includes(o.status);
 const dueIn = o => Math.round((o.due - Date.now())/60000); // + future, - overdue
 function late(o){
@@ -426,7 +427,7 @@ function setHead(){
     ? `${live}<button class="btn btn-icon" title="Refresh" onclick="refresh()"><span class="ms">refresh</span></button>
        <button class="btn btn-sec2" onclick="toast('Preparing print view for '+filtered().length+' orders')"><span class="ms">print</span>Print</button>
        <button class="btn btn-primary" onclick="exportCsv()"><span class="ms">download</span>Export CSV</button>`
-    : S.view==='live' ? `${live}<button class="btn btn-sec2" onclick="go('all')"><span class="ms">table_rows</span>Open as table</button>`
+    : S.view==='live' ? !AC.lvl('o.all') ? live : `${live}<button class="btn btn-sec2" onclick="go('all')"><span class="ms">table_rows</span>Open as table</button>`
     : S.view==='partners' ? `<button class="btn btn-primary" onclick="exportPartners()"><span class="ms">download</span>Export CSV</button>`
     : S.view==='tables' ? tbHeadActs()
     : `${live}`;
@@ -445,8 +446,9 @@ function useCtx(c){ if(c===ctx) return;
   if(!ctx) keepAll=Object.fromEntries(FK.map(k=>[k,S[k]]));
   if(!c) Object.assign(S,keepAll); else Object.assign(S,fresh(ctx?{tab:S.tab,date:S.date,dFrom:S.dFrom,dTo:S.dTo,sort:S.sort}:{date:'7d'})); // switching partner keeps the tab and dates
   ctx=c; }
-function route(){ const [v,p='']=(location.hash||'#all').slice(1).split('/'); let n=''; try{ n=decodeURIComponent(p); }catch(e){}
-  S.view=TITLES[v]&&!RO()?v:'all'; S.pw=S.view==='partners'&&PARTNERS.some(x=>x.n===n)?n:''; useCtx(S.pw); S.sel.clear(); if(S.open) closeOrder(); render(); if(v==='all'&&ORDERS.some(o=>o.id===n)) openOrder(n); }
+function route(){ const [v,p='']=(location.hash||'#all').slice(1).split('/'); let n='';
+  const to=TITLES[v]?v:'all'; if(!AC.lvl('o.'+to)){ AC.deny(TITLES[to]); return; } try{ n=decodeURIComponent(p); }catch(e){}
+  S.view=to; S.pw=S.view==='partners'&&PARTNERS.some(x=>x.n===n)?n:''; useCtx(S.pw); S.sel.clear(); if(S.open) closeOrder(); render(); if(v==='all'&&ORDERS.some(o=>o.id===n)) openOrder(n); }
 window.addEventListener('hashchange', route);
 
 /* =========================================================
@@ -569,7 +571,7 @@ function toolbar(anyFilter){
     ${chip(S.pay!=='any','credit_card',payLabel, [['any','Any payment'],['card','Card'],['cash','Cash']].map(([k,v])=>`<button class="opt ${S.pay===k?'sel':''}" onclick="S.pay='${k}';S.page=1;render()">${v}</button>`).join(''), "S.pay='any'")}
     ${anyFilter?`<button class="clear-all" onclick="clearFilters()">Clear all</button>`:''}
     <span class="grow"></span>
-    ${S.pw||RO()?'':`<div class="seg" role="group" aria-label="View"><button class="sel" title="Table"><span class="ms">table_rows</span>Table</button><button onclick="go('live')" title="Board"><span class="ms">view_kanban</span>Board</button></div>`}
+    ${S.pw||RO()||!AC.lvl('o.live')?'':`<div class="seg" role="group" aria-label="View"><button class="sel" title="Table"><span class="ms">table_rows</span>Table</button><button onclick="go('live')" title="Board"><span class="ms">view_kanban</span>Board</button></div>`}
   </div>`;
 }
 
@@ -629,7 +631,7 @@ function nextStep(o){ const b=(cls,l,full,fn)=>`<button class="btn ${cls}" aria-
 function liveRow(o){ const ic=(n,t,c='')=>`<span class="ms" title="${t}" role="img" aria-label="${t}" ${c?`style="color:${c}"`:''}>${n}</span>`;
   return `<div class="or ${late(o)?'late':''}" role="button" tabindex="0" onclick="openOrder('${o.id}')" onkeydown="if(event.key==='Enter'&&event.target===this)openOrder('${o.id}')">
     <div class="a"><span class="id">${o.id}</span><span class="p" title="${esc(o.partner.n)}">${esc(o.partner.n)}</span><span class="amt">${money(o.total)}</span></div>${dueShort(o)}
-    <div class="b">${o.status==='preorder'?ic('event_upcoming','Pre-order','#6b4fd8'):''}${ic(typeIcon(o),typeTxt(o))}<span class="nm" title="${esc(o.customer.name)}">${esc(o.customer.name)}</span><span class="amt">${money(o.total)}</span>${o.pay==='card'?ic('credit_card','Paid by card','var(--green)'):'<span class="cash2">Cash due</span><span class="ms cash1" title="Cash due" role="img" aria-label="Cash due">payments</span>'}</div>${nextStep(o)}
+    <div class="b">${o.status==='preorder'?ic('event_upcoming','Pre-order','#6b4fd8'):''}${ic(typeIcon(o),typeTxt(o))}<span class="nm" title="${esc(o.customer.name)}">${esc(o.customer.name)}</span><span class="amt">${money(o.total)}</span>${o.pay==='card'?ic('credit_card','Paid by card','var(--green)'):'<span class="cash2">Cash due</span><span class="ms cash1" title="Cash due" role="img" aria-label="Cash due">payments</span>'}</div>${RO()?'':nextStep(o)}
   </div>`; }
 
 /* =========================================================
@@ -982,11 +984,11 @@ function step(dir){ const list = S.view==='all'||S.pw ? filtered() : ORDERS; con
 function advance(id,to){ const o=ORDERS.find(x=>x.id===id); const snap=JSON.stringify({s:o.status,a:o.stageAt,l:o.log.length,p:o.paid});
   o.status=to; o.stageAt[to]=Date.now();
   const msg = {kitchen:'Accepted — order sent to kitchen',ready:`Marked <b>Ready to ${o.type==='delivery'?'Deliver':'Collect'}</b>`,completed:o.type==='delivery'?'Marked <b>Delivered</b>':'Marked <b>Collected</b>'}[to];
-  o.log.push({t:Date.now(),txt:msg+' by Steve Harrington (admin)'});
+  o.log.push({t:Date.now(),txt:msg+' by '+esc(TK.me.n)});
   if(to==='completed' && o.pay==='cash' && !o.paid){ o.paid=true; o.log.push({t:Date.now()+1,txt:'Cash payment of <b>'+money(o.total)+'</b> recorded',sys:true}); }
   render(); if(S.open) drawer();
   toast(`${o.id} → ${to==='ready'&&o.type!=='delivery'?'Ready to Collect':STAGES[to].label}`, ()=>{ const s=JSON.parse(snap); o.status=s.s; o.stageAt=s.a; o.log.length=s.l; o.paid=s.p; render(); if(S.open) drawer(); }); }
-function acceptPre(id){ const o=ORDERS.find(x=>x.id===id); o.accepted=true; o.log.push({t:Date.now(),txt:'Pre-order accepted by Steve Harrington (admin) for '+dayLabel(o.due)+', '+fmtTime(o.due)});
+function acceptPre(id){ const o=ORDERS.find(x=>x.id===id); o.accepted=true; o.log.push({t:Date.now(),txt:'Pre-order accepted by '+esc(TK.me.n)+' for '+dayLabel(o.due)+', '+fmtTime(o.due)});
   render(); if(S.open) drawer(); toast('Pre-order '+o.id+' accepted', ()=>{ o.accepted=false; o.log.pop(); render(); if(S.open) drawer(); }); }
 function addNote(id){ const v=$('#noteTx').value.trim(); if(!v) return; const o=ORDERS.find(x=>x.id===id); o.log.push({t:Date.now(),txt:'Note by <b>'+esc(TK.me.n)+'</b>: '+esc(v)}); drawer(); toast('Note added'); }
 
@@ -999,6 +1001,7 @@ const OA={id:null,act:null};
 const ACTS={complete:['done_all','Complete',''],reject:['block','Reject','rej'],refund:['undo','Refund',''],delete:['delete','Delete','del']};
 /* '' when possible, otherwise the reason it isn't */
 function whyNot(o,a){
+  if((a==='refund'&&!AC.may('refund'))||(a==='delete'&&!AC.may('del'))) return `Your role can't ${a} orders. Ask a super admin to change it under Role Management.`;
   if(a==='complete') return isActive(o)?'':o.status==='completed'?'This order is already completed.':`This order was ${o.status}, so it can't be completed.`;
   if(a==='reject') return isActive(o)?'':o.status==='completed'?'A completed order can\'t be rejected. Refund it instead.':`This order is already ${o.status}.`;
   if(a==='refund') return o.refunded>=o.total?'This order is already refunded in full.':!o.paid?'No money has been taken yet, so there is nothing to refund.':['new','preorder'].includes(o.status)?'The restaurant hasn\'t started this order. Reject it, and the card is refunded at the same time.':'';
@@ -1010,7 +1013,7 @@ function drawOA(){ const o=ORDERS.find(x=>x.id===OA.id), a=OA.act, no=whyNot(o,a
     : a==='complete' ? `<div class="oax">Marks the order as <b>${o.type==='delivery'?'delivered':'collected'}</b> and moves it to Order Completed.${o.status==='ready'?'':` It skips ${o.status==='kitchen'?'Ready to Deliver':'In Kitchen and Ready to Deliver'}.`}</div>${o.pay==='cash'&&!o.paid?`<div class="oax">The <b>${money(o.total)}</b> cash is recorded as paid.</div>`:''}`
     : a==='reject' ? `<div class="oax">Stops the order at <b>${esc(o.partner.n)}</b>. It stays on record under Rejected.</div>${reasonFld(REJECT_REASONS,true)}
       <div class="swrow"><div class="tx">Notify customer<small>SMS &amp; email to ${first}</small></div><input type="checkbox" class="sw" id="cNotify" aria-label="Notify customer" checked></div>
-      ${o.pay==='card'&&max>0?`<div class="swrow"><div class="tx">Refund ${money(max)} to card<small>Takes 5 to 7 days to arrive</small></div><input type="checkbox" class="sw" id="cRefund" aria-label="Refund to card" checked></div>`:''}`
+      ${o.pay==='card'&&max>0&&!AC.may('refund')?`<div class="note" style="margin:0"><span class="ms">info</span><div>Your role can't refund. After rejecting, raise a ticket so the ${money(max)} goes back to the card.</div></div>`:o.pay==='card'&&max>0?`<div class="swrow"><div class="tx">Refund ${money(max)} to card<small>Takes 5 to 7 days to arrive</small></div><input type="checkbox" class="sw" id="cRefund" aria-label="Refund to card" checked></div>`:''}`
     : a==='refund' ? `<div class="grid2" style="gap:8px"><label class="rad"><input type="radio" name="rt" value="full" checked onchange="rfMode(${max})">Full · ${money(max)}</label><label class="rad"><input type="radio" name="rt" value="part" onchange="rfMode(${max})">Part of it</label></div>
       <div class="hide" id="rPart"><label class="lbl12" for="ramt">Amount (£) <span class="req">*</span></label><input class="inp" id="ramt" type="number" step="0.01" min="0.01" max="${max}" placeholder="Up to ${max.toFixed(2)}" oninput="rfBtn(${max})"><div class="err-t" id="rErr">Enter an amount between £0.01 and ${money(max)}.</div></div>
       ${reasonFld(REFUND_REASONS,true)}<div class="sub2" style="white-space:normal;margin:0">${o.pay==='card'?'Goes back to the customer\'s card in 5 to 7 days.':'Paid in cash, so the restaurant gives the money back.'}</div>`
@@ -1027,7 +1030,7 @@ function rfMode(max){ $('#rPart').classList.toggle('hide',!rfPart()); $('#rErr')
 function rfBtn(max){ const a=rfPart()?+$('#ramt').value:max, ok=a>0&&a<=max; if(ok) $('#rErr').classList.remove('show'); $('#oaGo').textContent=ok?'Refund '+money(a):'Refund'; }
 function doReject(id){ const r=readReason(REJECT_REASONS); if(r===null) return;
   const o=ORDERS.find(x=>x.id===id); o.status='rejected'; o.reason=r; o.stageAt.rejected=Date.now();
-  o.log.push({t:Date.now(),txt:'Rejected by <b>Steve Harrington</b> (admin) — '+esc(r)});
+  o.log.push({t:Date.now(),txt:'Rejected by <b>'+esc(TK.me.n)+'</b> — '+esc(r)});
   if($('#cRefund') && $('#cRefund').checked){ o.refunded=o.total; o.log.push({t:Date.now()+1,txt:'Full refund of <b>'+money(o.total)+'</b> issued to card',sys:true}); }
   if($('#cNotify').checked) o.log.push({t:Date.now()+2,txt:'Customer notified by SMS & email',sys:true});
   closeModal(); render(); drawer(); toast('Order '+o.id+' rejected'); }
@@ -1035,7 +1038,7 @@ function doRefund(id,max){ const a=rfPart()?+(+$('#ramt').value).toFixed(2):max,
   $('#rErr').classList.toggle('show',bad); if(bad){ $('#ramt').focus(); return; } const r=readReason(REFUND_REASONS); if(r===null) return;
   const o=ORDERS.find(x=>x.id===id); o.refunded=+(o.refunded+a).toFixed(2); o.reason=r;
   if(o.refunded>=o.total){ o.status='refunded'; o.stageAt.refunded=Date.now(); }
-  o.log.push({t:Date.now(),txt:'Refund of <b>'+money(a)+'</b> issued by Steve Harrington — '+esc(r)});
+  o.log.push({t:Date.now(),txt:'Refund of <b>'+money(a)+'</b> issued by '+esc(TK.me.n)+' — '+esc(r)});
   closeModal(); render(); drawer(); toast(money(a)+' refunded on '+o.id); }
 function doDelete(id){ const k=ORDERS.findIndex(x=>x.id===id); ORDERS.splice(k,1); S.sel.delete(id); closeModal(); if(S.open===id) closeOrder(); render(); toast('Order '+id+' deleted'); }
 
@@ -1064,7 +1067,7 @@ function rowMenu(btn,id){ closeMenus(); const o=ORDERS.find(x=>x.id===id); let m
     <div class="sep"></div>${!whyNot(o,'complete')?`<button class="opt" onclick="manage('${id}','complete')"><span class="ms sm">done_all</span>Complete order…</button>`:''}
     ${!whyNot(o,'refund')?`<button class="opt" onclick="manage('${id}','refund')"><span class="ms sm">undo</span>Refund order…</button>`:''}
     ${!whyNot(o,'reject')?`<button class="opt" style="color:var(--red)" onclick="manage('${id}','reject')"><span class="ms sm">block</span>Reject order…</button>`:''}
-    <button class="opt" style="color:var(--red)" onclick="manage('${id}','delete')"><span class="ms sm">delete</span>Delete test order…</button>`);
+    ${!whyNot(o,'delete')?`<button class="opt" style="color:var(--red)" onclick="manage('${id}','delete')"><span class="ms sm">delete</span>Delete test order…</button>`:''}`);
   m.classList.add('show'); }
 function renderKeepFocus(){ const pos=$('#q').selectionStart; render(); const q=$('#q'); if(q){ q.focus(); q.setSelectionRange(pos,pos); } }
 function copy(t){ navigator.clipboard && navigator.clipboard.writeText(t).catch(()=>{}); toast('Copied '+t); }
@@ -1094,7 +1097,6 @@ $('#notesX').onclick = () => $('#notes').classList.remove('show');
 
 function render(){ setHead(); ({all:renderAll, live:renderLive, partners:renderPartners, tables:renderTables})[S.view](); }
 try { const pf = sessionStorage.getItem('dgPartner'); if(pf){ sessionStorage.removeItem('dgPartner'); if(PARTNERS.find(p=>p.n===pf)) S.partners.add(pf); else S.q = pf; } } catch(e) {}
-if(TK.me.role==='dept') location.replace('tickets.html#team'); // other departments have no Orders menu
 TK.shell(); route();
 setInterval(()=>{ TK.tick(); if(!document.querySelector('.menu.show') && !['q','tbq','pq','lq'].includes(document.activeElement.id) && !$('#modal').classList.contains('show')) render(); const nt=$('#noteTx'); if(S.open && !(nt&&nt.value)) drawer(); }, 30000); // keep a half-written note
 </script>

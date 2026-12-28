@@ -139,10 +139,11 @@
     <li><b>Priority:</b> Normal or Urgent.</li>
     <li><b>Attachments:</b> up to 3 JPG, PNG or PDF files, 5 MB each.</li>
     <li><b>Issue list:</b> each issue picks a team, which can be changed.</li>
-    <li><b>Refunds on a ticket:</b> only Finance and the super admin.</li>
+    <li><b>Refunds on a ticket:</b> only roles with the <b>Refund customers</b> permission. Finance has it today.</li>
   </ol>
 </div>
 
+<script src="roles.js"></script>
 <script src="orders-data.js"></script>
 <script src="tickets.js"></script>
 <script>
@@ -151,19 +152,20 @@ const V={view:'history',id:'',tab:{history:'all',team:'wait'},q:'',team:'',by:''
 const PER=10;
 const TITLES={raise:'Raise Ticket',history:'Ticket History',team:'Team Tickets'};
 const {TEAMS,ISSUES,user}=TK;
+const gets=()=>!TK.isSuper()&&!!AC.role(TK.me.role).recv; // this role gets tickets, so it has a Team Tickets page
 const bySm=t=>esc(user(t.by).n);
 
 /* ---------- shell ---------- */
 function route(){ const [v,id='']=(location.hash||'#history').slice(1).split('/'); const was=V.view;
-  V.view=v==='t'?'t':TITLES[v]?v:'history'; if(V.view==='team'&&TK.isSuper()) V.view='history'; V.id=id;
+  V.view=v==='t'?'t':TITLES[v]?v:'history'; if(V.view==='team'&&!gets()) V.view='history'; V.id=id;
   if(was!==V.view&&V.view!=='t'&&was!=='t'){ V.q=V.team=V.by=''; V.page=1; } closeModal(); $('#app').classList.remove('nav-open'); render(); window.scrollTo(0,0); }
 window.addEventListener('hashchange',route);
-function head(){ const t=V.view==='t'?TK.byId(V.id):null, back=TK.isSuper()||(t&&t.by===TK.me.id)?'history':'team';
+function head(){ const t=V.view==='t'?TK.byId(V.id):null, back=!gets()||(t&&t.by===TK.me.id)?'history':'team';
   $('#crumbs').innerHTML=`<a class="crumb" href="#history">Tickets</a><span class="ms sm crumb-sep">chevron_right</span>${V.view==='t'?`<a class="crumb" href="#${back}">${TITLES[back]}</a><span class="ms sm crumb-sep">chevron_right</span>`:''}`;
   const ti=V.view==='t'?V.id:TITLES[V.view]; $('#pageTitle').textContent=ti; document.title=ti+' · DeliveryGuru Admin';
   $('#headActs').innerHTML=V.view==='raise'?'':`<a class="btn btn-primary" href="#raise"><span class="ms">add</span>Raise ticket</a>`;
   $$('#tkSub a').forEach(a=>a.classList.toggle('sel',a.dataset.v===(V.view==='t'?back:V.view)));
-  $('#navTeam').classList.toggle('hide',TK.isSuper());
+  $('#navTeam').classList.toggle('hide',!gets());
   const badge=(id,n,t)=>{ const e=$(id); e.textContent=n; e.title=t; e.classList.toggle('hide',!n); };
   badge('#cHist',TK.isSuper()?TK.all().filter(x=>x.st==='escalated').length:TK.raised().filter(TK.unread).length,TK.isSuper()?'Escalated tickets':'New updates'); badge('#cTeam',TK.teamList().filter(TK.waiting).length,'Waiting for a reply'); }
 function render(){ head(); ({raise:pgRaise,history:pgList,team:pgList,t:pgTicket})[V.view](); }
@@ -229,7 +231,7 @@ function pgTicket(){ const t=TK.byId(V.id);
         <div class="repf"><span class="hint">${act&&!mine&&TK.waiting(t)?'Replying also accepts the ticket.':''}</span><button class="btn btn-primary" onclick="doReply()"><span class="ms">send</span>Send reply</button></div></div>`:''}</section></div>
     <aside class="tcol"><section class="sec"><div class="sec-h"><span class="ms">confirmation_number</span>Ticket details</div><div class="sec-b dl">
         ${kv('Raised by',`${bySm(t)}<small>${user(t.by).title}</small>`)}${kv('Sent to',`${TEAMS[t.team].n}<small>${esc(TK.toName(t))}</small>`)}${t.who?kv('Accepted by',esc(user(t.who).n)):''}${kv('Raised',when(t.at))}${TK.waiting(t)?kv('Reply due by',`<span class="${t.st==='escalated'?'pg-bad':''}">${when(t.due)}</span>`):''}${kv('Priority '+TK.SUG,t.pri==='urgent'?'Urgent':'Normal')}${t.outcome?kv('Result',esc(t.outcome)):''}</div></section>
-      ${o?`<section class="sec"><div class="sec-h"><span class="ms">receipt_long</span>Order ${o.id}<span class="grow"></span>${TK.me.role!=='dept'?`<a class="btn btn-sm btn-sec" href="index.html#all/${o.id}">Open order</a>`:''}</div><div class="sec-b dl">
+      ${o?`<section class="sec"><div class="sec-h"><span class="ms">receipt_long</span>Order ${o.id}<span class="grow"></span>${AC.lvl('o.all')?`<a class="btn btn-sm btn-sec" href="index.html#all/${o.id}">Open order</a>`:''}</div><div class="sec-b dl">
         ${kv('Customer',`${esc(o.name)}<small><a href="tel:${o.phone}">${o.phone}</a></small><small>${esc(o.email)}</small>`)}${kv('Restaurant',`${esc(o.partner)}<small><a href="tel:${o.pph.replace(/\s/g,'')}">${o.pph}</a></small>`)}${kv('Placed',when(o.placed))}${kv('Items',o.items.map(i=>`${i[0]}× ${esc(i[1])}`).join('<br>'))}${kv('Total',`${money(o.total)}<small>${o.pay==='card'?'Paid by card':o.paid?'Cash, paid':'Cash, not paid yet'}${o.refunded?` · ${money(o.refunded)} refunded`:''}</small>`)}</div></section>`:''}</aside></div>`; }
 const when=TK.when, first=id=>TK.first(user(id).n), cur=()=>TK.byId(V.id);
 const kv=(k,v)=>`<div class="kvr"><span>${k}</span><div>${v}</div></div>`;
@@ -240,7 +242,7 @@ function quick(i){ const r=$('#rp'); r.value=quicks(cur())[i]; V.draft[V.id]=r.v
 function doReply(){ const r=$('#rp'); if(!r.value.trim()){ r.nextElementSibling.classList.add('show'); r.focus(); return; } const t=cur(); TK.reply(t,r.value); delete V.draft[V.id]; done(t.by===TK.me.id?'Reply sent':`Reply sent. ${first(t.by)} has been notified`); }
 const mh=t=>`<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div>`;
 const mf=(l,fn)=>`<div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" id="mGo" onclick="${fn}">${l}</button></div>`;
-/* resolve: say what the result was; Finance and the super admin can refund here */
+/* resolve: say what the result was; roles with the refund permission can refund here */
 function mdResolve(k='fixed'){ const t=cur(), o=t.order, rf=TK.canRefund(t), opts=[['fixed','Fixed'],...(isBug(t)?[['notbug','Not a bug']]:[]),...(rf?[['refund','Refund the customer']]:[]),['none','No action needed']];
   modal(`${mh('Resolve '+t.id)}<div class="mdl-b"><div class="radios" role="radiogroup" aria-label="Result">${opts.map(([v,l])=>`<label class="rad"><input type="radio" name="rs" value="${v}" ${v===k?'checked':''} onchange="rsMode()">${l}</label>`).join('')}</div>
     ${rf?`<div id="rsR"><label class="fl" for="rsA">Amount to refund (£)</label><input class="inp" id="rsA" type="number" step="0.01" min="0.01" max="${TK.left(o)}" value="${TK.left(o).toFixed(2)}" oninput="rsMode()"><div class="err-t" id="rsE">Enter an amount between £0.01 and ${money(TK.left(o))}.</div><div class="hint">Goes back to ${TK.first(o.name)}'s card in ${TK.REFUND_DAYS}.</div></div>`:''}
