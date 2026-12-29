@@ -1,6 +1,6 @@
 /* ================= Partner panel → Manage drill-in screens =================
    Pattern: clicking a Manage tile replaces the side panel content with that screen.
-   ← Back returns to the partner overview. Form screens (hours, delivery, add-ons,
+   ← Back returns to the partner overview. Form screens (add-ons,
    bank, branding) have Save/Cancel and warn before losing unsaved changes.
    List screens (menu, users, reviews, coupons) act instantly with an Undo toast. */
 const MG=[['offers','local_offer','Offers & coupons'],['hours','schedule','Opening hours'],['delivery','local_shipping','Delivery charges'],
@@ -23,7 +23,7 @@ function M(p){ if(p.m) return p.m;
   let iid=1; const menu=p.steps.menu?Object.entries(CATS).map(([c,items])=>({name:c,items:items.map(n=>({id:iid++,name:n,price:+(c==='Drinks'?1.2+r()*1.3:c==='Sides'||c==='Desserts'?2.5+r()*2.5:c==='Starters'?3.5+r()*3:7.5+r()*6).toFixed(2),avail:r()>.1}))})):[];
   const day=o=>({open:o,s:o?[['12:00','23:00']]:[]});
   const hours=p.steps.hours?DAYS.map((d,i)=>i===0&&r()<.4?day(false):i>=4?{open:true,s:[['12:00','00:00']]}:day(true)):null;
-  const bands=p.steps.delivery?[{to:2,fee:p.deliveryFee-0.5>0?p.deliveryFee-0.5:1},{to:4,fee:p.deliveryFee},{to:6,fee:p.deliveryFee+1}]:[];
+  const bands=p.steps.delivery?[{to:2,fee:p.deliveryFee-0.5>0?p.deliveryFee-0.5:1,min:p.minOrder},{to:4,fee:p.deliveryFee,min:p.minOrder},{to:6,fee:p.deliveryFee+1,min:p.minOrder}]:[];
   const owner=p.name.split(' ')[0];
   const users=[{name:pk(['Imran','Ali','Sana','Raj','Amir','Leila'])+' '+pk(['Khan','Ahmed','Singh','Malik','Patel']),email:p.email,role:'Owner',status:p.status==='development'?'invited':'active',last:p.status==='active'?NOW-Math.floor(r()*72)*3600000:null}];
   if(p.status==='active') users.push({name:pk(['Hassan','Priya','Omar','Neha'])+' '+pk(['Butt','Shah','Kaur']),email:'manager@'+(domain(p.url)||owner.toLowerCase()+'.co.uk'),role:'Manager',status:'active',last:NOW-Math.floor(r()*240)*3600000},{name:'Kitchen tablet',email:'kitchen@'+(domain(p.url)||owner.toLowerCase()+'.co.uk'),role:'Staff',status:'active',last:NOW-Math.floor(r()*30)*60000});
@@ -36,11 +36,17 @@ function M(p){ if(p.m) return p.m;
   const offer={on:p.status==='active'&&r()<.7,pct:pk([10,15,20]),min:pk([0,15,20]),until:''};
   const banners={home:p.steps.profile?3:0,menu:p.steps.profile?2:0,offer:p.status==='active'?1:0};
   const brand={logo:null,banners:Object.fromEntries(Object.entries(banners).map(([k,n])=>[k,Array.from({length:n},(_,i)=>({src:'assets/banner.jpg',name:`${k}-banner-${i+1}.jpg`}))])),about:p.steps.profile?`${p.name} has served ${p.city} since ${new Date(p.joined).getFullYear()}, cooking fresh ${p.cuisine.toLowerCase()} food to order.`:''};
-  p.m={menu,hours,closures:p.steps.hours?[{date:'2026-12-25',reason:'Christmas Day'}]:[],bands,freeOver:'',delMin:p.minOrder,eta:45,users,reviews,addons,bank,coupons,offer,brand};
+  p.m={menu,hours,closures:p.steps.hours?[{date:'2026-12-25',reason:'Christmas Day'}]:[],bands,users,reviews,addons,bank,coupons,offer,brand};
   return p.m; }
 
 /* ---------- navigation ---------- */
-function mg(k){ closeMenus(); S.mg=k; D=null; dirty=false; ui={}; mgRender(); const b=$('#mgb'); if(b) b.scrollTop=0; setTimeout(()=>{ const f=$('#mgBack'); f&&f.focus(); },30); }
+/* opening hours and delivery charges have their own pages, for every restaurant */
+const OWN={hours:['p.hours','Opening Hours','opening-hours.html'],delivery:['p.charges','Delivery & Charges','delivery-charges.html']};
+function goPage(p,k){ closeMenus(); const [r,n,u]=OWN[k]; if(!AC.lvl(r)) return toast(`Your role can't open ${n}`);
+  if(!p.rid){ const m=M(p); p.rid=p.id; addRest({id:p.id,n:p.name,town:p.city,c:p.cuisine==='—'?[]:p.cuisine.split(', ')});
+    if(m.hours) HR.put(p.id,{del:m.hours,col:null,off:m.closures.map(c=>({to:'',...c}))}); if(m.bands.length) DC.put(p.id,{type:'mi',pc:[],mi:m.bands}); }
+  location.href=u+'#'+p.rid; }
+function mg(k){ if(OWN[k]) return goPage(curP(),k); closeMenus(); S.mg=k; D=null; dirty=false; ui={}; mgRender(); const b=$('#mgb'); if(b) b.scrollTop=0; setTimeout(()=>{ const f=$('#mgBack'); f&&f.focus(); },30); }
 function guard(fn){ if(!dirty) return fn(); pend=fn;
   modal(`<div class="mdl-h"><h3>Discard unsaved changes?</h3></div><div class="mdl-b">Your changes to <b>${MG.find(m=>m[0]===S.mg)[2]}</b> haven't been saved.</div>
   <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Keep editing</button><button class="btn btn-danger" onclick="dirty=false;closeModal();pend()">Discard changes</button></div>`); }
@@ -63,7 +69,7 @@ function mgRender(keep){ const p=curP(); if(!p||!S.mg) return; const [k,i,l]=MG.
 const re=()=>mgRender(true);
 function mgCancel(){ guard(()=>{ D=null; dirty=false; ui.eg=null; if(S.mg==='bank'&&ui.bedit){ ui.bedit=0; mgRender(true); } else { S.mg=null; panel(); } }); }
 function mgHint(p,k){ const m=M(p), h=(t,w)=>`<span class="hint ${w?'w':''}">${t}</span>`;
-  if(k==='hours'&&!m.hours) return h('Not set',1); if(k==='delivery'&&!m.bands.length) return h('Not set',1); if(k==='bank'&&!m.bank) return h('Missing',1);
+  if(k==='hours'&&!p.steps.hours) return h('Not set',1); if(k==='delivery') return p.steps.delivery?h('By '+(DC.type(p.rid)==='pc'?'postcode':'miles')):h('Not set',1); if(k==='bank'&&!m.bank) return h('Missing',1);
   if(k==='menu'){ if(!m.menu.length) return h('Empty',1); const so=m.menu.flatMap(c=>c.items).filter(i=>!i.avail).length; return so?h(so+' sold out',1):''; }
   if(k==='reviews'){ const n=m.reviews.filter(r=>!r.reply&&!r.hidden).length; return n?h(n+' to reply'):''; }
   if(k==='offers'&&m.offer.on) return h(m.offer.pct+'% live');
@@ -99,57 +105,6 @@ function offerSave(){ const p=curP(), o=M(p).offer, pct=+$('#ofPct').value, min=
   if(to&&new Date(to)<new Date(new Date().toDateString())) return err('End date is in the past.');
   Object.assign(o,{pct,min,until:to}); ui.offerEdit=0; logIt(p,`Discount set to <b>${pct}%</b> by ${who}`); re(); toast('Discount saved'+(pct>30?' · over 30%, check with the partner':'')); }
 function couponToggle(i){ const p=curP(), c=M(p).coupons[i]; c.on=!c.on; re(); toast(`${c.code} ${c.on?'resumed':'paused'}`,()=>{ c.on=!c.on; re(); }); }
-
-/* ---------- 2. Opening hours ---------- */
-VIEW.hours=p=>{ const m=M(p); if(!D) D={hours:cp(m.hours||DAYS.map(()=>({open:false,s:[]}))),closures:cp(m.closures)};
-  const unset=!m.hours&&D.hours.every(d=>!d.open);
-  const total=D.hours.reduce((t,d)=>t+(d.open?d.s.reduce((a,[f,to])=>{ let x=mins(to)-mins(f); if(x<=0) x+=1440; return a+x; },0):0),0);
-  return {foot:foot('Save hours'),body:`
-  ${unset?`<div class="note"><span class="ms">info</span><div>No opening hours yet. Customers can't order until hours are set. <button class="linkb" onclick="hoursTpl()">Use 12:00–23:00 every day</button></div></div>`:''}
-  <section class="sec"><div class="sec-h"><span class="ms">calendar_view_week</span>Weekly hours<span class="grow"></span><span class="sub2" style="margin:0;font-weight:400">${D.hours.filter(d=>d.open).length} days · ${Math.round(total/60)} h a week</span></div><div class="sec-b" style="padding:4px 16px">
-    ${D.hours.map((d,i)=>`<div class="day ${d.open?'':'closed'}"><label class="dname"><input type="checkbox" class="sw" ${d.open?'checked':''} onchange="dayOpen(${i},this.checked)"><span>${DAYS[i]}</span></label>
-      <div class="sess">${d.open?d.s.map(([f,t],j)=>`<div class="ses"><input class="inp tm" type="time" value="${f}" aria-label="${DAYS[i]} opens" onchange="D.hours[${i}].s[${j}][0]=this.value;mark();re()"><span class="to">to</span><input class="inp tm" type="time" value="${t}" aria-label="${DAYS[i]} closes" onchange="D.hours[${i}].s[${j}][1]=this.value;mark();re()">${mins(t)<=mins(f)?'<span class="nx" title="Closes after midnight">next day</span>':''}${j===d.s.length-1&&d.s.length<3?`<button class="icb" title="Add split hours (e.g. lunch and dinner)" aria-label="Add split hours for ${DAYS[i]}" onclick="D.hours[${i}].s.push(['17:00','22:00']);mark();re()"><span class="ms">add</span></button>`:''}${d.s.length>1?`<button class="icb" aria-label="Remove session" onclick="D.hours[${i}].s.splice(${j},1);mark();re()"><span class="ms">close</span></button>`:''}</div>`).join(''):'<span class="dimtxt">Closed</span>'}</div>
-      ${d.open?`<button class="icb" title="Copy ${DAYS[i]} to all days" aria-label="Copy ${DAYS[i]} to all days" onclick="copyDay(${i})"><span class="ms">content_copy</span></button>`:'<span style="width:28px"></span>'}</div>`).join('')}
-  </div></section>
-  <div class="note hide" id="mgErr"></div>
-  <section class="sec"><div class="sec-h"><span class="ms">event_busy</span>Holiday closures</div><div class="sec-b">
-    ${D.closures.length?D.closures.map((c,i)=>`<div class="crow"><span class="ms" style="color:var(--ink-3)">event</span><b>${fmtDate(new Date(c.date).getTime())}</b><span class="grow">${esc(c.reason||'Closed')}</span><button class="icb" aria-label="Remove closure" onclick="D.closures.splice(${i},1);mark();re()"><span class="ms">delete</span></button></div>`).join(''):'<p class="sub2" style="margin:0 0 12px">No closures planned.</p>'}
-    <div class="g3" style="grid-template-columns:160px 1fr auto;align-items:end;margin-top:8px">${fld('Date',`<input class="inp" type="date" id="clD">`)}${fld('Reason (optional)',`<input class="inp" id="clR" placeholder="e.g. Staff holiday">`)}<button class="btn btn-sec" onclick="addClosure()">Add</button></div>
-  </div></section>`}; };
-const mins=t=>{ const [h,m]=t.split(':').map(Number); return h*60+m; };
-function dayOpen(i,on){ const d=D.hours[i]; d.open=on; if(on&&!d.s.length) d.s=[['12:00','23:00']]; mark(); re(); }
-function copyDay(i){ const src=D.hours[i]; D.hours.forEach((d,j)=>{ if(j!==i){ d.open=true; d.s=cp(src.s); } }); mark(); re(); toast(`${DAYS[i]}'s hours copied to every day`); }
-function hoursTpl(){ D.hours=DAYS.map(()=>({open:true,s:[['12:00','23:00']]})); mark(); re(); }
-function addClosure(){ const d=$('#clD').value; if(!d) return err('Pick a date for the closure.'); if(D.closures.some(c=>c.date===d)) return err('That date is already in the list.'); D.closures.push({date:d,reason:$('#clR').value.trim()}); D.closures.sort((a,b)=>a.date.localeCompare(b.date)); mark(); re(); }
-SAVE.hours=()=>{ const p=curP();
-  for(const [i,d] of D.hours.entries()){ if(!d.open) continue; for(const [f,t] of d.s){ if(f===t) return err(`${DAYS[i]}: opening and closing time are the same.`); }
-    const iv=d.s.map(([f,t])=>{ const a=mins(f); let b=mins(t); if(b<=a) b+=1440; return [a,b]; }).sort((x,y)=>x[0]-y[0]);
-    for(let k=1;k<iv.length;k++) if(iv[k][0]<iv[k-1][1]) return err(`${DAYS[i]}: split hours overlap.`); }
-  if(!D.hours.some(d=>d.open)) return err('Open at least one day, or de-activate the partner instead.');
-  const m=M(p); m.hours=D.hours; m.closures=D.closures; logIt(p,`Opening hours updated by ${who}`); done(p,'Opening hours saved','hours'); };
-
-/* ---------- 3. Delivery charges ---------- */
-VIEW.delivery=p=>{ const m=M(p); if(!D) D={bands:cp(m.bands),min:m.delMin,free:m.freeOver,eta:m.eta};
-  const last=D.bands.length?D.bands[D.bands.length-1].to:0;
-  return {foot:foot('Save charges'),body:`
-  ${!p.svc.delivery?`<div class="note"><span class="ms">info</span><div>Delivery is <b>off</b> for this partner, so customers won't see these charges. <button class="linkb" onclick="setSvc(${p.id},'delivery',true);S.mg='delivery';re()">Turn delivery on</button></div></div>`:''}
-  <section class="sec"><div class="sec-h"><span class="ms">radar</span>Charge by distance</div><div class="sec-b">
-    ${D.bands.length?`<table class="mini bands"><thead><tr><th>From</th><th>Up to (miles)</th><th>Delivery fee (£)</th><th></th></tr></thead><tbody>${D.bands.map((b,i)=>`<tr><td class="dimtxt">${i?D.bands[i-1].to:0} mi</td><td><input class="inp" type="number" step="0.5" min="0.5" value="${b.to}" aria-label="Band ${i+1} up to miles" onchange="D.bands[${i}].to=+this.value;mark();re()"></td><td><input class="inp" type="number" step="0.1" min="0" value="${(+b.fee).toFixed(2)}" aria-label="Band ${i+1} fee" oninput="D.bands[${i}].fee=+this.value;mark()"></td><td><button class="icb" aria-label="Remove band" onclick="D.bands.splice(${i},1);mark();re()"><span class="ms">delete</span></button></td></tr>`).join('')}</tbody></table>`
-      :`<p class="sub2" style="white-space:normal;margin:0 0 10px">No distance bands yet. <button class="linkb" onclick="D.bands=[{to:2,fee:1.5},{to:4,fee:2.5},{to:6,fee:3.5}];mark();re()">Use standard bands (0–2, 2–4, 4–6 miles)</button></p>`}
-    <button class="linkb" style="margin-top:10px" onclick="D.bands.push({to:(D.bands.length?D.bands[D.bands.length-1].to:0)+2,fee:D.bands.length?+D.bands[D.bands.length-1].fee+1:2});mark();re()"><span class="ms">add</span>Add distance band</button>
-    ${D.bands.length?`<div class="preview"><span class="ms">map</span><span>Customers up to <b>${last} miles</b> away can order delivery. Further away, only collection is offered.</span></div>`:''}
-  </div></section>
-  <div class="note hide" id="mgErr"></div>
-  <section class="sec"><div class="sec-h"><span class="ms">rule</span>Delivery rules</div><div class="sec-b"><div class="g3">
-    ${fld('Minimum order for delivery (£)',`<input class="inp" type="number" min="0" step="0.5" value="${D.min}" oninput="D.min=+this.value;mark()">`)}
-    ${fld('Free delivery over (£)',`<input class="inp" type="number" min="0" step="1" value="${D.free}" placeholder="Not offered" oninput="D.free=this.value;mark()">`,'Optional')}
-    ${fld('Estimated delivery time (min)',`<input class="inp" type="number" min="10" step="5" value="${D.eta}" oninput="D.eta=+this.value;mark()">`)}
-  </div></div></section>`}; };
-SAVE.delivery=()=>{ const p=curP(); if(!D.bands.length) return err('Add at least one distance band.');
-  for(let i=0;i<D.bands.length;i++){ const b=D.bands[i]; if(!(b.to>0)) return err(`Band ${i+1}: distance must be more than 0.`); if(i&&b.to<=D.bands[i-1].to) return err(`Band ${i+1}: must reach further than ${D.bands[i-1].to} miles.`); if(!(b.fee>=0)) return err(`Band ${i+1}: fee can't be empty or negative.`); }
-  if(D.free!==''&&+D.free<=D.min) return err('"Free delivery over" must be higher than the minimum order.');
-  const m=M(p); Object.assign(m,{bands:D.bands,delMin:D.min,freeOver:D.free,eta:D.eta}); p.deliveryFee=D.bands[0].fee; p.minOrder=D.min;
-  logIt(p,`Delivery charges updated by ${who}`); done(p,'Delivery charges saved','delivery'); };
 
 /* ---------- 4. Menu items ---------- */
 VIEW.menu=p=>{ const m=M(p); const q=(ui.q||'').toLowerCase(), cat=ui.cat||'all';
@@ -311,7 +266,7 @@ SAVE.brand=()=>{ const p=curP(); M(p).brand=D; logIt(p,`Branding updated by ${wh
 const _openP=openP; openP=function(id){ if(S.mg&&dirty&&S.open!==id) return guard(()=>{ S.mg=null; _openP(id); }); S.mg=null; _openP(id); };
 const _closeP=closeP; closeP=function(){ guard(()=>{ S.mg=null; D=null; _closeP(); }); };
 $('#scrim').onclick=()=>closeP();
-function openManage(id,k){ openP(id); mg(k); }
+function openManage(id,k){ if(OWN[k]) return goPage(P.find(x=>x.id===id),k); openP(id); mg(k); }
 document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!S.mg||$('#modal').classList.contains('show')) return;
   e.stopImmediatePropagation(); if($('.menu.show')) return closeMenus(); if(ui.ep){ ui.ep=0; return re(); } if(ui.rr){ ui.rr=0; return re(); } mgBack(); },true);
 window.addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });

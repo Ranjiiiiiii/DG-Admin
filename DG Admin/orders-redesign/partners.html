@@ -103,7 +103,6 @@ table.mini{width:100%;border-collapse:collapse;font-size:14px}
 table.mini th{text-align:left;font-size:12px;font-weight:500;color:var(--ink-3);padding:10px 16px;border-bottom:1px solid var(--border)}
 table.mini td{padding:10px 16px;border-bottom:1px solid var(--border-2)}
 table.mini tr:last-child td{border-bottom:0}
-table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px}
 .code{font-family:ui-monospace,Menlo,monospace;background:var(--head);border:1px dashed #cdd0d7;border-radius:4px;padding:2px 8px;font-size:13px}
 .mono{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
 .day{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--border-2)}
@@ -188,8 +187,8 @@ table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px
               <a href="partners.html" class="sel">Partner List</a>
               <a href="#" onclick="addPartner();return false">Add Partner</a>
               <a href="offers.html">Offers &amp; Coupons</a>
-              <a href="#" onclick="toast('Opens Delivery & Service Charges');return false">Delivery &amp; Charges</a>
-              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="delivery-charges.html">Delivery &amp; Charges</a>
+              <a href="opening-hours.html">Opening Hours</a>
               <a href="cuisines.html">Cuisines</a>
               <a href="faqs.html">FAQs</a>
             </div>
@@ -276,6 +275,8 @@ table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px
 
 <script src="roles.js"></script>
 <script src="cuisines-data.js"></script>
+<script src="hours-data.js"></script>
+<script src="charges-data.js"></script>
 <script>
 /* ================= Mock data (names / fields mirror the live admin) ================= */
 let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -354,6 +355,11 @@ function mk(id,name,phone,pc,url,cuisine,status){
 /* changes made in this browser tab are kept, so they are still here after visiting another page */
 AC.get('dgPartnerList',[]).forEach(k=>{ const p=P.find(p=>p.id===k.id); p?Object.assign(p,k):P.unshift(k); });
 P.forEach(p=>{ const r=PT.find(r=>r.id===p.rid||r.id===p.id||(!p.rid&&r.n0===p.name)); if(r){ p.rid=r.id; p.cuisine=r.c.join(', ')||'—'; } }); // from the Cuisines page
+/* from the Opening Hours and Delivery Charges pages: whether they are set, and who is open right now */
+P.forEach(p=>{ if(!p.rid) return; [['hours',HR,'Opening hours'],['delivery',DC,'Delivery charges']].forEach(([k,D,n])=>{ const on=D.has(p.rid);
+  if(on&&!p.steps[k]&&D.saved(p.rid)){ p.log.push({txt:`Checklist: <b>${n} set</b> done`}); p.steps[k]=true; if(p.status==='development'&&STEPS.filter(([k])=>p.steps[k]).length>=4){ p.status='waiting'; p.log.push({txt:'Moved to <b>Waiting</b> automatically'}); } }
+  p.steps[k]=on; });
+  if(p.status==='active'&&!p.log.length){ const s=HR.now(p.rid); p.open=!!s&&s.open; } });
 addEventListener('pagehide',()=>{ try{ sessionStorage.setItem('dgPartnerList',JSON.stringify(P.filter(p=>p.log.length),(k,v)=>typeof v==='string'&&v.startsWith('blob:')?(k==='logo'?null:'assets/banner.jpg'):v)); }catch(e){} }); // uploaded pictures only last until the page closes
 const STATUS = {active:{label:'Active',tag:'ok'}, development:{label:'Development',tag:'info'}, waiting:{label:'Waiting',tag:'warn'}, deactivated:{label:'De-activated',tag:'grey'}};
 const SVC = [['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
@@ -502,7 +508,7 @@ function panel(){
 
     <section class="sec"><div class="sec-h"><span class="ms">payments</span>Business &amp; Pricing</div><div class="sec-b"><div class="kgrid">
       ${kv('Commission',p.commission+'%')}${kv('VAT',p.vat+'%')}${kv('Device cost',money(p.device))}
-      ${kv('Delivery charge',money(p.deliveryFee))}${kv('Minimum order',money(p.minOrder))}${kv('Minimum cash order',money(p.minCash))}
+      ${kv('Delivery charge',p.rid&&DC.has(p.rid)?`${DC.sum(p.rid)} <span class="dimtxt">by ${DC.type(p.rid)==='pc'?'postcode':'miles'}</span>`:money(p.deliveryFee))}${kv('Minimum order',money(p.minOrder))}${kv('Minimum cash order',money(p.minCash))}
       ${kv('Service charge',money(p.serviceFee))}${kv('Online order fee',money(p.onlineFee))}${kv('Carry bag fee',money(p.carry))}
       ${kv('Min fee',money(p.minFee))}${kv('Installations pending',p.installPending)}${kv('Partner since',fmtDate(p.joined))}
     </div></div></section>
@@ -562,8 +568,6 @@ function fromEdit(v,sec){ const p=P.find(x=>x.id===v.id); if(!p) return; const m
     if(v.status==='active') STEPS.forEach(([k])=>p.steps[k]=true); if(v.status==='deactivated'){ p.popular=false; p.deactReason=v.deactReason||'Other'; } p.status=v.status; }
   if((domain(p.url)||'')!==v.url) p.url=v.url?'https://'+v.url+'/':null;
   const f=v.fees, b=v.biz;
-  if(f.deliveryCharge!==p.deliveryFee){ const d=f.deliveryCharge-p.deliveryFee; m.bands.forEach(x=>x.fee=Math.max(0,+(x.fee+d).toFixed(2))); }
-  if(f.minOrderFee!==p.minOrder) m.delMin=f.minOrderFee;
   Object.assign(p,{rid:v.rid,name:v.name,cuisine:v.cuisine.join(', '),city:v.city,pc:v.postcode,addr:[v.address,v.city,v.postcode].filter(Boolean).join(', '),svc:Object.fromEntries(Object.entries(v.svc).map(([k,o])=>[k,!!o])),
     phone:v.landline1,mobile2:v.mobile2,email:v.email1,deliveryFee:f.deliveryCharge,minCash:f.minCash,minOrder:f.minOrderFee,serviceFee:f.serviceCharge,carry:f.carryBag,onlineFee:f.onlineFee,
     vat:b.vat,commission:b.commission,device:b.deviceCost,installPending:b.installs,minFee:b.minFee,
@@ -593,6 +597,7 @@ function rowMenu(btn,id){ closeMenus(); const p=P.find(x=>x.id===id); let m=$('#
     ${p.url?`<a class="opt" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="closeMenus()"><span class="ms sm">open_in_new</span>Open website</a>`:''}
     <button class="opt" onclick="closeMenus();toast('Owner: ${esc(p.email)} · ${esc(p.phone)}')"><span class="ms sm">contact_phone</span>Owner contact</button>
     <button class="opt" onclick="closeMenus();openManage(${id},'hours')"><span class="ms sm">schedule</span>Opening hours</button>
+    <button class="opt" onclick="closeMenus();openManage(${id},'delivery')"><span class="ms sm">delivery_dining</span>Delivery charges</button>
     <div class="sep"></div><button class="opt" onclick="statusModal(${id})"><span class="ms sm">swap_horiz</span>Change status…</button>
     ${p.status!=='deactivated'?`<button class="opt" style="color:var(--red)" onclick="statusModal(${id});setTimeout(()=>{const r=$('input[name=st][value=deactivated]');r.checked=true;r.dispatchEvent(new Event('change'))})"><span class="ms sm">block</span>De-activate…</button>`:''}`;
   m.classList.add('show'); }

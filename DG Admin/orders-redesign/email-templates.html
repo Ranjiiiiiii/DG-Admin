@@ -36,7 +36,14 @@ table.t.et{min-width:1020px}
 .warnline{font-size:12px;color:#b26b00;display:flex;align-items:center;gap:4px;margin-top:2px}.warnline .ms{font-size:14px}
 .acts3{display:flex;gap:6px;justify-content:flex-end}
 .stk{position:sticky;right:0;background:#fff;box-shadow:-8px 0 8px -8px rgba(0,0,0,.12)}
-thead .stk{background:#f47822}
+.t.et thead th.stk{background:linear-gradient(90deg,#e67323,#f47822)}
+/* when the seven columns do not fit, Type moves under the name and Last sent under the status, so nothing hides behind the buttons */
+.tblwrap{container-type:inline-size}.cmp{display:none}
+@container (max-width:1043px){table.t.et{min-width:0}.et .wide{display:none}.et .cmp{display:block}.et .cmp.in{display:inline}.tt b{max-width:210px}.t.et td{padding:10px 8px}.t.et thead th{padding:8px}.et .lng{display:none}}
+/* phone and tablet: each template is a block, with its buttons underneath instead of on top of the name */
+@container (max-width:700px){.et,.et tbody{display:block}.et thead{display:none}.et tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 12px;border-top:1px solid var(--border)}.et tbody tr:first-child{border-top:0}
+  .t.et td{height:auto;padding:0;border:0;white-space:normal}.t.et td:first-child{grid-column:1/-1;margin-bottom:4px}.t.et td:nth-child(6){grid-row:2/4;grid-column:2;text-align:right}.t.et td:nth-child(2){grid-column:1}.t.et td:nth-child(4){grid-column:1;text-align:left;font-size:12px;color:var(--ink-3)}.t.et td:nth-child(4) .sub2{display:none}
+  .t.et td.stk{position:static;box-shadow:none;grid-column:1/-1;margin-top:8px}.acts3{justify-content:flex-start}.tt b{max-width:none}.et .ed::before{content:"Edited "}}
 .et tbody tr:hover td.stk{background:#fffaf5}
 /* drawer preview */
 .pvwrap{background:#eef0f3;border-radius:8px;padding:16px;overflow:auto}
@@ -177,13 +184,13 @@ function render(){ const L=view(), base=TPL.filter(t=>(!S.rest||t.pid===S.rest)&
   $('#cnt').textContent=filt?`${L.length} template${L.length===1?'':'s'} match`:`${L.length} template${L.length===1?'':'s'}`;
   const pages=Math.max(1,Math.ceil(L.length/S.per)); S.page=Math.min(Math.max(1,S.page),pages); const st=(S.page-1)*S.per, shown=L.slice(st,st+S.per);
   const th=(k,l,c='')=>`<th class="sort ${S.sort.k===k?'on':''} ${c}" onclick="sortBy('${k}')" aria-sort="${S.sort.k===k?(S.sort.d>0?'ascending':'descending'):'none'}">${l} <span class="ms">${S.sort.k===k?(S.sort.d>0?'arrow_upward':'arrow_downward'):'unfold_more'}</span></th>`;
-  $('#tbl').innerHTML=L.length?`<div class="tblwrap" style="margin:0 20px"><table class="t et"><thead><tr>${th('title','Template')}${th('rest','Restaurant')}<th>Type</th>${th('updated','Last edited')}${th('sent','Last sent')}<th>Status</th><th class="stk" style="text-align:right">Actions</th></tr></thead><tbody>
+  $('#tbl').innerHTML=L.length?`<div class="tblwrap" style="margin:0 20px"><table class="t et"><thead><tr>${th('title','Template')}${th('rest','Restaurant')}<th class="wide">Type</th>${th('updated','Last edited')}${th('sent','Last sent','wide')}<th>Status</th><th class="stk" style="text-align:right">Actions</th></tr></thead><tbody>
     ${shown.map(t=>{ const ty=ET_TYPES[t.type], n=t.status==='draft'?missing(t):0;
-      return `<tr data-id="${t.id}" onclick="openDr(${t.id})" tabindex="0" onkeydown="if(event.key==='Enter')openDr(${t.id})"><td><div class="tt"><span class="ic ic-${t.type}"><span class="ms">${ty.icon}</span></span><div style="min-width:0"><b title="${esc(t.f.title)}">${esc(t.f.title||'Untitled template')}</b>${n?`<div class="sub2">${n} field${n>1?'s':''} still to fill in</div>`:ended(t)?`<div class="warnline"><span class="ms">event_busy</span>Offer ended ${fmtD(new Date(t.f.ends+'T00:00'))}</div>`:''}</div></div></td>
-      <td>${esc(t.pid)}</td><td><span class="tag ${ty.tag} plain">${ty.lbl}</span></td>
-      <td>${fmtD(t.updated)}<div class="sub2">${ago(t.updated)}</div></td>
-      <td>${t.sent?`${fmtD(t.sent)}<div class="sub2">${ago(t.sent)}</div>`:'<span class="sub2" style="margin:0">Never sent</span>'}</td>
-      <td>${t.status==='active'?'<span class="tag ok">Active</span>':'<span class="tag grey">Draft</span>'}</td>
+      return `<tr data-id="${t.id}" onclick="openDr(${t.id})" tabindex="0" onkeydown="if(event.key==='Enter')openDr(${t.id})"><td><div class="tt"><span class="ic ic-${t.type}"><span class="ms">${ty.icon}</span></span><div style="min-width:0"><b title="${esc(t.f.title)}">${esc(t.f.title||'Untitled template')}</b>${n?`<div class="sub2"><span class="cmp in">${ty.lbl} · </span>${n} field${n>1?'s':''} <span class="lng">still </span>to fill in</div>`:ended(t)?`<div class="warnline"><span class="ms">event_busy</span>Offer ended ${fmtD(new Date(t.f.ends+'T00:00'))}</div>`:`<div class="sub2 cmp">${ty.lbl}</div>`}</div></div></td>
+      <td>${esc(t.pid)}</td><td class="wide"><span class="tag ${ty.tag} plain">${ty.lbl}</span></td>
+      <td class="ed">${fmtD(t.updated)}<div class="sub2">${ago(t.updated)}</div></td>
+      <td class="wide">${t.sent?`${fmtD(t.sent)}<div class="sub2">${ago(t.sent)}</div>`:'<span class="sub2" style="margin:0">Never sent</span>'}</td>
+      <td>${t.status==='active'?'<span class="tag ok">Active</span>':'<span class="tag grey">Draft</span>'}<div class="sub2 cmp">${t.sent?'Sent '+fmtD(t.sent).replace(' '+new Date().getFullYear(),''):'Never sent'}</div></td>
       <td class="stk" onclick="event.stopPropagation()"><div class="acts3"><a class="btn btn-sm btn-sec" href="email-template.html?id=${t.id}"><span class="ms sm">edit</span>Edit</a><button class="btn btn-sm btn-icon" title="Duplicate" aria-label="Duplicate ${esc(t.f.title)}" onclick="dup(${t.id})"><span class="ms">content_copy</span></button><button class="btn btn-sm btn-icon" title="Delete" aria-label="Delete ${esc(t.f.title)}" onclick="del(${t.id})"><span class="ms" style="color:var(--red)">delete</span></button></div></td></tr>`; }).join('')}
     </tbody></table></div>
     <div class="pager"><div class="info">Rows per page <select aria-label="Rows per page" onchange="S.per=+this.value;S.page=1;render()">${[10,25,50].map(n=>`<option ${S.per===n?'selected':''}>${n}</option>`).join('')}</select><span>Showing ${st+1}–${st+shown.length} of ${L.length}</span></div><span class="grow"></span>

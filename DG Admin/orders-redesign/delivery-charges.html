@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery Charges · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tickets.css">
+<style>
+/* restaurant picker */
+.pickbar{display:flex;align-items:flex-end;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.pickbar .f{display:flex;flex-direction:column;gap:6px;width:340px;max-width:100%}
+.cbx{position:relative}
+.cbx-b{height:40px;width:100%;display:flex;align-items:center;gap:8px;padding:0 10px 0 11px;border:1px solid var(--border);border-radius:5px;background:#fff;text-align:left;font-size:14px;color:var(--ink)}
+.cbx-b:focus-visible,.cbx-b[aria-expanded="true"]{border-color:var(--orange);outline:0}
+.cbx-b .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbx-b .ms{color:var(--ink-3)}
+.cbx-p{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:30;display:none;padding:6px}
+.cbx-p.show{display:block}.cbx-p .search{width:100%;margin-bottom:6px}
+.cbx-l{max-height:300px;overflow:auto;display:flex;flex-direction:column}
+.cbx-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.cbx-o .grow{flex:1;min-width:0}.cbx-o small{display:block;font-size:12px;color:var(--ink-3)}
+.cbx-o .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbx-o.act{background:var(--g100)}.cbx-o.sel{color:var(--orange);font-weight:500}.cbx-o.sel .n{color:var(--orange)}
+.cbx-o .ms{font-size:18px;color:var(--orange);visibility:hidden}.cbx-o.sel .ms{visibility:visible}
+.cbx-none{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+.cbx-b .ph{color:var(--g600)}.cbx-o .n.w{color:#8a6d0b}.cbx-o .n.on{color:#007a13}
+.pickbar{padding-bottom:4px}.now{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding-left:8px}.now:empty{display:none}.now .sub2{margin:0}.empty.first{padding:56px 20px 72px}
+.et{color:var(--ink-2);font-weight:500;font-size:15px}.lk{color:var(--orange);font-weight:500;text-decoration:none;border:0;background:none;padding:0}.lk:hover{text-decoration:underline}
+.stt{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--ink-3)}.stt i{width:8px;height:8px;border-radius:50%;background:#b5b5b5;flex:none}.stt.on{color:#007a13}.stt.on i{background:#48cb45}.stt.no{color:#8a6d0b}.stt.no i{background:#f7b731}
+/* the type in use, or the choice when there is none */
+.tyh{display:flex;align-items:center;gap:14px;margin:16px 20px 0;padding-top:20px;border-top:1px solid var(--border-2);flex-wrap:wrap}.tyh .grow{flex:1;min-width:180px}.tyh h3,.pick h3{margin:0;font-size:16px;font-weight:600;color:var(--ink)}.tyh .sub2{margin-top:2px}.tyh .acts{display:flex;gap:8px;flex-wrap:wrap}
+.tic{width:44px;height:44px;border-radius:8px;background:var(--orange-tint);color:var(--orange);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pick{margin:16px 20px 0;padding:32px 0 48px;border-top:1px solid var(--border-2);text-align:center}.pick p{margin:4px 0 20px;font-size:14px;color:var(--ink-3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto;text-align:left}.two button{display:flex;align-items:center;gap:14px;padding:18px 16px;border:1px solid var(--border);border-radius:8px;background:#fff;text-align:left}.two button:hover,.two button:focus-visible{border-color:var(--orange);background:var(--orange-page)}.two button>span:nth-child(2){flex:1}.two b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.two small{display:block;margin-top:2px;font-size:13px;color:var(--ink-3)}.two .go{color:var(--ink-3)}
+.tw{margin:20px 20px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden}.ot{width:100%;border-collapse:collapse;table-layout:fixed}
+.ot th{height:52px;padding:8px 16px;background:var(--orange);color:#fff;font-weight:600;font-size:14px;text-align:left}.ot td{height:56px;padding:8px 16px;border-top:1px solid var(--border);color:var(--ink-2);font-size:14px;vertical-align:middle}.ot tbody tr:first-child td{border-top:0}
+.ot .d{color:var(--ink);font-weight:500}.ot .n{font-variant-numeric:tabular-nums;color:var(--ink)}.ot .a{width:112px;white-space:nowrap}.ot td.a{padding:8px 12px}.free{color:#007a13;font-weight:500}
+.ed td{background:var(--orange-page)}.ed .inp{height:40px;max-width:200px;font-variant-numeric:tabular-nums}.ed .inp.bad{border-color:var(--red)}.gb{position:relative;display:block;max-width:140px}.gb i{position:absolute;left:12px;top:0;line-height:40px;font-style:normal;color:var(--ink-3)}.gb .inp{padding-left:26px}.upto{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:400}.upto .inp{width:72px}
+.ot .ms2 td{height:auto;padding:0 16px 12px;border-top:0!important;background:var(--orange-page);font-size:13px;color:var(--ink-3)}.ot .ms2.er td{color:var(--red)}.ms2 td:empty{padding-bottom:0}
+.hint{margin:12px 20px 24px;font-size:13px;color:var(--ink-3)}.hint:empty{margin-bottom:12px}
+.pv{border:1px solid var(--border);border-radius:8px;margin:12px 0;padding:4px 14px}.pv>div{display:flex;justify-content:space-between;padding:7px 0}.pv>div+div{border-top:1px solid var(--border-2)}.pv b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.icb{width:36px;height:36px;border:0;background:none;border-radius:5px;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}.icb:hover{background:var(--head);color:var(--ink)}.icb .ms{font-size:20px}
+.note{margin:16px 20px 0;align-items:center}.notes{top:146px;right:24px;bottom:auto;left:auto;max-height:60vh}
+@media (max-width:720px){.notes{right:12px;left:12px;width:auto}.toasts{bottom:16px}
+  .pickbar{padding:16px 12px 4px;gap:12px}.pickbar .f{width:100%}.now{padding:0;width:100%}.tyh,.pick,.tw,.note,.hint{margin-left:12px;margin-right:12px}.tyh .acts{width:100%}.tyh .acts .btn{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}.two{grid-template-columns:1fr;gap:10px}
+  .ot,.ot thead,.ot tbody{display:block}.ot tr{display:grid;grid-template-columns:minmax(0,1fr) 72px 76px 72px;align-items:center;border-top:1px solid var(--border)}.ot thead tr{background:var(--orange);border:0}.ot tbody tr:first-child{border-top:0}.ot th{display:flex;align-items:center;font-size:12px;line-height:1.3;padding:6px 8px}.ot th.a,.ot .a{width:auto}.ot td{display:flex;align-items:center;border:0;padding:8px}.ot td.a{padding:0}.ot th:first-child,.ot td:first-child{padding-left:12px}
+  .ot tr.ed{grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 12px 4px;background:var(--orange-page)}.ot tr.ed td{display:block;height:auto;padding:4px 0;background:none}.ot tr.ed td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--ink-3);margin-bottom:4px}.ot tr.ed td.d{grid-column:1}.ot tr.ed td.a{grid-column:2;grid-row:1;justify-self:end;align-self:end;padding-bottom:6px}.ot tr.ed td.a::before{content:none}.ot tr.ed .inp,.gb{max-width:none}.ot tr.ed .upto .inp{width:56px;padding:0 8px}.upto{gap:6px}
+  .ot tr.ms2{display:block;border:0}.ot .ms2 td{display:block;padding:0 12px 10px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="delivery-charges.html" class="sel">Delivery &amp; Charges</a>
+              <a href="opening-hours.html">Opening Hours</a>
+              <a href="cuisines.html">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
+            </div>
+          </div>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="tickets.html#history"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="partner-users.html#list"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead"><div class="ttl"><a class="crumb" href="partners.html">Partner</a><span class="ms sm crumb-sep">chevron_right</span><h1 id="pageTitle">Delivery Charges</h1></div><div class="acts"><button class="btn btn-sec2" id="notesFab"><span class="ms" style="color:var(--orange)">lightbulb</span>What changed</button></div></div>
+    <main class="content" id="content">
+      <section class="card">
+        <div class="pickbar">
+          <div class="f"><label class="lbl12" id="pLbl" for="pBtn" style="margin:0">Restaurant <span style="color:var(--red)">*</span></label>
+            <div class="cbx">
+              <button class="cbx-b" id="pBtn" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togPick(event)"><span class="ms">storefront</span><span class="grow" id="pVal"></span><span class="ms">expand_more</span></button>
+              <div class="cbx-p" id="pPop" onclick="event.stopPropagation()">
+                <label class="search"><span class="ms">search</span><input id="pQ" placeholder="Search restaurant or town" autocomplete="off" role="combobox" aria-controls="pList" aria-expanded="true" aria-autocomplete="list" oninput="P.q=this.value;P.act=0;renderPick()" onkeydown="pickKey(event)"></label>
+                <div class="cbx-l" id="pList" role="listbox" aria-labelledby="pLbl"></div>
+              </div>
+            </div>
+          </div>
+          <div class="now" id="now"></div>
+        </div>
+        <div id="body"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="fm" id="fm" role="dialog" aria-labelledby="fmT"></div>
+
+<div class="notes" id="notes">
+  <h4><span>What changed vs the old Partner Delivery Charges page</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <ol>
+    <li><b>One type per restaurant.</b> You only see the type it uses, postcode or miles. This replaces the two tabs and the Applied, Enable and Disable buttons.</li>
+    <li><b>Changing the type is its own step.</b> A popup shows the new prices first. The old ones are saved, in case you change back.</li>
+    <li><b>Edit on the same screen.</b> The pencil opens one line, then the save icon keeps it or the cross cancels. Deleting is saved at once, with Undo.</li>
+    <li><b>Add several postcodes together</b> when they have the same charge, such as G51, G52.</li>
+    <li><b>Distances have no gaps.</b> Each one starts where the one before ends, so you only type how far it goes.</li>
+    <li><b>Plain words for zero.</b> A charge of 0 shows as Free, and no minimum order shows as None.</li>
+    <li><b>The scooter picture is gone,</b> so the prices have the full width.</li>
+  </ol>
+</div>
+
+<script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
+<script src="charges-data.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const RO=AC.lvl('p.charges')<2, {cp,gbp,fee}=DC;
+const TY={pc:{n:'Postcode',ic:'pin_drop',one:'postcode',add:'Add postcode',how:'Each area has its own charge, like G51 £2.00'},mi:{n:'Miles',ic:'route',one:'distance',add:'Add distance',how:'The charge goes up with distance, like 0 – 2 miles £2.00'}}, other=k=>k==='pc'?'mi':'pc';
+
+/* ---------- choose a restaurant first; its charges show straight away. The address keeps it: #<restaurant id> ---------- */
+let E=null, go=false;   // E = the restaurant on screen: {p, set, h:its charges, v:the type on screen}
+let ed=null;            // the line being added or edited: {i (-1 = new), a:postcode or miles, fee, min, was, err, bad}
+const dirty=()=>!!ed&&sig()!==ed.was, sig=()=>[ed.a,ed.fee,ed.min].join('|');
+function route(){ const p=pt(location.hash.slice(1));
+  if(E&&!go&&location.hash!=='#'+E.p.id&&dirty()){ const to=location.hash; history.replaceState(null,'','#'+E.p.id); leave(to); return; } // never lose changes silently
+  go=false; ed=null; closeModal(); $('#app').classList.remove('nav-open'); $('#notes').classList.remove('show');
+  if(p){ const h=DC.get(p.id); if(h) h.pc.sort(byCode); E={p,set:!!h,h:h||{type:'pc',pc:[],mi:[]},v:h&&h[h.type].length?h.type:null}; } else E=null; render(); window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeunload',e=>{ if(dirty()){ e.preventDefault(); e.returnValue=''; } });
+const move=h=>{ go=true; if((location.hash||'#')===h) route(); else location.hash=h; };
+const leave=to=>{ const t=/^#\d+$/.test(to)?to:'#'; md('Save this charge first?',`<div>${ed.i<0?`The new ${TY[E.v].one}`:`The change to ${name(ed.i)}`} for ${esc(E.p.n)} is not saved yet.</div>`,`<button class="btn btn-sec2" onclick="closeModal();move('${t}')">Discard</button><button class="btn btn-primary" data-f onclick="closeModal();if(saveEd())move('${t}')">Save and continue</button>`); };
+function render(){ $('#pVal').innerHTML=E?esc(E.p.n):'<span class="ph">Select a restaurant</span>'; document.title=(E?E.p.n+' · ':'')+'Delivery Charges · DeliveryGuru Admin';
+  if(E){ pgEdit(); return; } const n=PT.filter(p=>!DC.has(p.id)).length; $('#now').innerHTML='';
+  $('#body').innerHTML=`<div class="empty first"><div class="circ"><span class="ms">delivery_dining</span></div><p class="et">Choose a restaurant first</p><p>Its delivery charges show here straight away.${n?` ${plural(n,'restaurant')} ${n===1?'has':'have'} no charges yet.`:''}</p></div>`; }
+
+/* ---------- the type in use and its table. Saved at once, with Undo; only the line being typed waits for its save icon ---------- */
+const L=()=>E.h[E.v], live=()=>E.set&&E.h.type===E.v&&L().length>0;
+const mile=n=>`${+n} ${+n===1?'mile':'miles'}`, from=i=>i>0?E.h.mi[i-1].to:0;
+const name=i=>E.v==='pc'?L()[i].code:`${from(i)}–${mile(L()[i].to)}`;
+function pgEdit(){ const use=E.set&&E.h[E.h.type].length>0;
+  $('#now').innerHTML=use?'':`<div><span class="stt no"><i></i>Not set</span><div class="sub2">Customers can't order delivery</div></div>`;
+  if(!E.v){ $('#body').innerHTML=RO?`<div class="empty first"><div class="circ"><span class="ms">delivery_dining</span></div><p class="et">No delivery charges yet</p></div>`
+    :`<div class="pick"><h3 id="pkT">How does this restaurant charge for delivery?</h3><p>Choose one. You can change it later.</p><div class="two" role="group" aria-labelledby="pkT">${['pc','mi'].map(k=>`<button id="pk-${k}" onclick="start('${k}')"><span class="tic"><span class="ms">${TY[k].ic}</span></span><span><b>By ${TY[k].n.toLowerCase()}</b><small>${TY[k].how}</small></span><span class="ms go">chevron_right</span></button>`).join('')}</div></div>`; return; }
+  const D=L(), T=TY[E.v], o=other(E.v), U=TY[E.h.type], setup=use&&!live(), n=D.length;
+  const O=D.map(line), nw=ed&&ed.i<0?form():''; // a new postcode goes first, a new distance goes last
+  $('#body').innerHTML=`<div class="tyh"><span class="tic"><span class="ms">${T.ic}</span></span><div class="grow"><h3>${setup?'Set up delivery':'Delivery'} by ${T.n.toLowerCase()}</h3><div class="sub2">${setup?'Not in use yet':n?`${plural(n,T.one)} · ${DC.range(D)}`:'No charges yet'}</div></div>
+      ${RO?'':`<div class="acts"><button class="btn btn-sec2" id="chg" onclick="flip('${o}')"><span class="ms">${setup?'undo':'swap_horiz'}</span>${setup?'Keep':'Change to'} ${TY[o].n.toLowerCase()}</button><button class="btn btn-sec" id="add" onclick="add()"><span class="ms">add</span>${T.add}</button></div>`}</div>
+    ${setup?`<div class="note"><span class="ms">info</span><div><b>Customers still pay by ${U.n.toLowerCase()}.</b> This changes to ${T.n.toLowerCase()} when you add the first ${T.one}.</div></div>`:''}
+    ${n||nw?`<div class="tw"><table class="ot ct"><thead><tr><th>${E.v==='pc'?'Postcode':'Distance'}</th><th>Delivery charge</th><th>Minimum order</th>${RO?'':'<th class="a">Actions</th>'}</tr></thead><tbody>${E.v==='pc'?nw+O.join(''):O.join('')+nw}</tbody></table></div>
+    <p class="hint">${!n?'':E.v==='pc'?`Customers in any other postcode can't order delivery.`:`Customers more than ${mile(D[n-1].to)} away can't order delivery.`}</p>`
+    :`<div class="empty first"><p class="et">No ${E.v==='pc'?'postcodes':'distances'} yet</p><p>${E.v==='pc'?'Add the areas this restaurant delivers to, each with its own charge.':'Add how far this restaurant delivers, with a charge for each distance.'}</p></div>`}`; }
+function start(k){ E.v=k; add(); }
+const ic=(id,icon,label,f)=>`<button class="icb" id="${id}" aria-label="${label}" title="${label.split(' ')[0]}" onclick="${f}"><span class="ms">${icon}</span></button>`;
+function line(x,i){ if(ed&&ed.i===i) return form(); const n=name(i);
+  return `<tr><td class="d">${n.replace('–',' – ')}</td><td class="n">${x.fee?gbp(x.fee):'<span class="free">Free</span>'}</td><td class="n">${x.min?gbp(x.min):'<span class="dimtxt">None</span>'}</td>${RO?'':`<td class="a">${ic('e'+i,'edit','Edit '+n,`edit(${i})`)}${ic('r'+i,'delete','Delete '+n,`drop(${i})`)}</td>`}</tr>`; }
+function form(){ const nw=ed.i<0, k=ed.i<0?L().length:ed.i, inp=(f,lbl,o='')=>`<input class="inp ${ed.bad===f?'bad':''}" id="x-${f}" aria-label="${lbl}" value="${esc(ed[f])}" autocomplete="off" ${ed.bad===f?'aria-invalid="true" aria-describedby="xE"':''} oninput="typed('${f}',this.value)" onkeydown="edKey(event)" ${o}>`, pay=(f,lbl,ph)=>`<span class="gb"><i>£</i>${inp(f,lbl,`inputmode="decimal" placeholder="${ph}"`)}</span>`;
+  return `<tr class="ed"><td class="d" data-l="${E.v==='pc'?'Postcode':'Distance'}">${E.v==='pc'?inp('a','Postcode',`placeholder="${nw?'e.g. G51, G52':'e.g. G51'}" autocapitalize="characters" spellcheck="false"`):`<span class="upto"><span>${from(k)} to</span>${inp('a','Up to how many miles','inputmode="decimal"')}<span>miles</span></span>`}</td>
+    <td data-l="Delivery charge">${pay('fee','Delivery charge in pounds','2.50')}</td><td data-l="Minimum order">${pay('min','Minimum order in pounds','0.00')}</td><td class="a">${ic('sv','save','Save','saveEd()')}${ic('cx','close','Cancel','stop()')}</td></tr>
+    <tr class="ms2 ${ed.err?'er':''}" ><td colspan="4" id="xE" ${ed.err?'role="alert"':''}>${ed.err||(E.v==='pc'?(nw?'Only the first part, like G51. For several with the same charge, put a comma between them.':'Only the first part of the postcode, like G51.'):'Type 0 as the charge for free delivery.')}</td></tr>`; }
+
+function re(id){ const f=id||document.activeElement&&document.activeElement.id; pgEdit(); const e=f&&document.getElementById(f); if(e){ e.focus({preventScroll:true}); if(e.id==='x-a'||e.classList.contains('bad')){ e.select(); e.closest('tr').scrollIntoView({block:'nearest'}); } } }
+/* one line at a time: a changed line must be saved or cancelled before anything else changes */
+const free=()=>{ if(!dirty()){ ed=null; return true; } toast(`Save or cancel ${ed.i<0?`the new ${TY[E.v].one}`:name(ed.i)} first`,1); re('sv'); $('#sv').scrollIntoView({block:'nearest'}); return false; };
+function commit(msg,f){ const id=E.p.id, old=cp(E.h), was=E.set, v=E.v, h=cp(E.h); f(h); E.h=h; E.set=true; ed=null; DC.put(id,h);
+  toast(msg,0,()=>{ was?DC.put(id,old):DC.drop(id); if(E&&E.p.id===id){ E.h=old; E.set=was; E.v=was&&old[old.type].length?old.type:null; ed=null; re(); } toast('Change undone'); }); }
+
+/* a restaurant charges by postcode or by miles, never both. Only the type in use is on screen */
+function flip(k){ if(k===E.v||!free()) return; const n=E.h[k].length, use=E.set&&E.h[E.h.type].length;
+  if(!n||!use||E.h.type===k){ E.v=k; re('chg'); return; }                 // nothing to charge with yet: customers keep the old type
+  const D=E.h[k], M=D.slice(0,5).map((x,i)=>`<div><span>${k==='pc'?x.code:`${i?D[i-1].to:0} – ${mile(x.to)}`}</span><b>${fee(x.fee)}</b></div>`).join('');
+  md(`Change to delivery by ${TY[k].n.toLowerCase()}?`,`<div>${esc(E.p.n)} will stop charging by ${TY[E.v].n.toLowerCase()}. Customers will pay these prices straight away:</div><div class="pv">${M}${n>5?`<div><span class="dimtxt">and ${n-5} more</span></div>`:''}</div><div>Its ${plural(E.h[E.v].length,TY[E.v].one)} ${E.h[E.v].length===1?'is':'are'} saved, in case you change back.</div>`,`<button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" data-f onclick="closeModal();use('${k}')">Change to ${TY[k].n.toLowerCase()}</button>`); }
+function use(k){ commit(`${esc(E.p.n)} now charges by ${TY[k].n.toLowerCase()}`,h=>{ h.type=k; }); E.v=k; re('chg'); }
+
+function begin(i,a,f,m){ ed={i,a,fee:f,min:m}; ed.was=sig(); re('x-a'); }
+function add(){ if(ed&&ed.i<0){ re('x-a'); return; } if(!free()) return; const D=E.h.mi; begin(-1,E.v==='pc'?'':String(D.length?+(D[D.length-1].to+1).toFixed(1):1),'',''); }
+function edit(i){ if(!free()) return; const x=L()[i]; begin(i,E.v==='pc'?x.code:String(x.to),x.fee.toFixed(2),x.min.toFixed(2)); }
+function typed(f,v){ ed[f]=v; if(ed.err){ ed.err=''; ed.bad=''; $$('.ct .bad').forEach(x=>{ x.classList.remove('bad'); x.removeAttribute('aria-invalid'); }); const m=$('.ms2'); m.classList.remove('er'); m.firstElementChild.textContent=''; } }
+function edKey(e){ if(e.key==='Enter'){ e.preventDefault(); saveEd(); } else if(e.key==='Escape'){ e.stopPropagation(); stop(); } }
+function stop(){ const i=ed.i; ed=null; if(!E.set&&!L().length) E.v=null; // back to the choice
+  re(i<0?'add':'e'+i); }
+const cash=s=>{ s=String(s).trim().replace(/^£\s*/,''); return /^\d{1,3}(\.\d{1,2})?$/.test(s)?+s:NaN; };
+function saveEd(){ if(ed.i>=0&&!dirty()){ stop(); return true; } const nw=ed.i<0, i=nw?L().length:ed.i, no=(f,m)=>{ ed.bad=f; ed.err=m; re('x-'+f); return false; };
+  let C=[], to=0; const D=L();
+  if(E.v==='pc'){ C=[...new Set(ed.a.toUpperCase().split(/[\s,;]+/).filter(Boolean))]; if(!C.length) return no('a','Type a postcode, like G51.');
+    const x=C.find(c=>!/^[A-Z]{1,2}\d[A-Z\d]?$/.test(c)); if(x) return no('a',`"${esc(x)}" is not the first part of a postcode. Type it like G51.`);
+    if(!nw&&C.length>1) return no('a','Only one postcode fits here. Use Add postcode for the others.');
+    const d=C.find(c=>D.some((y,j)=>y.code===c&&j!==ed.i)); if(d) return no('a',`${d} is already in the list.`); }
+  else { const s=ed.a.trim(); to=+s; if(!/^\d{1,2}(\.\d)?$/.test(s)||!to) return no('a','Type the miles as a number, like 2 or 2.5.');
+    if(to<=from(i)) return no('a',`This must be more than ${mile(from(i))}.`); if(D[i+1]&&to>=D[i+1].to) return no('a',`This must be less than ${mile(D[i+1].to)}, where the next distance ends.`); }
+  const f=cash(ed.fee), m=ed.min.trim()===''?0:cash(ed.min);
+  if(isNaN(f)) return no('fee','Type the delivery charge, like 2.50. Use 0 for free delivery.'); if(isNaN(m)) return no('min','Type the minimum order, like 10.00, or leave it empty.');
+  const k=E.v, first=!live(), swap=first&&E.set&&E.h.type!==k, t=k==='pc'?C.join(', '):`${from(i)}–${mile(to)}`;
+  commit(swap?`${t} added. ${esc(E.p.n)} now charges by ${TY[k].n.toLowerCase()}`:`${t} ${nw?'added':'saved'}`,h=>{ if(first) h.type=k;
+    if(k==='mi') h.mi[i]={to,fee:f,min:m}; else { if(!nw) h.pc.splice(i,1); C.forEach(code=>h.pc.push({code,fee:f,min:m})); h.pc.sort(byCode); } });
+  re(nw?'add':'e'+(k==='mi'?i:L().findIndex(x=>x.code===C[0]))); return true; }
+const byCode=(a,b)=>a.code.localeCompare(b.code,'en',{numeric:true});
+function drop(i){ if(!free()) return; if(L().length===1){ md('Keep at least one charge',`<div>Without a delivery charge, customers can't order delivery from ${esc(E.p.n)}. To stop delivery, turn off <b>Delivery</b> for this restaurant on the Partner List.</div>`,'<button class="btn btn-primary" data-f onclick="closeModal()">OK</button>'); return; }
+  const t=name(i), mid=E.v==='mi'&&i<L().length-1, a=from(i); commit(`${t} deleted${mid?`. The next distance now starts at ${mile(a)}`:''}`,h=>{ h[E.v].splice(i,1); }); re('e'+Math.min(i,L().length-1)); }
+
+/* ---------- restaurant picker ---------- */
+const P={open:false,q:'',act:0}, cur=()=>E&&E.p;
+const opts=()=>{ const t=P.q.trim().toLowerCase(); return PT.filter(p=>!t||(p.n+' '+p.town).toLowerCase().includes(t)); };
+function renderPick(){ const o=opts(); P.act=Math.max(0,Math.min(P.act,o.length-1));
+  $('#pList').innerHTML=o.length?o.map((r,i)=>`<div class="cbx-o ${i===P.act?'act':''} ${r===cur()?'sel':''}" role="option" id="po${i}" aria-selected="${r===cur()}" onmousedown="event.preventDefault()" onclick="choose(${r.id})" onmousemove="if(P.act!==${i}){P.act=${i};renderPick()}"><span class="ms">check</span><span class="grow">${esc(r.n)}<small>${esc(r.town)}</small></span>${(k=>`<span class="n ${k?'':'w'}">${k?TY[k].n:'Not set'}</span>`)(DC.type(r.id))}</div>`).join(''):'<div class="cbx-none">No restaurant matches</div>';
+  o.length?$('#pQ').setAttribute('aria-activedescendant','po'+P.act):$('#pQ').removeAttribute('aria-activedescendant'); const a=$('#pList .act'); a&&a.scrollIntoView({block:'nearest'}); }
+function openPick(){ P.open=true; P.q=$('#pQ').value=''; P.act=Math.max(0,PT.indexOf(cur())); $('#pPop').classList.add('show'); $('#pBtn').setAttribute('aria-expanded','true'); renderPick(); $('#pQ').focus(); }
+function closePick(f){ if(!P.open) return; P.open=false; $('#pPop').classList.remove('show'); $('#pBtn').setAttribute('aria-expanded','false'); if(f) $('#pBtn').focus(); }
+function togPick(e){ e.stopPropagation(); P.open?closePick():openPick(); }
+function pickKey(e){ const o=opts(), n=Math.max(o.length,1); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); P.act=(P.act+(e.key==='ArrowDown'?1:-1)+n)%n; renderPick(); } else if(e.key==='Enter'){ e.preventDefault(); o[P.act]&&choose(o[P.act].id); } else if(e.key==='Escape'){ e.stopPropagation(); closePick(1); } else if(e.key==='Tab') closePick(); }
+document.addEventListener('click',()=>closePick());
+$('#pBtn').addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)&&!P.open){ e.preventDefault(); openPick(); } });
+function choose(id){ closePick(1); if(!E||E.p.id!==id) location.hash='#'+id; } // unsaved changes are caught in route()
+
+/* ---------- popup, message, page frame ---------- */
+let back=null;
+function modal(h){ if(!$('#modal').classList.contains('show')) back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); $('#mdl [data-f]').focus(); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; if(back&&back.isConnected) back.focus(); }
+const md=(t,b,f)=>modal(`<div class="mdl-h"><h3 id="mdT">${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f">${f}</div>`);
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); $('#notes').classList.remove('show'); } });
+function toast(m,bad,undo){ $$('#toasts .toast').forEach(x=>x.remove()); const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); if(bad) el.style.borderLeftColor='var(--red)'; el.innerHTML=`<span class="ms fill"${bad?' style="color:var(--red)"':''}>${bad?'error':'check_circle'}</span><span class="grow">${m}</span>${undo?'<button>Undo</button>':''}`; if(undo) $('button',el).onclick=()=>{ el.remove(); undo(); }; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),undo?7000:3500); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'), o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
+route();
+</script>
+</body>
+</html>

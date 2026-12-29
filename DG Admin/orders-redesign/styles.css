@@ -414,3 +414,13 @@ a.btn{text-decoration:none}
 .rotag .ms{font-size:16px}
 .ro-x{opacity:.4;cursor:not-allowed!important}
 @media (max-width:720px){.whob>.ms{display:none}}
+
+/* ===== Dropdowns: one arrow, in the same place on every page =====
+   The browser puts its own arrow against the border, so it is switched off and drawn here.
+   !important, because pages set their own background and padding on some dropdowns. */
+select:not([multiple]){appearance:none;-webkit-appearance:none;padding-right:34px!important;text-overflow:ellipsis;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23676767' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.2 8 10.2 12 6.2'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 10px center!important;background-size:16px!important}
+select:not([multiple]):disabled{cursor:not-allowed}
+/* the same arrow on the search dropdowns (restaurant, item, cuisine) */
+.cbx-b>.ms:last-child{font-size:18px}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening Hours · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tickets.css">
+<style>
+/* restaurant picker */
+.pickbar{display:flex;align-items:flex-end;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.pickbar .f{display:flex;flex-direction:column;gap:6px;width:340px;max-width:100%}
+.cbx{position:relative}
+.cbx-b{height:40px;width:100%;display:flex;align-items:center;gap:8px;padding:0 10px 0 11px;border:1px solid var(--border);border-radius:5px;background:#fff;text-align:left;font-size:14px;color:var(--ink)}
+.cbx-b:focus-visible,.cbx-b[aria-expanded="true"]{border-color:var(--orange);outline:0}
+.cbx-b .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbx-b .ms{color:var(--ink-3)}
+.cbx-p{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:30;display:none;padding:6px}
+.cbx-p.show{display:block}.cbx-p .search{width:100%;margin-bottom:6px}
+.cbx-l{max-height:300px;overflow:auto;display:flex;flex-direction:column}
+.cbx-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.cbx-o .grow{flex:1;min-width:0}.cbx-o small{display:block;font-size:12px;color:var(--ink-3)}
+.cbx-o .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbx-o.act{background:var(--g100)}.cbx-o.sel{color:var(--orange);font-weight:500}.cbx-o.sel .n{color:var(--orange)}
+.cbx-o .ms{font-size:18px;color:var(--orange);visibility:hidden}.cbx-o.sel .ms{visibility:visible}
+.cbx-none{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+.cbx-b .ph{color:var(--g600)}.cbx-o .n.w{color:#8a6d0b}.cbx-o .n.on{color:#007a13}
+.pickbar{padding-bottom:4px}.now{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px;padding-left:8px}.now:empty{display:none}.now .sub2{margin:0}.empty.first{padding:56px 20px 72px}
+.et{color:var(--ink-2);font-weight:500;font-size:15px}.lk{color:var(--orange);font-weight:500;text-decoration:none;border:0;background:none;padding:0}.lk:hover{text-decoration:underline}
+.stt{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--ink-3)}.stt i{width:8px;height:8px;border-radius:50%;background:#b5b5b5;flex:none}.stt.on{color:#007a13}.stt.on i{background:#48cb45}.stt.no{color:#8a6d0b}.stt.no i{background:#f7b731}
+/* the week as a table */
+.thd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:12px 20px 0;flex-wrap:wrap}.thd .tabs{padding:0;gap:0}.thd .tab{padding:12px 16px}.same{display:flex;align-items:center;gap:10px;min-height:48px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.tw{margin:20px 20px 0;border:1px solid var(--border);border-radius:8px;overflow:hidden}.ot{width:100%;border-collapse:collapse}
+.ot th{height:56px;padding:8px 16px;background:var(--orange);color:#fff;font-weight:600;font-size:15px;text-align:left}.ot th+th,.ot td+td{border-left:1px solid var(--border)}
+.ot td{padding:8px 16px;border-top:1px solid var(--border);vertical-align:middle;color:var(--ink-2);font-size:14px}.ot tbody tr:first-child td{border-top:0}.ot .c{width:96px;text-align:center}.ot .c span{display:none}.ot .c label{display:inline-flex;padding:6px;cursor:pointer}.ot .cb{width:22px;height:22px;border-radius:5px}.ot .cb:checked::after{width:11px;height:6px}
+.ot .d{width:168px;color:var(--ink);font-weight:500}.ot .d small{display:block;font-size:12px;font-weight:400;color:var(--orange)}.ot td.t,.ot td.a{vertical-align:top}.ot .a{width:152px}.ot td.a{padding:8px 12px}
+.ln{display:flex;align-items:center;min-height:44px;gap:4px}.ot .t .ln{gap:0}.tm{width:92px;padding-left:12px;font-variant-numeric:tabular-nums;color:var(--ink)}.ln .to{width:48px;text-align:center;color:var(--ink-3)}.off .tm{color:var(--ink-3)}.off .d{color:var(--ink-3)}.t .ln .icb{margin-left:auto}.nd{font-size:12px;color:var(--ink-3);white-space:nowrap}.ln.ed .nd{margin-left:10px}
+.ln.ed select.inp{width:132px;height:40px;padding-left:12px;font-variant-numeric:tabular-nums;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23676767' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M10 5.5V10l3 2'/%3E%3C/svg%3E")!important;background-size:20px!important}.ln.ed select.inp.bad{border-color:var(--red)}
+.tip{font-size:13px;color:var(--ink-3);padding:0 0 6px 12px}.er2{color:var(--red);font-size:13px}.t .er2{padding:0 0 6px 12px}
+.icb{width:32px;height:32px;border:0;background:none;border-radius:5px;color:var(--ink-3);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}.icb:hover{background:var(--head);color:var(--ink)}.icb .ms{font-size:20px}.icb:disabled{opacity:.35;cursor:not-allowed;background:none}
+.cd{margin:24px 20px 0;padding:20px 0 24px;border-top:1px solid var(--border)}.cd .sub2{white-space:normal}.cd h3{margin:0 0 2px;font-size:15px;font-weight:600;color:var(--ink)}
+.cdl{margin:12px 0 0;border:1px solid var(--border);border-radius:8px}.cdr{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;border-top:1px solid var(--border-2);color:var(--ink-2)}.cdr:first-child{border-top:0}.cdr b{font-weight:500;color:var(--ink);min-width:190px}.cdr .grow{flex:1}
+.cdf{display:grid;grid-template-columns:160px 160px minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px;max-width:860px}.cdf label{display:block;font-size:13px;color:var(--ink-3);margin-bottom:6px}
+
+/* copy a day */
+.fm{position:fixed;z-index:70;width:236px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);padding:14px;display:none}.fm.show{display:block}.fm h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:8px}.fm h4 .lk{font-size:13px}
+.fm label{display:flex;align-items:center;gap:10px;height:34px;color:var(--ink-2);cursor:pointer}.fm input{width:18px;height:18px;accent-color:var(--orange);margin:0}.fm .btn{width:100%;justify-content:center;margin-top:10px}
+.note{margin:16px 20px 0;align-items:center}.notes{top:146px;right:24px;bottom:auto;left:auto;max-height:60vh}
+@media (max-width:720px){.notes{right:12px;left:12px;width:auto}.toasts{bottom:16px}
+  .pickbar{padding:16px 12px 4px;gap:12px}.pickbar .f{width:100%}.now{padding:0;width:100%}.thd,.tw,.cd,.note{margin-left:12px;margin-right:12px}.thd .tabs{width:100%}.thd .tab{flex:1;justify-content:center}.same{min-height:32px}
+  .ot thead{display:none}.ot,.ot tbody{display:block}.ot tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 8px 8px 12px;border-top:1px solid var(--border)}.ot tr:first-child{border-top:0}.ot td,.ot .c,.ot .d,.ot .a{display:block;width:auto;border:0!important;padding:0!important}.ot .d{align-self:center}.ot .d small{display:inline;margin-left:8px}.ot .c span{display:inline;font-size:13px;color:var(--ink-3)}.ot .c label{align-items:center;gap:8px}.ot .c{justify-self:end}
+  .tm{width:auto;padding:0}.ln .to{width:32px}.nd{margin-left:6px}.ln.ed .nd{display:none}.ln.ed select.inp{width:88px;padding-left:8px;padding-right:26px!important;background-position:right 6px center!important;background-size:16px!important}.ln.ed .to{width:22px}.tip,.t .er2{padding:0 0 6px}
+  .cdf{grid-template-columns:1fr 1fr}.cdf>div:nth-child(3){grid-column:1/-1}.cdf .btn{grid-column:1/-1;justify-content:center}.cdr{flex-wrap:wrap;gap:0 12px}.cdr b{min-width:0;flex:1}.cdr .grow{order:3;flex:1 0 100%}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="delivery-charges.html">Delivery &amp; Charges</a>
+              <a href="opening-hours.html" class="sel">Opening Hours</a>
+              <a href="cuisines.html">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
+            </div>
+          </div>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="tickets.html#history"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="partner-users.html#list"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead"><div class="ttl"><a class="crumb" href="partners.html">Partner</a><span class="ms sm crumb-sep">chevron_right</span><h1 id="pageTitle">Opening Hours</h1></div><div class="acts"><button class="btn btn-sec2" id="notesFab"><span class="ms" style="color:var(--orange)">lightbulb</span>What changed</button></div></div>
+    <main class="content" id="content">
+      <section class="card">
+        <div class="pickbar">
+          <div class="f"><label class="lbl12" id="pLbl" for="pBtn" style="margin:0">Restaurant <span style="color:var(--red)">*</span></label>
+            <div class="cbx">
+              <button class="cbx-b" id="pBtn" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togPick(event)"><span class="ms">storefront</span><span class="grow" id="pVal"></span><span class="ms">expand_more</span></button>
+              <div class="cbx-p" id="pPop" onclick="event.stopPropagation()">
+                <label class="search"><span class="ms">search</span><input id="pQ" placeholder="Search restaurant or town" autocomplete="off" role="combobox" aria-controls="pList" aria-expanded="true" aria-autocomplete="list" oninput="P.q=this.value;P.act=0;renderPick()" onkeydown="pickKey(event)"></label>
+                <div class="cbx-l" id="pList" role="listbox" aria-labelledby="pLbl"></div>
+              </div>
+            </div>
+          </div>
+          <div class="now" id="now"></div>
+        </div>
+        <div id="body"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="fm" id="fm" role="dialog" aria-labelledby="fmT"></div>
+
+<div class="notes" id="notes">
+  <h4><span>What changed vs the old Partner Timing page</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <ol>
+    <li><b>No Submit button.</b> The hours show as soon as you choose a restaurant, and you can search for it by name or town.</li>
+    <li><b>One table</b> to see and change the hours. The old page had a separate Edit view.</li>
+    <li><b>Edit one line at a time.</b> The pencil opens the times, then the save icon keeps them or the cross cancels. Closing, deleting and copying are saved at once, with Undo.</li>
+    <li><b>No more 00.00.</b> A restaurant that stays open all day has one opening and one closing time. The plus adds a second time, for a real break.</li>
+    <li><b>Copy a day</b> to other days instead of typing the same times seven times.</li>
+    <li><b>Collection can follow delivery,</b> so the same hours are not entered twice. Changing a collection day gives it its own hours.</li>
+    <li><b>Times are chosen from a list</b> in the 24-hour clock, so they cannot be typed wrong. Times that overlap are not saved.</li>
+    <li><b>Closed dates</b> for holidays are on the same page.</li>
+  </ol>
+</div>
+
+<script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
+<script src="hours-data.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const DAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], SV={del:'Delivery',col:'Collection'};
+const RO=AC.lvl('p.hours')<2, {mins,len,cp}=HR, today=(new Date().getDay()+6)%7;
+const fromM=m=>{ m=(m%1440+1440)%1440; return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'); };
+
+/* ---------- choose a restaurant first; its hours show straight away. The address keeps it: #<restaurant id> ---------- */
+let E=null, go=false;   // E = the restaurant on screen
+const blank=()=>({del:DAY.map(()=>({open:false,s:[]})),col:null,off:[]});
+const dirty=()=>!!E&&!!ed&&(!W()[ed.i].open||JSON.stringify(ed.s)!==JSON.stringify(W()[ed.i].s)); // times that are being edited and not saved
+function route(){ const p=pt(location.hash.slice(1)); popOff();
+  if(E&&!go&&location.hash!=='#'+E.p.id&&dirty()){ const to=location.hash; history.replaceState(null,'','#'+E.p.id); leave(to); return; } // never lose changes silently
+  go=false; ed=null; closeModal(); $('#app').classList.remove('nav-open'); $('#notes').classList.remove('show');
+  if(p){ const h=HR.get(p.id); E={p,set:!!h,h:h||blank(),sv:h?'col':'del'}; } else E=null; render(); window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeunload',e=>{ if(dirty()){ e.preventDefault(); e.returnValue=''; } });
+const move=h=>{ go=true; if((location.hash||'#')===h) route(); else location.hash=h; };
+const leave=to=>md(`Save ${DAY[ed.i]} first?`,`<div>The new times for ${esc(E.p.n)} are not saved yet.</div>`,`<button class="btn btn-sec2" onclick="closeModal();move('${/^#\d+$/.test(to)?to:'#'}')">Discard</button><button class="btn btn-primary" data-f onclick="closeModal();if(saveEd())move('${/^#\d+$/.test(to)?to:'#'}')">Save and continue</button>`);
+function render(){ $('#pVal').innerHTML=E?esc(E.p.n):'<span class="ph">Select a restaurant</span>'; document.title=(E?E.p.n+' · ':'')+'Opening Hours · DeliveryGuru Admin';
+  if(E){ pgEdit(); return; } const n=PT.filter(p=>!HR.has(p.id)).length; $('#now').innerHTML='';
+  $('#body').innerHTML=`<div class="empty first"><div class="circ"><span class="ms">schedule</span></div><p class="et">Choose a restaurant first</p><p>Its opening hours show here straight away.${n?` ${plural(n,'restaurant')} ${n===1?'has':'have'} no hours yet.`:''}</p></div>`; }
+const stat=s=>`<span class="stt ${s?s.open?'on':'':'no'}"><i></i>${s?s.t:'Not set'}</span><div class="sub2">${s?esc(s.s):"Customers can't order"}</div>`;
+
+/* ---------- the week as a table. Every change is saved at once and can be undone; only the times being edited wait for the save icon ---------- */
+const ORDER=[6,0,1,2,3,4,5];                                             // Sunday first
+let ed=null;                                                             // {i:day, L:[lines being edited], s:[draft of the whole day], err, tip}
+const W=()=>E.sv==='col'&&E.h.col?E.h.col:E.h.del;                       // collection without its own hours follows delivery
+const follows=()=>E.sv==='col'&&!E.h.col;
+const clash=d=>{ if(!d.open) return ''; const L=d.s.map(s=>[mins(s[0]),mins(s[0])+len(s)]).sort((a,b)=>a[0]-b[0]); return L.some((x,i)=>i&&x[0]<L[i-1][1])||L.length>1&&L[L.length-1][1]-1440>L[0][0]?'These times overlap. Change one of them.':''; };
+/* what "+" gives: a long day is split into lunch and dinner, a short one gets the missing half */
+function plus(d){ const L=d.s, a=L[0], z=L[L.length-1], end=mins(z[0])+len(z); if(L.length>2) return null;
+  if(L.length===1&&mins(a[0])<=780&&end>=1140) return [[a[0],'14:30'],['17:00',a[1]]];
+  if(end<=1260){ const f=Math.max(end+60,1020); return [...L,[fromM(f),fromM(Math.max(f+60,1320))]]; }
+  if(mins(a[0])>=930) return [['12:00','14:30'],...L]; return null; }
+const tot=()=>{ const n=W().filter(d=>d.open).length, h=HR.total(W())/60; return n?`${plural(n,'day')} · ${+h.toFixed(1)} hours a week`:''; };
+const next=s=>s[1]!=='00:00'&&mins(s[1])<=mins(s[0])?'<small class="nd">next day</small>':'';
+function pgEdit(){ const s=E.set?HR.now(E.p.id):null, D=W();
+  $('#now').innerHTML=`<div>${stat(s)}</div><span class="sub2">${tot()}</span>`;
+  $('#body').innerHTML=`<div class="thd"><div class="tabs" role="tablist" aria-label="Service">${['col','del'].map(k=>`<button class="tab ${E.sv===k?'sel':''}" role="tab" id="tb-${k}" aria-selected="${E.sv===k}" onclick="svc('${k}')">${SV[k]}</button>`).join('')}</div>
+      ${E.sv==='col'&&E.set?`<label class="same"><input type="checkbox" class="sw" id="same" ${E.h.col?'':'checked'} ${RO?'disabled':''} onchange="same(this.checked)">Same hours as delivery</label>`:''}</div>
+    ${!RO&&!D.some(d=>d.open)?`<div class="note"><span class="ms">info</span><div>No opening hours yet, so customers can't order. Edit a day, or <button class="lk" id="tpl" onclick="tpl()">start with 12:00–22:00 every day</button>.</div></div>`:''}
+    <div class="tw"><table class="ot"><thead><tr><th>Day</th><th class="c">Closed</th><th>Timing</th>${RO?'':'<th>Actions</th>'}</tr></thead><tbody>${ORDER.map(i=>row(D[i],i)).join('')}</tbody></table></div>
+    ${closed()}`; }
+function row(d,i){ const on=ed&&ed.i===i, S=on?ed.s:d.open?d.s:[], n=DAY[i], ic=(id,icon,label,f,x='')=>`<button class="icb" id="${id}" aria-label="${label}" title="${label.replace(' '+n,'').replace(/ for$/,'')}" onclick="${f}" ${x}><span class="ms">${icon}</span></button>`, last=on?Math.max(...ed.L):-1;
+  const line=(s,j)=>on&&ed.L.includes(j)?`<div class="ln ed">${sel(i,j,0)}<span class="to">to</span>${sel(i,j,1)}${next(s)}</div>`
+    :`<div class="ln"><span class="tm">${s[0]}</span><span class="to">to</span><span class="tm">${s[1]}</span>${next(s)}${!RO&&!on&&j===0&&plus(d)?ic('p'+i,'add',`Add another time for ${n}`,`add(${i})`):''}</div>`;
+  const act=(s,j)=>`<div class="ln">${on&&j===last?ic('s'+i,'save',`Save ${n}`,'saveEd()')+ic('x'+i,'close',`Cancel ${n}`,'stop()'):on&&ed.L.includes(j)?'':ic(`e${i}-${j}`,'edit',`Edit ${n}`,`edit(${i},${j})`)+ic(`r${i}-${j}`,'delete',`Delete ${n}`,`drop(${i},${j})`)+(j===0&&!on?ic('c'+i,'content_copy',`Copy ${n} to other days`,`popOn(this,${i})`,'aria-haspopup="dialog"'):'')}</div>`;
+  return `<tr class="${S.length?'':'off'}"><td class="d">${n}${i===today?'<small>Today</small>':''}</td><td class="c"><label><input type="checkbox" class="cb" id="d${i}" ${S.length?'':'checked'} ${RO?'disabled':''} aria-label="${n} closed" onchange="shut(${i},this.checked)"><span>Closed</span></label></td>
+    <td class="t">${S.length?S.map(line).join(''):'<div class="ln"><span class="tm">Closed</span></div>'}${on&&(ed.err||ed.tip)?`<div class="${ed.err?'er2':'tip'}" role="${ed.err?'alert':'status'}">${ed.err||ed.tip}</div>`:''}</td>
+    ${RO?'':`<td class="a">${S.length?S.map(act).join(''):`<div class="ln">${ic(`e${i}-0`,'edit',`Edit ${n}`,`edit(${i},0)`)}${ic(`r${i}-0`,'delete',`Delete ${n}`,'','disabled')}${ic('c'+i,'content_copy',`Copy ${n} to other days`,`popOn(this,${i})`,'aria-haspopup="dialog"')}</div>`}</td>`}</tr>`; }
+function sel(i,j,k){ const s=ed.s[j], from=mins(s[0]), L=[]; if(k) for(let m=15;m<=1440;m+=15) L.push(from+m); else for(let m=0;m<1440;m+=15) L.push(m);
+  const v=k?from+len(s):from; if(!L.includes(v)){ L.push(v); L.sort((a,b)=>a-b); }
+  return `<select class="inp ${ed.err?'bad':''}" id="t${i}-${j}-${k}" aria-label="${DAY[i]} ${k?'closes':'opens'}" onchange="setT(${j},${k},+this.value)" onkeydown="if(event.key==='Escape')stop()">${L.map(m=>`<option value="${m}" ${m===v?'selected':''}>${fromM(m)}${m>1440&&m!==v?' next day':''}</option>`).join('')}</select>`; }
+
+/* redraw, and put the cursor back where it was */
+function re(id){ const f=id||document.activeElement&&document.activeElement.id; pgEdit(); const e=f&&document.getElementById(f); e&&e.focus({preventScroll:true}); }
+/* one day at a time: changed times must be saved or cancelled before anything else changes */
+const free=()=>{ if(!dirty()){ ed=null; return true; } toast(`Save or cancel ${DAY[ed.i]} first`,1); re('s'+ed.i); $('#s'+ed.i).scrollIntoView({block:'nearest'}); return false; };
+/* change the hours, save them, and offer Undo */
+function commit(msg,f){ const id=E.p.id, old=cp(E.h), was=E.set, h=cp(E.h); f(h);
+  if(!RO&&![...h.del,...(h.col||[])].some(d=>d.open)){ re(); md('Open at least one day',`<div>${esc(E.p.n)} would be closed all week. To stop its orders for good, de-activate it on the Partner List instead.</div>`,'<button class="btn btn-primary" data-f onclick="closeModal()">OK</button>'); return false; }
+  E.h=h; E.set=true; ed=null; HR.put(id,h);
+  toast(msg,0,()=>{ was?HR.put(id,old):HR.drop(id); if(E&&E.p.id===id){ E.h=old; E.set=was; ed=null; re(); } toast('Change undone'); }); return true; }
+const wk=h=>{ if(E.sv==='del') return h.del; return h.col=h.col||cp(h.del); }; // changing a collection day gives collection its own hours
+const say=t=>`${t}${E.sv==='col'&&E.set&&!E.h.col?'. Collection now has its own hours':''}`;
+function svc(k){ if(k!==E.sv&&free()){ E.sv=k; re('tb-'+k); } }
+function edit(i,j){ if(!free()) return; const d=W()[i], s=d.s.length?cp(d.s):[['12:00','22:00']]; ed={i,L:d.open?[j]:s.map((_,k)=>k),s}; re(`t${i}-${d.open?j:0}-0`); }
+function add(i){ if(!free()) return; const d=W()[i], s=plus(d), split=d.s.length===1&&s[0][0]===d.s[0][0]&&s[0][1]!==d.s[0][1]; ed={i,s:cp(s),L:split?[0,1]:[s.length>d.s.length&&s[0][0]!==d.s[0][0]?0:s.length-1],tip:split?'The day is split in two, with a break between. Change the times if needed.':''}; re(`t${i}-${ed.L[0]}-0`); }
+function setT(j,k,v){ const s=ed.s[j]; ed.err=''; if(k) s[1]=fromM(v); else { const l=len(s), was=mins(s[1])<=mins(s[0]); s[0]=fromM(v); if(!was&&mins(s[1])<=v) s[1]=fromM(v+Math.min(l,240)); } re(); } // opening later than closing moves the closing time too
+function stop(){ const i=ed.i, j=Math.min(ed.L[0],Math.max(0,W()[i].s.length-1)); ed=null; re(`e${i}-${j}`); }
+function saveEd(){ const {i,s}=ed; if(!dirty()){ stop(); return true; } const e=clash({open:true,s}); if(e){ ed.err=e; re(`t${i}-${ed.L[0]}-0`); return false; }
+  s.sort((a,b)=>mins(a[0])-mins(b[0])); if(!commit(say(`${DAY[i]} saved`),h=>{ wk(h)[i]={open:true,s}; })) return false; re(`e${i}-0`); return true; }
+function drop(i,j){ if(!free()) return; const one=W()[i].s.length<2; if(commit(say(one?`${DAY[i]} is now closed`:`${W()[i].s[j].join('–')} deleted from ${DAY[i]}`),h=>{ const d=wk(h)[i]; one?d.open=false:d.s.splice(j,1); })) re(one?'d'+i:`e${i}-0`); }
+function shut(i,on){ if(ed&&ed.i===i&&on&&!W()[i].open){ stop(); return; } if(!free()) return; const d=W()[i];
+  if(!on&&!d.s.length){ edit(i,0); return; } if(commit(say(`${DAY[i]} is now ${on?'closed':'open'}`),h=>{ wk(h)[i].open=!on; })) re('d'+i); }
+function same(on){ if(!free()) return; if(commit(on?'Collection follows the delivery hours':'Collection has its own hours now',h=>{ if(on) E.own=h.col; h.col=on?null:cp(E.own||h.del); })) re('same'); }
+function tpl(){ if(commit('Open 12:00–22:00 every day',h=>{ wk(h).forEach(d=>{ d.open=true; d.s=[['12:00','22:00']]; }); if(!E.set) h.col=null; if(!h.del.some(d=>d.open)) h.del.forEach(d=>{ d.open=true; d.s=[['12:00','22:00']]; }); })) re('e6-0'); }
+
+/* ---------- closed dates ---------- */
+const fd=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+function closed(){ const t=HR.iso(new Date()), L=E.h.off.map((o,i)=>({o,i})).filter(x=>(x.o.to||x.o.date)>=t); return `<div class="cd"><h3>Closed dates</h3><div class="sub2">Holidays and other days off. They apply to delivery and collection.</div>
+    ${L.length?`<div class="cdl">${L.map(({o,i})=>`<div class="cdr"><b>${fd(o.date)}${o.to?' – '+fd(o.to):''}</b><span class="grow">${esc(o.reason)}</span>${RO?'':`<button class="icb" aria-label="Remove ${fd(o.date)}" title="Remove" onclick="offX(${i})"><span class="ms">delete</span></button>`}</div>`).join('')}</div>`:RO?'<div class="sub2" style="margin-top:12px">None planned.</div>':''}
+    ${RO?'':`<div class="cdf"><div><label for="cF">From</label><input class="inp" type="date" id="cF" min="${t}"></div><div><label for="cT">To (optional)</label><input class="inp" type="date" id="cT" min="${t}"></div><div><label for="cR">Reason (optional)</label><input class="inp" id="cR" maxlength="40" placeholder="e.g. Staff holiday" onkeydown="if(event.key==='Enter')addOff()"></div><button class="btn btn-sec" onclick="addOff()"><span class="ms">add</span>Add date</button></div><div class="er2" id="cE" role="alert" style="margin-top:8px"></div>`}</div>`; }
+function addOff(){ const a=$('#cF').value, b=$('#cT').value, t=HR.iso(new Date()), no=m=>{ $('#cE').textContent=m; $('#cF').focus(); };
+  if(!a) return no('Choose the first closed date.'); if(a<t) return no('This date has passed.'); if(b&&b<a) return no('"To" must be after "From".');
+  const z=b&&b!==a?b:''; if(E.h.off.some(o=>o.date<=(z||a)&&a<=(o.to||o.date))) return no('These dates are already in the list.');
+  if(!free()) return; const r=$('#cR').value.trim();
+  if(commit(`Closed on ${fd(a)}${z?' – '+fd(z):''}`,h=>{ h.off.push({date:a,to:z,reason:r}); h.off.sort((x,y)=>x.date.localeCompare(y.date)); })) re('cF'); }
+function offX(i){ if(!free()) return; if(commit('Closed date removed',h=>{ h.off.splice(i,1); })) re('cF'); }
+
+/* ---------- copy one day to others ---------- */
+let pb=null;
+function popOn(b,i){ if(pb===b){ popOff(1); return; } popOff(); if(!free()) return; b=$('#c'+i); pb=b; const m=$('#fm'), d=W()[i];
+  m.innerHTML=`<h4><span id="fmT">Copy ${DAY[i]} to</span><button class="lk" onclick="const L=$$('#fm input'),a=L.every(x=>x.checked);L.forEach(x=>x.checked=!a);cnt()">All days</button></h4>${ORDER.map(k=>k===i?'':`<label><input type="checkbox" value="${k}" onchange="cnt()">${DAY[k]}</label>`).join('')}<button class="btn btn-primary btn-sm" id="cpGo" onclick="copy(${i})">Copy</button>`;
+  m.classList.add('show'); cnt(); const r=b.getBoundingClientRect(), h=m.offsetHeight; m.style.left=Math.max(8,r.right-m.offsetWidth)+'px'; m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-h-8))+'px'; $('#fm input').focus({preventScroll:true}); }
+function cnt(){ const n=$$('#fm input:checked').length, b=$('#cpGo'); b.disabled=!n; b.textContent=n?`Copy to ${plural(n,'day')}`:'Choose days'; }
+function copy(i){ const L=$$('#fm input:checked').map(x=>+x.value), d=W()[i]; popOff(); if(commit(say(`${DAY[i]} copied to ${L.length===6?'every day':L.map(k=>DAY[k]).join(', ')}`),h=>{ const w=wk(h); L.forEach(k=>w[k]=cp(d)); })) re('c'+i); }
+function popOff(f){ $('#fm').classList.remove('show'); if(f&&pb) pb.focus({preventScroll:true}); pb=null; }
+document.addEventListener('click',e=>{ if(pb&&!e.target.closest('#fm')&&!pb.contains(e.target)) popOff(); });
+document.addEventListener('scroll',()=>{ if(pb) popOff(); },true);
+
+/* ---------- restaurant picker ---------- */
+const P={open:false,q:'',act:0}, cur=()=>E&&E.p;
+const opts=()=>{ const t=P.q.trim().toLowerCase(); return PT.filter(p=>!t||(p.n+' '+p.town).toLowerCase().includes(t)); };
+function renderPick(){ const o=opts(); P.act=Math.max(0,Math.min(P.act,o.length-1));
+  $('#pList').innerHTML=o.length?o.map((r,i)=>`<div class="cbx-o ${i===P.act?'act':''} ${r===cur()?'sel':''}" role="option" id="po${i}" aria-selected="${r===cur()}" onmousedown="event.preventDefault()" onclick="choose(${r.id})" onmousemove="if(P.act!==${i}){P.act=${i};renderPick()}"><span class="ms">check</span><span class="grow">${esc(r.n)}<small>${esc(r.town)}</small></span>${(s=>`<span class="n ${s?s.open?'on':'':'w'}">${s?s.open?'Open now':'Closed now':'Not set'}</span>`)(HR.now(r.id))}</div>`).join(''):'<div class="cbx-none">No restaurant matches</div>';
+  o.length?$('#pQ').setAttribute('aria-activedescendant','po'+P.act):$('#pQ').removeAttribute('aria-activedescendant'); const a=$('#pList .act'); a&&a.scrollIntoView({block:'nearest'}); }
+function openPick(){ P.open=true; P.q=$('#pQ').value=''; P.act=Math.max(0,PT.indexOf(cur())); $('#pPop').classList.add('show'); $('#pBtn').setAttribute('aria-expanded','true'); renderPick(); $('#pQ').focus(); }
+function closePick(f){ if(!P.open) return; P.open=false; $('#pPop').classList.remove('show'); $('#pBtn').setAttribute('aria-expanded','false'); if(f) $('#pBtn').focus(); }
+function togPick(e){ e.stopPropagation(); P.open?closePick():openPick(); }
+function pickKey(e){ const o=opts(), n=Math.max(o.length,1); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); P.act=(P.act+(e.key==='ArrowDown'?1:-1)+n)%n; renderPick(); } else if(e.key==='Enter'){ e.preventDefault(); o[P.act]&&choose(o[P.act].id); } else if(e.key==='Escape'){ e.stopPropagation(); closePick(1); } else if(e.key==='Tab') closePick(); }
+document.addEventListener('click',()=>closePick());
+$('#pBtn').addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)&&!P.open){ e.preventDefault(); openPick(); } });
+function choose(id){ closePick(1); if(!E||E.p.id!==id) location.hash='#'+id; } // unsaved changes are caught in route()
+
+/* ---------- popup, message, page frame ---------- */
+let back=null;
+function modal(h){ if(!$('#modal').classList.contains('show')) back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); $('#mdl [data-f]').focus(); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; if(back&&back.isConnected) back.focus(); }
+const md=(t,b,f)=>modal(`<div class="mdl-h"><h3 id="mdT">${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f">${f}</div>`);
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); popOff(1); $('#notes').classList.remove('show'); } });
+function toast(m,bad,undo){ $$('#toasts .toast').forEach(x=>x.remove()); const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); if(bad) el.style.borderLeftColor='var(--red)'; el.innerHTML=`<span class="ms fill"${bad?' style="color:var(--red)"':''}>${bad?'error':'check_circle'}</span><span class="grow">${m}</span>${undo?'<button>Undo</button>':''}`; if(undo) $('button',el).onclick=()=>{ el.remove(); undo(); }; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),undo?7000:3500); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'), o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
+route();
+</script>
+</body>
+</html>

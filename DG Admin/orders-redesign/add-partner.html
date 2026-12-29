@@ -121,8 +121,8 @@
               <a href="partners.html">Partner List</a>
               <a href="add-partner.html" class="sel">Add Partner</a>
               <a href="offers.html">Offers &amp; Coupons</a>
-              <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
-              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="delivery-charges.html">Delivery &amp; Charges</a>
+              <a href="opening-hours.html">Opening Hours</a>
               <a href="cuisines.html">Cuisines</a>
               <a href="faqs.html">FAQs</a>
             </div>
@@ -373,7 +373,7 @@ function create(){ const bad=[0,1,2,3].find(s=>!stepValid(s)); if(bad!==undefine
     <p style="margin:0;color:var(--ink-3)">Partner #${id} · status <span class="tag ${F.status==='active'?'ok':F.status==='waiting'?'warn':'info'}">${{development:'Development',waiting:'Waiting',active:'Active'}[F.status]}</span>${F.status!=='active'?' — hidden from customers until it goes live.':''}</p>
     <div class="next">
       <a href="#" onclick="toast('Opens Products (Items) for ${esc(F.name).replace(/'/g,'')}');return false"><span class="ms">menu_book</span><span><b>Add the menu</b>Categories, items and add-on groups</span></a>
-      <a href="#" onclick="toast('Opens Opening Hours');return false"><span class="ms">schedule</span><span><b>Set opening hours</b>Including delivery &amp; collection times</span></a>
+      <a href="opening-hours.html#${id}"><span class="ms">schedule</span><span><b>Set opening hours</b>Including delivery &amp; collection times</span></a>
       <a href="partners.html"><span class="ms">checklist</span><span><b>Go-live checklist</b>See what's left before it can go Active</span></a>
     </div>
     <div style="display:flex;gap:10px;margin-top:18px"><a class="btn btn-sec2" href="add-partner.html">Add another partner</a><a class="btn btn-primary" href="partners.html">Go to Partner List</a></div>
