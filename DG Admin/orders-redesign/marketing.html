@@ -216,7 +216,7 @@ for(let i=0;i<186;i++){
   for(let j=0;j<k;j++){ const r=RESTS[j?Math.floor(rnd()*RESTS.length):home].n; const n=1+Math.floor(Math.pow(rnd(),2.2)*(j?4:22));
     const last=NOW-Math.floor(Math.pow(rnd(),1.6)*400)*DAY-Math.floor(rnd()*20)*3600000, first=last-Math.floor(rnd()*500)*DAY*(n>1?1:0);
     const o=by[r]; by[r]=o?{n:o.n+n,last:Math.max(o.last,last),first:Math.min(o.first,first)}:{n,last,first}; }
-  CUST.push({id:i+1,name:f+' '+l,email:e,phone:'07'+String(Math.floor(100000000+rnd()*899999999)),by});
+  CUST.push({id:i+1,name:f+' '+l,email:e,phone:'07700900'+String(Math.floor(100+rnd()*900)),by});
 }
 
 /* ================= State ================= */

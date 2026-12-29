@@ -12,6 +12,11 @@
 .t td{padding:10px 9px}.t thead th{padding:8px 9px}
 .pcell .nm{max-width:190px}
 .tabs{gap:24px}
+/* the Edit button stays in view when the table is wider than the window */
+.tblwrap .t th:last-child,.tblwrap .t td:last-child{position:sticky;right:0;z-index:2}
+.tblwrap .t th:last-child{background:#d97334}.tblwrap .t tbody td:last-child{background:#fff;box-shadow:-1px 0 0 var(--border)}
+.tblwrap .t tbody tr:hover td:last-child,.tblwrap .t tbody tr.sel td:last-child{background:#fffaf6}
+.edframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:85;visibility:hidden;pointer-events:none;background:transparent}.edframe.show{visibility:visible;pointer-events:auto}
 .pav{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;color:#fff;flex:none}
 .pcell{display:flex;align-items:center;gap:10px;min-width:0}
 .pcell .nm{color:var(--ink);font-weight:500;display:flex;align-items:center;gap:4px;max-width:210px;overflow:hidden;text-overflow:ellipsis}
@@ -270,6 +275,7 @@ table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px
 </div>
 
 <script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
 <script>
 /* ================= Mock data (names / fields mirror the live admin) ================= */
 let seed = 23; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -277,54 +283,54 @@ const pick = a => a[Math.floor(rnd() * a.length)];
 const NOW = Date.now(), DAY = 86400000;
 const CITY = {G:'Glasgow',KA:'Ayrshire',EH:'Edinburgh',PA:'Paisley',ML:'Motherwell',FK:'Falkirk',BD:'Bradford',G7:'Glasgow'};
 const SEEDS = [
- ['Chilli Cottage','07544021175','G51 1BE','https://chillicottage.com/','Indian, Italian, Turkish','active'],
- ['Local Shop','07377777619','KA18 2AY','https://localshop.org.uk/','Convenience','active'],
- ['Desi Handi','0141 419 0337','G51 2UE','https://www.desihandi.co.uk/','Indian','waiting'],
- ['China Wok','01316293600','EH11 1AF','http://thechinawok.co.uk/','Chinese','waiting'],
- ['Tartan Fish and Chips','0141 328 9419','G51 1BG','https://tartan-fishandchips.co.uk/','Fish & Chips','development'],
- ['Chunks Steak Box','07459939240','BB5 5BP','https://chunkssteakbox.co.uk/','Steak, Burgers','development'],
- ['Milanos','01413708182','PA4 8XU','https://milanosrenfrew.uk/','Pizza, Italian','active'],
- ['Mr Basrai Edinburgh','0131 629 3400','EH11 1AF','https://www.mrbasraiedinburgh.co.uk/','Indian','waiting'],
- ['Chillies','01355 276414','G74 5QD','https://chilliesaesteastkilbride.co.uk/','Indian','development'],
- ['Marinis','01355231800','G75 8SA','https://marinisek.co.uk/','Italian','waiting'],
- ['Tasty Bite','01698 834899','ML1 4TJ','https://tastybite-holytown.co.uk/','Indian, Pizza','active'],
- ['Multan Tandoori','01294473400','KA20 3HF',null,'Indian','active'],
- ['Shawarma Grill','0141 427 2884','G51 1LX',null,'Middle Eastern','active'],
- ['Royal Bites','01501 228558','EH47 0RB',null,'Burgers, Kebabs','active'],
- ['Natural Spice Tandoori','01418825400','G52 3SS',null,'Indian','active'],
- ['Flakes Diner','01224640840','AB24 5AX',null,'Diner, Desserts','active'],
- ['Shakes & Cakes','01418411106','G72 8PE',null,'Desserts','active'],
- ['Bombay Deli','01418404741','PA3 2JN',null,'Indian','active'],
- ['Salt N Pepper','01355 208319','G75 8TT','https://saltnpeppereastkilbride.co.uk/','Chinese','development'],
- ['Mirch Masaala','01355227710','G75 8TT','https://mirchmasaalaeastkilbride.co.uk/','Indian','development'],
- ['Wee Gurkha Curry House','01355 458281','G74 4LZ','https://weegurkha.co.uk/','Nepalese','development'],
- ['Kamlpur','01355 263561','G75 9JL','https://kamlpurnepalesearoma.co.uk/','Nepalese','development'],
- ['Curry Mahal','01355 261123','G74 4JH','https://currymahaleastkilbride.com/','Indian','development'],
- ['Kebab King','01355 260970','G75 0BH','https://kebab-king.co.uk/dev/','Kebabs','development'],
- ['Chargha Food Club','0141 886 5181','PA4 8TU','https://chargha.co.uk/','Pakistani, Grill','waiting'],
- ['Spice Of Life Cumbernauld','01236 781999','G67 3AZ','https://spiceoflifecumbernauld.co.uk/','Indian','deactivated'],
- ['Curry King','07858436470','G74 2AT','https://curryking-eastkilbride.co.uk/','Indian','deactivated'],
- ['Sweet Enough','01355261123','G74 4JH','https://sweet-enough.co.uk/','Desserts','deactivated'],
- ['Twice The Spice','01324 555547','FK6 3AR','https://twicethespice-larbert.com/','Indian','deactivated'],
- ['testing','9876543210','scdf',null,'—','deactivated'],
- ['Caesers Pizza Express','+44 1274 684644','BD4 8LU','https://caeserspizzaexpress.co.uk/','Pizza','deactivated'],
- ['Jessicas German Doner','07438326457','G75 8JQ','https://jessicasgermandoner.co.uk/','Kebabs','deactivated'],
- ['Your Spiced','07510974728','FK7 0BU',null,'Indian','waiting'],
- ['Punjabi Tadka','01355260681','G75 0YW',null,'Indian','waiting'],
- ['Shish Mahal','01355 228555','G75 8YQ',null,'Indian','waiting'],
- ['Curry on the Corner','01418 552210','G41 3QS','https://curryonthecorner.co.uk/','Indian','active'],
+ ['Chilli Cottage','07700 900201','G51 1BE','https://chillicottage.com/','Indian, Italian, Turkish','active'],
+ ['Local Shop','07700 900202','KA18 2AY','https://localshop.org.uk/','Arabic, Bangladeshi','active'],
+ ['Desi Handi','0141 496 0101','G51 2UE','https://www.desihandi.co.uk/','Indian','waiting'],
+ ['China Wok','0131 496 0101','EH11 1AF','http://thechinawok.co.uk/','Chinese','waiting'],
+ ['Tartan Fish and Chips','0141 496 0102','G51 1BG','https://tartan-fishandchips.co.uk/','Fish & Chips','development'],
+ ['Chunks Steak Box','07700 900203','BB5 5BP','https://chunkssteakbox.co.uk/','Steak, Burgers','development'],
+ ['Milanos','0141 496 0103','PA4 8XU','https://milanosrenfrew.uk/','Pizza, Italian','active'],
+ ['Mr Basrai Edinburgh','0131 496 0102','EH11 1AF','https://www.mrbasraiedinburgh.co.uk/','Indian','waiting'],
+ ['Chillies','01632 960101','G74 5QD','https://chilliesaesteastkilbride.co.uk/','Indian','development'],
+ ['Marinis','01632 960102','G75 8SA','https://marinisek.co.uk/','Italian','waiting'],
+ ['Tasty Bite','01632 960103','ML1 4TJ','https://tastybite-holytown.co.uk/','Indian, Pizza','active'],
+ ['Multan Tandoori','01632 960104','KA20 3HF',null,'Indian','active'],
+ ['Shawarma Grill','0141 496 0104','G51 1LX',null,'Middle Eastern','active'],
+ ['Royal Bites','01632 960105','EH47 0RB',null,'Burgers, Kebabs','active'],
+ ['Natural Spice Tandoori','0141 496 0105','G52 3SS',null,'Indian','active'],
+ ['Flakes Diner','01632 960106','AB24 5AX',null,'Burgers, Desserts','active'],
+ ['Shakes & Cakes','0141 496 0106','G72 8PE',null,'Desserts','active'],
+ ['Bombay Deli','0141 496 0107','PA3 2JN',null,'Indian','active'],
+ ['Salt N Pepper','01632 960107','G75 8TT','https://saltnpeppereastkilbride.co.uk/','Chinese','development'],
+ ['Mirch Masaala','01632 960108','G75 8TT','https://mirchmasaalaeastkilbride.co.uk/','Indian','development'],
+ ['Wee Gurkha Curry House','01632 960109','G74 4LZ','https://weegurkha.co.uk/','Nepalese','development'],
+ ['Kamlpur','01632 960110','G75 9JL','https://kamlpurnepalesearoma.co.uk/','Nepalese','development'],
+ ['Curry Mahal','01632 960111','G74 4JH','https://currymahaleastkilbride.com/','Indian','development'],
+ ['Kebab King','01632 960112','G75 0BH','https://kebab-king.co.uk/dev/','Kebabs','development'],
+ ['Chargha Food Club','0141 496 0108','PA4 8TU','https://chargha.co.uk/','Grilled, Pakistani','waiting'],
+ ['Spice Of Life Cumbernauld','01632 960113','G67 3AZ','https://spiceoflifecumbernauld.co.uk/','Indian','deactivated'],
+ ['Curry King','07700 900204','G74 2AT','https://curryking-eastkilbride.co.uk/','Indian','deactivated'],
+ ['Sweet Enough','01632 960111','G74 4JH','https://sweet-enough.co.uk/','Desserts','deactivated'],
+ ['Twice The Spice','01632 960114','FK6 3AR','https://twicethespice-larbert.com/','Indian','deactivated'],
+ ['testing','01632 960115','scdf',null,'—','deactivated'],
+ ['Caesers Pizza Express','01632 960116','BD4 8LU','https://caeserspizzaexpress.co.uk/','Pizza','deactivated'],
+ ['Jessicas German Doner','07700 900205','G75 8JQ','https://jessicasgermandoner.co.uk/','Kebabs','deactivated'],
+ ['Your Spiced','07700 900206','FK7 0BU',null,'Indian','waiting'],
+ ['Punjabi Tadka','01632 960117','G75 0YW',null,'Indian','waiting'],
+ ['Shish Mahal','01632 960118','G75 8YQ',null,'Indian','waiting'],
+ ['Curry on the Corner','0141 496 0109','G41 3QS','https://curryonthecorner.co.uk/','Indian','active'],
 ];
 const EXTRA_A=['Golden','Royal','Spice','Pizza','Bombay','Oriental','Taj','Tandoori','Little','Big Bites','Lotus','Jade'];
 const EXTRA_B=['Garden','Palace','Express','House','Kitchen','Corner','Grill','Hut','Dragon','Lounge'];
 const PCS=['G41 2PE','G3 7LH','G12 8QQ','KA1 1LU','KA7 1QX','EH6 5BU','EH3 9EP','PA1 1XN','ML3 6AU','FK1 1HR','G20 7XN','G42 9BA'];
-const CUIS=['Indian','Chinese','Pizza','Italian','Kebabs','Fish & Chips','Burgers','Thai'];
+const SOME=['Indian','Chinese','Pizza','Italian','Kebabs','Fish & Chips','Burgers','Thai'];
 const COLORS=['#f47822','#b35f25','#1273de','#08aa29','#6b4fd8','#e82646','#0e8f8f','#8e4614','#515b73'];
 const STEPS=[['profile','Restaurant details & logo'],['menu','Menu & items added'],['hours','Opening hours set'],['delivery','Delivery charges set'],['bank','Bank details added'],['device','Order device installed']];
 const OWNERS=['order@deliveryguru.co.uk','owner@chillicottage.example','info@','owner@'];
 let P = SEEDS.map((s,i)=>mk(i+1,...s));
 for(let k=0;k<58;k++){ const n=pick(EXTRA_A)+' '+pick(EXTRA_B); if(P.find(p=>p.name===n)) continue;
   const st = k<20?'active':k<34?'development':k<48?'waiting':'deactivated';
-  P.push(mk(P.length+1,n,'0141 '+(300+Math.floor(rnd()*600))+' '+(1000+Math.floor(rnd()*8999)),pick(PCS),rnd()<.6?'https://'+n.toLowerCase().replace(/[^a-z]+/g,'')+'.co.uk/':null,(()=>{ const a=pick(CUIS), b=pick(CUIS); return a+(rnd()<.3&&b!==a?', '+b:''); })(),st)); }
+  P.push(mk(P.length+1,n,'0141 496 0'+String(Math.floor((rnd()+rnd())*500)).padStart(3,'0'),pick(PCS),rnd()<.6?'https://'+n.toLowerCase().replace(/[^a-z]+/g,'')+'.co.uk/':null,(()=>{ const a=pick(SOME), b=pick(SOME); return a+(rnd()<.3&&b!==a?', '+b:''); })(),st)); }
 function mk(id,name,phone,pc,url,cuisine,status){
   const area = pc.replace(/\d.*/,'');
   const steps = {}; const doneN = status==='active'?6 : status==='deactivated'?6 : status==='waiting'?3+Math.floor(rnd()*3) : 1+Math.floor(rnd()*3);
@@ -333,8 +339,8 @@ function mk(id,name,phone,pc,url,cuisine,status){
   const open = status==='active' && rnd()<.62;
   return { id, name, phone, pc, url, cuisine, status, city: CITY[area] || CITY[area.slice(0,1)] || 'Glasgow',
     addr:(Math.floor(rnd()*400)+1)+' '+pick(['Paisley Road West','Main Street','High Street','Glasgow Road','Station Road','Victoria Road'])+', '+(CITY[area]||'Glasgow')+', '+pc,
-    email: name==='testing'?'test@test.com': name.toLowerCase().replace(/[^a-z]+/g,'')+'@gmail.com',
-    mobile2: rnd()<.3?'07'+String(Math.floor(100000000+rnd()*899999999)):'',
+    email: name==='testing'?'test@test.com': name.toLowerCase().replace(/[^a-z]+/g,'')+'@mail.example',
+    mobile2: rnd()<.3?'07700 900'+String(Math.floor(100+rnd()*900)):'',
     open, svc:{delivery: name!=='Local Shop' ? rnd()<.85 : true, collection: rnd()<.9, takeaway: rnd()<.5, dinein: rnd()<.25, online:true},
     popular: status==='active' && rnd()<.35,
     commission: pick([10,10,12,15]), vat:20, minOrder: pick([10,12,15]), minCash: pick([10,15]), carry:0.10, device: pick([0,0,49,99]), minFee: pick([0,0,1]), installPending: status==='waiting'?1:0,
@@ -345,6 +351,10 @@ function mk(id,name,phone,pc,url,cuisine,status){
     deactReason: status==='deactivated' ? (name==='testing'?'Test account':pick(['Closed down','Contract ended','Moved to another platform','Unpaid invoices'])) : null,
     log:[] };
 }
+/* changes made in this browser tab are kept, so they are still here after visiting another page */
+AC.get('dgPartnerList',[]).forEach(k=>{ const p=P.find(p=>p.id===k.id); p?Object.assign(p,k):P.unshift(k); });
+P.forEach(p=>{ const r=PT.find(r=>r.id===p.rid||r.id===p.id||(!p.rid&&r.n0===p.name)); if(r){ p.rid=r.id; p.cuisine=r.c.join(', ')||'—'; } }); // from the Cuisines page
+addEventListener('pagehide',()=>{ try{ sessionStorage.setItem('dgPartnerList',JSON.stringify(P.filter(p=>p.log.length),(k,v)=>typeof v==='string'&&v.startsWith('blob:')?(k==='logo'?null:'assets/banner.jpg'):v)); }catch(e){} }); // uploaded pictures only last until the page closes
 const STATUS = {active:{label:'Active',tag:'ok'}, development:{label:'Development',tag:'info'}, waiting:{label:'Waiting',tag:'warn'}, deactivated:{label:'De-activated',tag:'grey'}};
 const SVC = [['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
 
@@ -361,12 +371,12 @@ const fmtDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'sh
 const domain=u=>u?u.replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,''):null;
 const TABS=[['all','All Partners'],['active','Active'],['development','Development'],['waiting','Waiting'],['deactivated','De-activated']];
 const CITIES=[...new Set(P.map(p=>p.city))].sort();
-const CUISINES=[...new Set(P.flatMap(p=>p.cuisine.split(', ')).filter(c=>c!=='—'))].sort();
+const cuisinesIn=()=>[...new Set(P.flatMap(p=>p.cuisine.split(', ')).filter(c=>c!=='—'))].sort();
 
 function base(){ const q=S.q.trim().toLowerCase().replace(/\s/g,'');
   return P.filter(p=>{
     if(S.city!=='any' && p.city!==S.city) return false;
-    if(S.cuisine!=='any' && !p.cuisine.includes(S.cuisine)) return false;
+    if(S.cuisine!=='any' && !p.cuisine.split(', ').includes(S.cuisine)) return false;
     if(S.svc!=='any' && !p.svc[S.svc]) return false;
     if(S.live==='open' && !p.open) return false;
     if(S.live==='closed' && (p.open || p.status!=='active')) return false;
@@ -401,7 +411,7 @@ function render(){
     <div class="toolbar">
       <label class="search"><span class="ms">search</span><input id="q" placeholder="Name, ID, phone, postcode or website" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;renderKeep()"><kbd>/</kbd></label>
       ${chip(S.city!=='any','location_on',S.city==='any'?'City':S.city,[['any','Any city'],...CITIES.map(c=>[c,c])].map(([k,v])=>`<button class="opt ${S.city===k?'sel':''}" onclick="S.city='${esc(k)}';S.page=1;render()">${esc(v)}</button>`).join(''),"S.city='any'")}
-      ${chip(S.cuisine!=='any','restaurant_menu',S.cuisine==='any'?'Cuisine':S.cuisine,[['any','Any cuisine'],...CUISINES.map(c=>[c,c])].map(([k,v])=>`<button class="opt ${S.cuisine===k?'sel':''}" onclick="S.cuisine='${esc(k)}';S.page=1;render()">${esc(v)}</button>`).join(''),"S.cuisine='any'")}
+      ${chip(S.cuisine!=='any','restaurant_menu',S.cuisine==='any'?'Cuisine':S.cuisine,[['any','Any cuisine'],...cuisinesIn().map(c=>[c,c])].map(([k,v])=>`<button class="opt ${S.cuisine===k?'sel':''}" onclick="S.cuisine='${esc(k.replace(/'/g,"\\'"))}';S.page=1;render()">${esc(v)}</button>`).join(''),"S.cuisine='any'")}
       ${chip(S.svc!=='any','room_service',S.svc==='any'?'Service':SVC.find(s=>s[0]===S.svc)[2],[['any','','Any service'],...SVC].map(([k,i,v])=>`<button class="opt ${S.svc===k?'sel':''}" onclick="S.svc='${k}';S.page=1;render()">${i?`<span class="ms sm">${i}</span>`:''}${v}</button>`).join(''),"S.svc='any'")}
       ${chip(S.live!=='any','schedule',S.live==='open'?'Open now':S.live==='closed'?'Closed now':'Open / closed',[['any','Any'],['open','Open now'],['closed','Closed now']].map(([k,v])=>`<button class="opt ${S.live===k?'sel':''}" onclick="S.live='${k}';S.page=1;render()">${v}</button>`).join(''),"S.live='any'")}
       <button class="fbtn ${S.popular?'on':''}" onclick="S.popular=!S.popular;S.page=1;render()"><span class="ms ${S.popular?'fill':''}" style="${S.popular?'color:#f7b731':''}">star</span>${S.popular?'<b>Popular only</b>':'Popular'}</button>
@@ -487,7 +497,7 @@ function panel(){
     </div></div></section>
 
     <section class="sec"><div class="sec-h"><span class="ms">contact_phone</span>Contact Info</div><div class="sec-b"><div class="kgrid">
-      ${kv('Landline 1',`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a>`)}${kv('Mobile 2',p.mobile2?esc(p.mobile2):'<span class="dimtxt">—</span>')}${kv('Email 1',esc(p.email))}
+      ${kv('Landline 1',p.phone?`<a href="tel:${esc(p.phone.replace(/\s/g,''))}">${esc(p.phone)}</a>`:'<span class="dimtxt">—</span>')}${[['landline2','Landline 2'],['mobile1','Mobile 1']].map(([k,l])=>p.x&&p.x[k]?kv(l,esc(p.x[k])):'').join('')}${kv('Mobile 2',p.mobile2?esc(p.mobile2):'<span class="dimtxt">—</span>')}${kv('Email 1',esc(p.email))}${p.x&&p.x.email2?kv('Email 2',esc(p.x.email2)):''}
     </div></div></section>
 
     <section class="sec"><div class="sec-h"><span class="ms">payments</span>Business &amp; Pricing</div><div class="sec-b"><div class="kgrid">
@@ -525,7 +535,43 @@ function statusModal(id){ const p=P.find(x=>x.id===id); closeMenus();
   <div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="applyStatus(${id})">Save status</button></div>`); }
 function applyStatus(id){ const st=$('input[name=st]:checked').value; const p=P.find(x=>x.id===id); if(st===p.status){ closeModal(); return; }
   if(st==='deactivated'){ const r=$('#deR').value; if(!r){ $('#deErr').classList.add('show'); return; } return setStatus(id,st,r); } setStatus(id,st); }
-function editP(id){ toast('Opens the Edit Partner form (your Partner redesign: Restaurant Details, Contact Info, Business & Pricing…)'); }
+/* Edit Partner: the popup from partner-view.html, shown on top of this page in a frame.
+   It gets the partner, and sends it back each time a section is saved. */
+let edF=null, edReady=false, edId=null;
+const TO=location.protocol==='file:'?'*':location.origin;
+function editP(id){ closeMenus(); edId=id;
+  if(!edF){ edF=document.createElement('iframe'); edF.className='edframe'; edF.title='Edit partner'; edF.src='partner-view.html?embed'; document.body.appendChild(edF); }
+  if(edReady) sendEdit(); }
+function sendEdit(){ const p=P.find(x=>x.id===edId); if(!p) return; edF.contentWindow.postMessage({dg:'partner',t:'edit',p:toEdit(p),names:P.filter(x=>x!==p).map(x=>({id:x.id,name:x.name}))},TO); edF.classList.add('show'); document.body.style.overflow='hidden'; edF.focus(); }
+function closeEdit(){ edF.classList.remove('show'); document.body.style.overflow=''; const b=$(`${S.open?'#drawer':'tbody'} [onclick="editP(${edId})"]`); edId=null; b&&b.focus(); }
+addEventListener('message',e=>{ const m=e.data; if(!edF||e.source!==edF.contentWindow||!m||m.dg!=='partner') return;
+  if(m.t==='ready'){ edReady=true; if(edId) sendEdit(); }
+  if(m.t==='closed') closeEdit();
+  if(m.t==='manage') openManage(m.id,m.k);
+  if(m.t==='saved') fromEdit(m.p,m.sec); });
+function toEdit(p){ const m=M(p), x=p.x||{}, a=p.addr.split(', ');
+  return {id:p.id,rid:p.rid,color:color(p),ini:initials(p.name),name:p.name,url:domain(p.url)||'',status:p.status,cuisine:p.cuisine==='—'?[]:p.cuisine.split(', '),
+    address:x.address??(a.length>2?a.slice(0,-2).join(', '):p.addr),city:p.city,postcode:p.pc.toUpperCase(),country:x.country||'United Kingdom',
+    landline1:p.phone,mobile1:x.mobile1||'',email1:p.email,landline2:x.landline2||'',mobile2:p.mobile2||'',email2:x.email2||'',account:m.bank?m.bank.acc:'',sort:m.bank?m.bank.sort:'',svc:{...p.svc},
+    fees:{deliveryCharge:p.deliveryFee,minCash:p.minCash,minOrderFee:p.minOrder,minDeliveryFee:x.minDeliveryFee??2,serviceCharge:p.serviceFee,carryBag:p.carry,onlineFee:p.onlineFee},
+    biz:{vat:p.vat,commission:p.commission,deviceCost:p.device,installs:p.installPending,minFee:p.minFee},
+    about:m.brand.about||'',contactUs:x.contactUs||'',maps:x.maps||'',logoSrc:m.brand.logo,banners:Object.fromEntries(Object.entries(m.brand.banners).map(([k,l])=>[k,l.length])),bannerSrc:Object.fromEntries(Object.entries(m.brand.banners).map(([k,l])=>[k,l.map(b=>b.src)])),
+    created:fmtDate(p.joined),updated:p.log.length?'just now':'2 days ago',updatedBy:'Steve Harrington',ordersToday:p.ordersToday,rev30:p.rev30,rating:p.rating,lastOrder:p.lastOrder?ago(p.lastOrder):'—'}; }
+function fromEdit(v,sec){ const p=P.find(x=>x.id===v.id); if(!p) return; const m=M(p);
+  if(v.status!==p.status){ p.log.push({txt:`Status changed <b>${STATUS[p.status].label} → ${STATUS[v.status].label}</b>${v.status==='deactivated'&&v.deactReason?' — '+esc(v.deactReason):''}`}); p.open=false;
+    if(v.status==='active') STEPS.forEach(([k])=>p.steps[k]=true); if(v.status==='deactivated'){ p.popular=false; p.deactReason=v.deactReason||'Other'; } p.status=v.status; }
+  if((domain(p.url)||'')!==v.url) p.url=v.url?'https://'+v.url+'/':null;
+  const f=v.fees, b=v.biz;
+  if(f.deliveryCharge!==p.deliveryFee){ const d=f.deliveryCharge-p.deliveryFee; m.bands.forEach(x=>x.fee=Math.max(0,+(x.fee+d).toFixed(2))); }
+  if(f.minOrderFee!==p.minOrder) m.delMin=f.minOrderFee;
+  Object.assign(p,{rid:v.rid,name:v.name,cuisine:v.cuisine.join(', '),city:v.city,pc:v.postcode,addr:[v.address,v.city,v.postcode].filter(Boolean).join(', '),svc:Object.fromEntries(Object.entries(v.svc).map(([k,o])=>[k,!!o])),
+    phone:v.landline1,mobile2:v.mobile2,email:v.email1,deliveryFee:f.deliveryCharge,minCash:f.minCash,minOrder:f.minOrderFee,serviceFee:f.serviceCharge,carry:f.carryBag,onlineFee:f.onlineFee,
+    vat:b.vat,commission:b.commission,device:b.deviceCost,installPending:b.installs,minFee:b.minFee,
+    x:{address:v.address,country:v.country,landline2:v.landline2,mobile1:v.mobile1,email2:v.email2,minDeliveryFee:f.minDeliveryFee,contactUs:v.contactUs,maps:v.maps}});
+  if(v.account&&(!m.bank||m.bank.acc!==v.account||m.bank.sort!==v.sort)){ m.bank={name:m.bank?m.bank.name:p.name+' Ltd',acc:v.account,sort:v.sort,changed:Date.now(),by:'Steve Harrington'}; p.steps.bank=true; }
+  m.brand.about=v.about; m.brand.logo=v.logoSrc||null; if(v.logoSrc) p.steps.profile=true;
+  if(v.bannerSrc) Object.entries(v.bannerSrc).forEach(([k,l])=>m.brand.banners[k]=l.map((src,i)=>({src,name:(m.brand.banners[k].find(x=>x.src===src&&src!=='assets/banner.jpg')||{}).name||`${k}-banner-${i+1}.jpg`})));
+  p.log.push({txt:`<b>${esc(sec)}</b> edited by <b>Steve Harrington</b>`}); render(); if(S.open===p.id) panel(); }
 function addPartner(){ location.href='add-partner.html'; }
 
 /* ================= Generic ================= */

@@ -54,6 +54,7 @@
 .cmenu.show{display:block}
 .cmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:4px;font-size:14px;color:var(--ink-2)}
 .cmenu button:hover,.cmenu button.hl{background:var(--orange-page)}
+.cnone{padding:8px 10px;font-size:13px;color:var(--ink-3)}.cnone a{color:var(--orange);font-weight:500}
 .svcs{display:flex;flex-wrap:wrap;gap:12px}
 .svc{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:6px;cursor:pointer;font-size:14px;color:var(--ink-2);min-width:150px}
 .svc:has(input:checked){border-color:var(--orange);background:var(--orange-page);color:var(--ink)}
@@ -193,10 +194,10 @@
 </div>
 
 <script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
 <script>
 /* ===== Reference data ===== */
-const EXISTING=[['Chilli Cottage','07544021175','G51 1BE',1],['Local Shop','07377777619','KA18 2AY',2],['Desi Handi','01414190337','G51 2UE',3],['China Wok','01316293600','EH11 1AF',4],['Tartan Fish and Chips','01413289419','G51 1BG',5],['Milanos','01413708182','PA4 8XU',7],['Mr Basrai Edinburgh','01316293400','EH11 1AF',8],['Multan Tandoori','01294473400','KA20 3HF',12]];
-const CUISINES=['Indian','Italian','Chinese','Pizza','Turkish','Kebabs','Fish & Chips','Burgers','Steak','Thai','Nepalese','Pakistani','Middle Eastern','Desserts','Convenience','Diner'];
+const EXISTING=[['Chilli Cottage','07700900201','G51 1BE',1],['Local Shop','07700900202','KA18 2AY',2],['Desi Handi','01414960101','G51 2UE',3],['China Wok','01314960101','EH11 1AF',4],['Tartan Fish and Chips','01414960102','G51 1BG',5],['Milanos','01414960103','PA4 8XU',7],['Mr Basrai Edinburgh','01314960102','EH11 1AF',8],['Multan Tandoori','01632960104','KA20 3HF',12]];
 const SVCS=[['delivery','delivery_dining','Delivery'],['collection','shopping_bag','Collection'],['takeaway','takeout_dining','Takeaway'],['dinein','restaurant','Dine-In'],['online','language','Online Order']];
 const STEPS=['Restaurant Details','Contact Info','Business & Pricing','Branding & Review'];
 const DEF={country:'United Kingdom',status:'development',cuisine:[],svc:{delivery:true,collection:true,takeaway:false,dinein:false,online:true},
@@ -205,6 +206,7 @@ const DEF={country:'United Kingdom',status:'development',cuisine:[],svc:{deliver
 const STORE='dgAddPartnerDraft';
 let F; try{ F = JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ F=null; }
 const restored = !!F; if(!F) F=JSON.parse(JSON.stringify(DEF));
+F.cuisine=(F.cuisine||[]).filter(c=>CUIS.includes(c)); // an old draft can hold a cuisine that is no longer in the list
 let step = F._step||0, maxStep = F._max||0, dirty=false, savedAt=F._savedAt||null, done=false;
 const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -217,7 +219,7 @@ const V={
   postcode:v=>/^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i.test(v.trim())||'Enter a valid UK postcode, e.g. G51 1BE',
   address:v=>v.trim().length>=5||'Enter the street address',
   url:v=>!v.trim()||/^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v.trim())||'Start with https:// — e.g. https://chillicottage.com',
-  landline1:v=>/^(\+44\s?|0)\d[\d\s]{8,12}$/.test(v.trim())||'Enter a UK number, e.g. 0141 419 0337',
+  landline1:v=>/^(\+44\s?|0)\d[\d\s]{8,12}$/.test(v.trim())||'Enter a UK number, e.g. 0141 496 0101',
   phoneOpt:v=>!v.trim()||/^(\+44\s?|0)\d[\d\s]{8,12}$/.test(v.trim())||'Enter a UK number',
   email1:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Enter a valid email',
   emailOpt:v=>!v.trim()||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Enter a valid email',
@@ -250,7 +252,7 @@ function s0(){ return `<h3>Restaurant Details</h3><p class="lead">The basics cus
   <div class="grid">
     ${inp('name','Restaurant Name',{req:1,ph:'e.g. Chilli Cottage',rule:'name'})}
     <div class="fld" data-f="cuisine"><span class="lab">Restaurant Type / Cuisine <span class="req">*</span></span>
-      <div class="box tagsel" onclick="$('#cuIn').focus()">${F.cuisine.map(c=>`<span class="tt">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}" onclick="event.stopPropagation();rmCu('${esc(c)}')"><span class="ms xs">close</span></button></span>`).join('')}
+      <div class="box tagsel" onclick="$('#cuIn').focus()">${F.cuisine.map((c,i)=>`<span class="tt">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}" onclick="event.stopPropagation();rmCu(F.cuisine[${i}])"><span class="ms xs">close</span></button></span>`).join('')}
         <input id="cuIn" placeholder="${F.cuisine.length?'Add another…':'Type or pick, e.g. Indian'}" onfocus="cuMenu()" oninput="cuMenu()" onkeydown="cuKey(event)" autocomplete="off" aria-label="Add cuisine">
         <div class="cmenu" id="cuMenu"></div></div>
       <span class="hint">Pick all that apply — used for customer search filters</span>${msg}</div>
@@ -274,7 +276,7 @@ function s0(){ return `<h3>Restaurant Details</h3><p class="lead">The basics cus
 function s1(){ const two=F.showContact2||F.landline2||F.mobile2||F.email2; return `<h3>Contact Info</h3><p class="lead">How we and customers reach the restaurant.</p>
   <p class="subh">Contact Details</p>
   <div class="grid">
-    ${inp('landline1','Landline 1',{req:1,ph:'0141 419 0337',rule:'landline1',type:'tel',mode:'tel'})}
+    ${inp('landline1','Landline 1',{req:1,ph:'0141 496 0101',rule:'landline1',type:'tel',mode:'tel'})}
     ${inp('mobile1','Mobile 1',{opt:1,ph:'07…',rule:'phoneOpt',type:'tel',mode:'tel'})}
     ${inp('email1','Email 1',{req:1,ph:'owner@restaurant.co.uk',rule:'email1',type:'email',hint:'Order notifications and invoices go here'})}
   </div>
@@ -362,7 +364,7 @@ function next(){ if(!stepValid(step,true) || (step===0 && !Object.values(F.svc).
 function go(s){ step=s; maxStep=Math.max(maxStep,s); F._step=step; F._max=maxStep; window._restoredShown=true; schedSave(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
 function create(){ const bad=[0,1,2,3].find(s=>!stepValid(s)); if(bad!==undefined){ go(bad); setTimeout(()=>stepValid(bad,true),30); toast('Some required details are missing in '+STEPS[bad],'err'); return; }
   if(F.status==='active' && !F.images.logo){ toast('Add a logo before making the partner Active — or set status to Development','err'); return; }
-  done=true; const id=183+Math.floor(Math.random()*20);
+  done=true; let id=183; while(pt(id)) id++; addRest({id,n:F.name.trim(),town:F.city.trim(),c:[...F.cuisine]});
   try{ localStorage.setItem('dgNewPartner',JSON.stringify({id,name:F.name,phone:F.landline1,pc:F.postcode,cuisine:F.cuisine.join(', '),city:F.city,addr:[F.address,F.city,F.postcode].filter(Boolean).join(', '),url:F.url||null,email:F.email1,status:F.status,commission:+F.commission,svc:F.svc,
     steps:{profile:!!F.images.logo,menu:false,hours:false,delivery:!!F.svc.delivery,bank:!!F.account,device:false}})); localStorage.removeItem(STORE); }catch(e){}
   dirty=false; $('#draftTag').style.display='none'; $('.bodyhead .acts').style.display='none';
@@ -378,9 +380,11 @@ function create(){ const bad=[0,1,2,3].find(s=>!stepValid(s)); if(bad!==undefine
   </div></section>`; window.scrollTo({top:0}); }
 
 /* ===== Cuisine picker ===== */
-function cuMenu(){ const q=$('#cuIn').value.trim().toLowerCase(); const opts=CUISINES.filter(c=>!F.cuisine.includes(c)&&c.toLowerCase().includes(q));
-  const m=$('#cuMenu'); m.innerHTML = opts.map((c,i)=>`<button type="button" class="${i===0?'hl':''}" onmousedown="event.preventDefault();addCu('${esc(c)}')">${esc(c)}</button>`).join('') + (q && !CUISINES.some(c=>c.toLowerCase()===q) ? `<button type="button" onmousedown="event.preventDefault();addCu('${esc($('#cuIn').value.trim().replace(/'/g,''))}')"><span class="ms xs" style="vertical-align:-3px">add</span> Add “${esc($('#cuIn').value.trim())}”</button>`:'');
-  m.classList.toggle('show', !!m.innerHTML); }
+/* the same list as the Cuisines page. New names are only added there, so nothing is spelled two ways */
+function cuMenu(){ const q=$('#cuIn').value.trim().toLowerCase(), opts=CUIS.filter(c=>!F.cuisine.includes(c)&&c.toLowerCase().includes(q)).sort((a,b)=>q?b.toLowerCase().startsWith(q)-a.toLowerCase().startsWith(q):0), has=F.cuisine.some(c=>c.toLowerCase()===q);
+  const m=$('#cuMenu'); m.innerHTML=opts.map((c,i)=>`<button type="button" class="${i===0?'hl':''}" onmousedown="event.preventDefault();addCu(CUIS[${CUIS.indexOf(c)}])">${esc(c)}</button>`).join('')
+    || `<div class="cnone" onmousedown="event.preventDefault()">${has?'Already added.':`No cuisine matches "${esc($('#cuIn').value.trim())}".${AC.lvl('p.cuisines')>1?' <a href="cuisines.html#new" onclick="saveDraft(false)">Add it to the Cuisines page</a>. Your draft is kept.':' Ask someone who can edit the Cuisines page to add it.'}`}</div>`;
+  m.classList.add('show'); m.scrollTop=0; }
 function cuKey(e){ if(e.key==='Enter'){ e.preventDefault(); const f=$('#cuMenu button'); if(f) f.dispatchEvent(new Event('mousedown')); } if(e.key==='Backspace'&&!e.target.value&&F.cuisine.length){ F.cuisine.pop(); render(); $('#cuIn').focus(); } if(e.key==='Escape') $('#cuMenu').classList.remove('show'); }
 function addCu(c){ if(!F.cuisine.includes(c)) F.cuisine.push(c); dirty=true; schedSave(); render(); check('cuisine','cuisine'); $('#cuIn').focus(); }
 function rmCu(c){ F.cuisine=F.cuisine.filter(x=>x!==c); schedSave(); render(); }

@@ -327,13 +327,13 @@ const tbFree = (b) => TB_TABLES.filter(t=>!TBK.some(x=>tbClash(b,x)&&x.table===t
 function mkBooking(dayOff,status,o={}){
   const guests = o.guests || 1+Math.floor(rnd()*6), from = o.from ?? (pick([12,13,17,18,18,19,19,20,21])*60 + pick([0,0,30]));
   const day = startOfDay(-dayOff);
-  const b = {id:++tbSeq, rest:o.rest||pick(TB_RESTS), name:o.name||pick(NAMES), phone:'+44 7'+String(Math.floor(100+rnd()*899))+' '+String(Math.floor(100000+rnd()*899999)),
+  const b = {id:++tbSeq, rest:o.rest||pick(TB_RESTS), name:o.name||pick(NAMES), phone:'+44 7700 900'+String(Math.floor(100+(rnd()+rnd())*450)),
     day, from, to:from+(guests>4?90:60), guests, kids:o.kids ?? (guests>2&&rnd()<.4 ? 1+Math.floor(rnd()*(guests-2)) : 0), table:null, deposit:o.deposit ?? pick([0,0,0,10,10,20]), notes:o.notes ?? pick(TB_NOTES),
     created: status==='new' ? NOW-(o.ago||30)*60000 : Math.min(NOW,day)-(1+Math.floor(rnd()*6))*86400000-Math.floor(rnd()*600)*60000, status};
   if(status!=='new'&&status!=='rejected'){ b.table = pick(tbFree(b).slice(0,12)); }
   if(status==='rejected'){ b.reason = o.reason||pick(TB_REJECT); b.when = b.created+(20+Math.floor(rnd()*90))*60000; }
   if(status==='deleted'){ b.reason = o.reason||pick(TB_DELETE.slice(0,2)); b.when = Math.min(NOW,day)-Math.floor(rnd()*48)*3600000; b.refunded = b.deposit>0; }
-  b.email = b.name.toLowerCase().replace(/[^a-z]+/g,'.')+(b.id%90+10)+'@gmail.com';
+  b.email = b.name.toLowerCase().replace(/[^a-z]+/g,'.')+(b.id%90+10)+'@mail.example';
   TBK.push(b); return b; }
 for(let d=-10; d<=21; d++){ const n = d===0 ? 9 : rnd()<.18 ? 0 : d>14 ? Math.floor(rnd()*3) : 1+Math.floor(rnd()*6); for(let k=0;k<n;k++) mkBooking(d,'accepted'); }
 mkBooking(0,'accepted',{rest:'Chilli Cottage',name:'Liam Johnson',guests:4,kids:2,from:19*60,deposit:100,notes:'Birthday celebration, window table preferred'});

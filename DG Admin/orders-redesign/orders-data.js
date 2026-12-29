@@ -8,15 +8,15 @@ let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 21474836
 const pick = a => a[Math.floor(rnd() * a.length)];
 const NOW = Date.now();
 const PARTNERS = [
-  {n:'Multan Tandoori',pc:'KA20 3HF',addr:'30 New Street, Stevenston, KA20 3HF',ph:'01294 473400'},
-  {n:'Chilli Cottage',pc:'G51 1BE',addr:'404-408 Paisley Road West, Glasgow, G51 1BE',ph:'07544 021175'},
-  {n:'Milanos',pc:'PA4 8XU',addr:'12 Glebe Street, Renfrew, PA4 8XU',ph:'0141 370 8182'},
-  {n:'Tasty Bite',pc:'ML1 4TJ',addr:'87 Main Street, Holytown, ML1 4TJ',ph:'01698 834899'},
-  {n:'Local Shop',pc:'KA18 2AY',addr:'4 Townhead Street, Cumnock, KA18 2AY',ph:'07377 777619'},
-  {n:'Desi Handi',pc:'G51 2UE',addr:'15 Govan Road, Glasgow, G51 2UE',ph:'0141 419 0337'},
-  {n:'Tartan Fish and Chips',pc:'G51 1BG',addr:'420 Paisley Road West, Glasgow, G51 1BG',ph:'0141 328 9419'},
-  {n:'Mr Basrai Edinburgh',pc:'EH11 1AF',addr:'7 Dalry Road, Edinburgh, EH11 1AF',ph:'0131 629 3400'},
-  {n:'Shawarma Grill',pc:'G51 1LX',addr:'22 Paisley Road, Glasgow, G51 1LX',ph:'0141 427 2884'},
+  {n:'Multan Tandoori',pc:'KA20 3HF',addr:'30 New Street, Stevenston, KA20 3HF',ph:'01632 960104'},
+  {n:'Chilli Cottage',pc:'G51 1BE',addr:'404-408 Paisley Road West, Glasgow, G51 1BE',ph:'07700 900201'},
+  {n:'Milanos',pc:'PA4 8XU',addr:'12 Glebe Street, Renfrew, PA4 8XU',ph:'0141 496 0103'},
+  {n:'Tasty Bite',pc:'ML1 4TJ',addr:'87 Main Street, Holytown, ML1 4TJ',ph:'01632 960103'},
+  {n:'Local Shop',pc:'KA18 2AY',addr:'4 Townhead Street, Cumnock, KA18 2AY',ph:'07700 900202'},
+  {n:'Desi Handi',pc:'G51 2UE',addr:'15 Govan Road, Glasgow, G51 2UE',ph:'0141 496 0101'},
+  {n:'Tartan Fish and Chips',pc:'G51 1BG',addr:'420 Paisley Road West, Glasgow, G51 1BG',ph:'0141 496 0102'},
+  {n:'Mr Basrai Edinburgh',pc:'EH11 1AF',addr:'7 Dalry Road, Edinburgh, EH11 1AF',ph:'0131 496 0102'},
+  {n:'Shawarma Grill',pc:'G51 1LX',addr:'22 Paisley Road, Glasgow, G51 1LX',ph:'0141 496 0104'},
 ];
 const NAMES=['Ryan Williams','Carole Conway','Kim D','Libby McIlraith','Zak Law','Karen Malcolm','Chris McNeil','Stacy Munro','Aisha Khan','Callum Stewart','Priya Patel','Ewan Robertson','Sophie Thomson','Mohammed Ali','Grace MacDonald','Liam Reid','Fatima Hussain','Ross Fraser','Hannah Wilson','Arjun Singh','Megan Paterson','Kyle Campbell'];
 const STREETS=['Sweeney Court','Kilwinning Road','Glasgow Road','Main Street','Station Road','Mill Street','High Street','Victoria Road','Park Avenue','Church Street'];
@@ -75,7 +75,7 @@ function makeOrder(status, ageMin, opts={}){
   const pay = opts.pay || (rnd()<.75 ? 'card' : 'cash');
   const name = opts.name || pick(NAMES);
   const o = {id:newId(), status, type, partner:p, placed, due,
-    customer:{name, phone:'07'+String(Math.floor(100000000+rnd()*899999999)), email:name.toLowerCase().replace(/[^a-z]+/g,'.')+(Math.floor(rnd()*90)+10)+'@gmail.com',
+    customer:{name, phone:'07700900'+String(Math.floor(100+rnd()*900)), email:name.toLowerCase().replace(/[^a-z]+/g,'.')+(Math.floor(rnd()*90)+10)+'@mail.example',
       addr:(Math.floor(rnd()*120)+1)+' '+pick(STREETS)+', '+p.addr.split(', ').slice(-2,-1)[0]+', '+p.pc.split(' ')[0]+' '+(Math.floor(rnd()*9)+1)+pick(['GY','AB','QT','NE']),
       instr: type==='delivery'?pick(INSTR):''},
     items, sub:+sub.toFixed(2), coupon, discount, delivery, fee, total, pay,

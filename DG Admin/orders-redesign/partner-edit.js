@@ -5,7 +5,6 @@
    unsaved changes (close, ‹ ›, another section, full form) asks first. */
 let ed=null, E=null, E0='', edDirty=false;
 const SECN={s1:'Restaurant Details',s2:'Contact Info',s3:'Business & Pricing',br:'Branding & Review'};
-const CUIS=['Indian','Pakistani','Italian','Turkish','Chinese','Pizza','Fish & Chips','Steak','Burgers','Kebabs','Nepalese','Thai','Desserts','Convenience'];
 const FEES=[['deliveryCharge','Delivery Charge (£)'],['minCash','Minimum Cash Order (£)'],['minOrderFee','Minimum Order Fee (£)'],['minDeliveryFee','Minimum Delivery Fee (£)'],['serviceCharge','Service Charge (£)'],['carryBag','Carry Bag Fee (£)'],['onlineFee','Online Order Fee (£)']];
 const BIZ=[['vat','VAT (%)','%'],['commission','Commission (%)','%'],['deviceCost','Device Cost (£)','£'],['installs','Installations Pending','n'],['minFee','Min Fee (£)','£']];
 const RX={pc:/^[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}$/i, tel:/^(\+44|0)\d{9,10}$/, mail:/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/, web:/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(\/\S*)?$/i};
@@ -64,7 +63,7 @@ function secInner(p,sec){ const on=ed===sec, cls=`vs ${on?'editing':''}`;
       <div class="vs-sep"></div><p class="vs-sub">Banking Details</p><div class="kv2">${bank}</div>
     </div></section>`;
     return `<section class="${cls}" id="s2">${head('s2')}<div class="vs-b"><div class="kv2">
-      ${inp('landline1','Landline 1',{type:'tel',ph:'0141 123 4567'})}${inp('landline2','Landline 2',{type:'tel'})}
+      ${inp('landline1','Landline 1',{type:'tel',ph:'0141 496 0110'})}${inp('landline2','Landline 2',{type:'tel'})}
       ${inp('mobile1','Mobile 1',{type:'tel',ph:'07…'})}${inp('mobile2','Mobile 2',{type:'tel'})}
       ${inp('email1','Email 1',{req:1,type:'email'})}${inp('email2','Email 2',{type:'email'})}</div>
       <p class="sub2" style="white-space:normal;margin-top:10px;font-size:12px;color:var(--ink-3)">At least one phone number is needed so the restaurant can be reached about orders.</p>
@@ -80,22 +79,22 @@ function secInner(p,sec){ const on=ed===sec, cls=`vs ${on?'editing':''}`;
     return `<section class="${cls}" id="s3">${head('s3')}<div class="vs-b">
       <p class="vs-sub">Ordering &amp; Fee</p><div class="kv2">${FEES.map(([k,l])=>inp(k,l,{type:'number',attr:'min="0" step="0.01"'})).join('')}</div>
       <div class="vs-sep"></div><p class="vs-sub">Business Settings</p><div class="kv2">${BIZ.map(([k,l,t])=>inp(k,l,{type:'number',attr:t==='n'?'min="0" step="1"':t==='%'?'min="0" max="100" step="0.5"':'min="0" step="0.01"'})).join('')}</div>
-      </div>${editFoot()}</section>`; }
+      </div></section>`; }
 }
 const CITIES=['Aberdeen','Ayrshire','Bradford','East Kilbride','Edinburgh','Falkirk','Glasgow','Motherwell','Paisley'];
 const sel=(k,l,opts,o={})=>{ const f=`<label class="l" for="e_${k}">${l}${o.req?'<span class="req">*</span>':''}</label><select class="ei" id="e_${k}" onchange="setE('${k}',this.value);${k==='status'?'rerenderSec()':''}">${opts.map(v=>`<option value="${esc(v)}" ${E[k]===v?'selected':''}>${esc(o.labels&&o.labels[v]!=null?o.labels[v]:v)}</option>`).join('')}</select><span class="ferr" id="er_${k}"></span>`; return o.raw?f:`<div class="f">${f}</div>`; };
 let cuisOpen=false, cuisQ='';
 function cuisSel(){ const list=CUIS.filter(c=>c.toLowerCase().includes(cuisQ.toLowerCase()));
   return `<div class="msel ${cuisOpen?'open':''}" id="e_cuisine"><div class="mbox ${E.cuisine.length?'':'empty'}" tabindex="0" role="combobox" aria-expanded="${cuisOpen}" aria-labelledby="lb_cuisine" onclick="cuisToggle(event)" onkeydown="if(event.key==='Enter'||event.key===' '||event.key==='ArrowDown'){event.preventDefault();cuisToggle(event)}">
-    ${E.cuisine.map(c=>`<span class="ctag">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}" onclick="event.stopPropagation();togCuis('${c}')"><span class="ms">close</span></button></span>`).join('')||'<span class="ph">Select cuisines</span>'}
+    ${E.cuisine.map((c,i)=>`<span class="ctag">${esc(c)}<button type="button" aria-label="Remove ${esc(c)}" onclick="event.stopPropagation();togCuis(E.cuisine[${i}])"><span class="ms">close</span></button></span>`).join('')||'<span class="ph">Select cuisines</span>'}
     <span class="ms caret">arrow_drop_down</span></div>
     ${cuisOpen?`<div class="mpop" onclick="event.stopPropagation()"><div class="msrch"><span class="ms">search</span><input id="cuisQ" placeholder="Search cuisines" value="${esc(cuisQ)}" oninput="cuisQ=this.value;rerenderSec();const i=$('#cuisQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)" onkeydown="if(event.key==='Escape'){event.stopPropagation();cuisClose()}"></div>
-      <div class="mlist" role="listbox" aria-multiselectable="true">${list.map(c=>`<button type="button" role="option" aria-selected="${E.cuisine.includes(c)}" class="${E.cuisine.includes(c)?'on':''}" onclick="togCuis('${c}',1)"><span class="bx">${E.cuisine.includes(c)?'<span class="ms">check</span>':''}</span>${esc(c)}</button>`).join('')||'<span class="none">No match</span>'}</div></div>`:''}</div>`; }
+      <div class="mlist" role="listbox" aria-multiselectable="true">${list.map(c=>`<button type="button" role="option" aria-selected="${E.cuisine.includes(c)}" class="${E.cuisine.includes(c)?'on':''}" onclick="togCuis(CUIS[${CUIS.indexOf(c)}],1)"><span class="bx">${E.cuisine.includes(c)?'<span class="ms">check</span>':''}</span>${esc(c)}</button>`).join('')||'<span class="none">No match</span>'}</div></div>`:''}</div>`; }
 function cuisToggle(e){ e&&e.stopPropagation(); cuisOpen=!cuisOpen; cuisQ=''; rerenderSec(); if(cuisOpen) setTimeout(()=>$('#cuisQ')&&$('#cuisQ').focus(),10); }
 function cuisClose(){ if(!cuisOpen) return; cuisOpen=false; cuisQ=''; rerenderSec(); const b=$('#e_cuisine .mbox'); b&&b.focus(); }
 document.addEventListener('click',e=>{ if(cuisOpen&&!e.target.closest('.msel')) cuisClose(); });
 function togCuis(c,keep){ const i=E.cuisine.indexOf(c); i>-1?E.cuisine.splice(i,1):E.cuisine.push(c); const er=$('#er_cuisine'); if(er) er.textContent=''; dirtyCheck(); rerenderSec(); if(keep&&cuisOpen){ const q=$('#cuisQ'); q&&q.focus(); } }
-function rerenderSec(){ const st=$('#vb').scrollTop, fid=document.activeElement&&document.activeElement.id; const el=$('#'+ed); if(el){ el.outerHTML=secHTML(curP(),ed); } $('#vb').scrollTop=st; dirtyCheck(); if(fid&&fid!=='cuisQ'){ const f=document.getElementById(fid); f&&f.focus({preventScroll:true}); } }
+function rerenderSec(){ const ml=$('.mlist'), mt=ml&&!cuisQ?ml.scrollTop:0, st=scr().scrollTop, fid=document.activeElement&&document.activeElement.id; const el=$('#'+ed); if(el){ el.outerHTML=secHTML(curP(),ed); } scr().scrollTop=st; if(mt&&$('.mlist')) $('.mlist').scrollTop=mt; dirtyCheck(); if(fid&&fid!=='cuisQ'){ const f=document.getElementById(fid); f&&f.focus({preventScroll:true}); } }
 
 /* ---------- Branding (drawer) ---------- */
 function brandEditHTML(p){ const list=E.banners[btab];
@@ -121,7 +120,7 @@ function draft(p,sec){
 function startEdit(sec,fk){ cuisOpen=false; cuisQ=''; if(ed===sec){ focusField(fk); return; }
   if(!leaveOk(()=>startEdit(sec,fk))) return;
   const p=curP(); ed=sec; E=draft(p,sec); E0=JSON.stringify(E); edDirty=false;
-  if(sec==='br'){ if(!drOpen&&!wideNow()) setDrawer(true); renderKeep(); } else { renderKeep(); const el=$('#'+sec), b=$('#vb'); if(el.offsetTop-b.offsetTop<b.scrollTop||el.offsetTop-b.offsetTop>b.scrollTop+b.clientHeight-120) jump(sec); }
+  if(sec==='br'){ if(!drOpen&&!wideNow()) setDrawer(true); renderKeep(); } else { renderKeep(); const b=scr(), t=topIn($('#'+sec),b); if(t<b.scrollTop||t>b.scrollTop+b.clientHeight-120) jump(sec); }
   focusField(fk); }
 function focusField(fk){ setTimeout(()=>{ const el=(fk&&$('#e_'+fk))||$((ed==='br'?'#vdrb':'#'+ed)+' .ei, '+(ed==='br'?'#vdrb':'#'+ed)+' .pick button'); if(el){ (el.querySelector&&el.matches('.pick,.svcl')?el.querySelector('button'):el).focus({preventScroll:false}); if(el.select&&el.tagName==='INPUT') el.select(); } },40); }
 function cancelEdit(){ if(cuisOpen){ cuisClose(); return; } const s=ed; if(!edDirty){ ed=null; E=null; renderKeep(); refocus(s); return; }
@@ -134,7 +133,7 @@ function validate(p){ const er={}, v=k=>String(E[k]??'').trim();
     if(!v('postcode')) er.postcode='Enter the postcode.'; else if(!RX.pc.test(v('postcode'))) er.postcode='Enter a UK postcode, like G51 1BE.';
     if(!v('city')) er.city='Choose the city.'; if(E.status==='deactivated'&&p.status!=='deactivated'&&!v('reason')) er.reason='Choose why this partner is being de-activated.'; if(v('url')&&!RX.web.test(v('url'))) er.url='Enter a web address, like restaurant.co.uk.';
     if(!['delivery','collection','takeaway','dinein'].some(k=>E.svc[k])) er.svc='Turn on at least one of Delivery, Collection, Takeaway or Dine-In.'; }
-  if(ed==='s2'){ ['landline1','mobile1','landline2','mobile2'].forEach(k=>{ if(v(k)&&!RX.tel.test(v(k).replace(/[\s-]/g,''))) er[k]='Enter a UK number, like 0141 123 4567.'; });
+  if(ed==='s2'){ ['landline1','mobile1','landline2','mobile2'].forEach(k=>{ if(v(k)&&!RX.tel.test(v(k).replace(/[\s-]/g,''))) er[k]='Enter a UK number, like 0141 496 0110.'; });
     if(!['landline1','mobile1','landline2','mobile2'].some(k=>v(k))) er.landline1='Add at least one phone number.';
     if(!v('email1')) er.email1='Enter an email address.'; ['email1','email2'].forEach(k=>{ if(v(k)&&!RX.mail.test(v(k))) er[k]='Enter a valid email address.'; });
     const a=v('account'), sc=v('sort').replace(/\D/g,'');
@@ -153,9 +152,11 @@ function saveEdit(){ const p=curP(); if(!ed) return; const er=validate(p), ks=Ob
   applyEdit(); }
 function applyEdit(){ const p=curP(), s=ed, t=k=>String(E[k]??'').trim();
   if(s==='s1') Object.assign(p,{name:t('name'),address:t('address'),cuisine:[...E.cuisine],postcode:t('postcode').toUpperCase().replace(/^(.+?)\s*(\d[A-Z]{2})$/,'$1 $2'),city:t('city'),url:t('url').replace(/^https?:\/\//,'').replace(/\/$/,''),country:E.country,status:E.status,svc:{...E.svc}}); if(s==='s1'&&E.reason) p.deactReason=E.reason;
+  if(s==='s1'){ const r=pt(p.rid||p.id); if(r){ r.c=[...p.cuisine]; renameRest(r,p.name); saveCuisines(); p.cuisine=[...r.c]; } else if(JSON.stringify(E.cuisine)!==JSON.stringify(JSON.parse(E0).cuisine)){ addRest({id:p.id,n:p.name,town:p.city,c:[...p.cuisine]}); p.rid=p.id; } } // the Cuisines page shows the same
   if(s==='s2'){ ['landline1','mobile1','email1','landline2','mobile2','email2'].forEach(k=>p[k]=t(k)); if(E.account){ p.account=t('account'); p.sort=t('sort').replace(/\D/g,'').replace(/(\d{2})(\d{2})(\d{2})/,'$1-$2-$3'); revealed=false; } }
   if(s==='s3'){ FEES.forEach(([k])=>p.fees[k]=+E[k]); BIZ.forEach(([k])=>p.biz[k]=+E[k]); }
   if(s==='br'){ p.about=t('about'); p.contactUs=t('contactUs'); p.maps=t('maps'); p.logoSrc=E.logoSrc; p.bannerSrc=E.banners; ['home','menu','offer'].forEach(k=>p.banners[k]=E.banners[k].length); }
+  if(EMB) tell({t:'saved',sec:SECN[s],p});
   p.updated='just now'; p.updatedBy='Steve Harrington'; ed=null; E=null; edDirty=false;
   renderList(); renderKeep(); const el=s==='br'?$('.vdr'):$('#'+s); if(el){ el.classList.add('saved'); setTimeout(()=>el.classList.remove('saved'),1700); }
   toast(`${SECN[s]} saved`); refocus(s); }
