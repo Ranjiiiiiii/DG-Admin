@@ -26,7 +26,7 @@ const MENUS=[
   {n:'Payments & Invoice',ic:'receipt_long',p:[['pay','Payments & Invoice','']]},
   {n:'Marketing',ic:'campaign',p:[['m.report','Customer Report','marketing.html'],['m.emails','Email Templates','email-templates.html'],['m.seo','SEO Meta Tags','seo.html']]},
   {n:'Reviews',ic:'reviews',p:[['reviews','Reviews','']]},
-  {n:'Partner Users',ic:'group',g:'Users',p:[['u.partner','Partner Users','']]},
+  {n:'Partner Users',ic:'group',g:'Users',p:[['u.partner','Partner Users','partner-users.html#list'],['u.emp','Partner Employees','partner-users.html#employees']]},
   {n:'Admin Users',ic:'admin_panel_settings',lock:'super',p:[]},
   {n:'Internal Users',ic:'groups',p:[['u.internal','Internal Users','']]},
   {n:'Partner Requests',ic:'person_add',p:[['u.requests','Partner Requests','']]},
@@ -84,7 +84,7 @@ function brief(r,max=2){ if(isSuper(r)) return 'Every menu'; const L=opens(r), t
 const FILES={'partners':'p.list','partner-view':'p.list','add-partner':'p.list','offers':'p.offers','offer-new':'p.offers','faqs':'p.faqs','items':'i.items','item-new':'i.items','categories':'i.cats','category-new':'i.cats','marketing':'m.report','email-templates':'m.emails','email-template':'m.emails','seo':'m.seo','reports':'reports'};
 const FORMS=['add-partner','offer-new','item-new','category-new','email-template']; // add and edit forms: nothing to look at without full access
 const file=()=>(location.pathname.split('/').pop()||'index.html').replace('.html','');
-const here=()=>{ const f=file(); if(f!=='index') return FILES[f]||''; const v=(location.hash||'#all').slice(1).split('/')[0]; return PAGES['o.'+v]?'o.'+v:'o.all'; };
+const here=()=>{ const f=file(); if(f==='partner-users') return /^#emp/.test(location.hash)?'u.emp':'u.partner'; if(f!=='index') return FILES[f]||''; const v=(location.hash||'#all').slice(1).split('/')[0]; return PAGES['o.'+v]?'o.'+v:'o.all'; };
 const first=m=>m.p.find(([k])=>lvl(k))||null;
 function home(){ if(isSuper()) return 'index.html#all'; const l=Object.values(PAGES).filter(p=>p.url&&lvl(p.k)), p=l.find(p=>p.k==='o.all')||l[0]; return p?p.url:'tickets.html#'+(role(me.role).recv?'team':'history'); }
 function goHome(reload){ const [f,h='']=home().split('#'); if(f===file()+'.html'){ location.hash='#'+h; if(reload) location.reload(); } else location.replace(home()); }
@@ -93,11 +93,11 @@ function told(){ const n=get('dgDenied',''); if(!n) return; sessionStorage.remov
   const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms">lock</span><span class="grow">Your role can't ${X(n)}</span>`; b.appendChild(el); setTimeout(()=>el.remove(),4500); }
 
 /* ---------- sidebar: only the menus this role can open ---------- */
-const ALIAS={'Offers':'p.offers'}; Object.values(PAGES).forEach(p=>ALIAS[p.n]=ALIAS[p.n]||p.k);
+const ALIAS={'Offers':'p.offers','User List':'u.partner','Employee List':'u.emp'}, ADDS={'Add Partner':'p.list','Add User':'u.partner','Add Employee':'u.emp'}; Object.values(PAGES).forEach(p=>ALIAS[p.n]=ALIAS[p.n]||p.k);
 function nav(){ if(isSuper()) return; const off=(e,x)=>e.classList.toggle('hide',x);
   document.querySelectorAll('.side .mi').forEach(mi=>{ const m=MENUS.find(m=>m.n===mi.querySelector('.lbl').textContent.trim()), box=mi.parentElement.classList.contains('items')?mi:mi.parentElement; if(!m) return;
     if(m.lock){ off(box,m.lock==='super'); return; } const p=first(m); off(box,!p); if(p&&mi.tagName==='A') mi.setAttribute('href',p[2]||'#'); });
-  document.querySelectorAll('.side .sub a').forEach(a=>{ const t=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(); if(t==='Add Partner') off(a,lvl('p.list')<2); else if(ALIAS[t]) off(a,!lvl(ALIAS[t])); });
+  document.querySelectorAll('.side .sub a').forEach(a=>{ const t=[...a.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(); if(ADDS[t]) off(a,lvl(ADDS[t])<2); else if(ALIAS[t]) off(a,!lvl(ALIAS[t])); });
   document.querySelectorAll('a.crumb[href]').forEach(a=>{ const k=FILES[a.getAttribute('href').replace(/\.html.*/,'')]; if(k&&!lvl(k)) a.removeAttribute('href'); }); // no link to a page they cannot open
   document.querySelectorAll('.side nav>div,.side .foot').forEach(g=>off(g,![...g.querySelectorAll('.items>*')].some(x=>!x.classList.contains('hide')))); }
 

@@ -208,7 +208,7 @@ table.bands th,table.bands td{padding:6px 8px 6px 0}table.bands .inp{height:36px
       <div>
         <p class="grp-label">Users</p>
         <div class="items">
-          <a class="mi" href="#"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="partner-users.html#list"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
           <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
@@ -320,7 +320,7 @@ const PCS=['G41 2PE','G3 7LH','G12 8QQ','KA1 1LU','KA7 1QX','EH6 5BU','EH3 9EP',
 const CUIS=['Indian','Chinese','Pizza','Italian','Kebabs','Fish & Chips','Burgers','Thai'];
 const COLORS=['#f47822','#b35f25','#1273de','#08aa29','#6b4fd8','#e82646','#0e8f8f','#8e4614','#515b73'];
 const STEPS=[['profile','Restaurant details & logo'],['menu','Menu & items added'],['hours','Opening hours set'],['delivery','Delivery charges set'],['bank','Bank details added'],['device','Order device installed']];
-const OWNERS=['order@deliveryguru.co.uk','maleemsabir@hotmail.com','info@','owner@'];
+const OWNERS=['order@deliveryguru.co.uk','owner@chillicottage.example','info@','owner@'];
 let P = SEEDS.map((s,i)=>mk(i+1,...s));
 for(let k=0;k<58;k++){ const n=pick(EXTRA_A)+' '+pick(EXTRA_B); if(P.find(p=>p.name===n)) continue;
   const st = k<20?'active':k<34?'development':k<48?'waiting':'deactivated';

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner Users · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tickets.css">
+<style>
+.segtabs{display:flex;border:1px solid var(--border);border-radius:6px;padding:3px;background:#fff;margin:20px 20px 0;overflow-x:auto;scrollbar-width:none}
+.segtabs::-webkit-scrollbar{display:none}
+.segtabs button{flex:1 0 auto;height:44px;border:0;background:none;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-weight:600;color:var(--ink-2);font-size:14px;position:relative;white-space:nowrap}
+.segtabs button+button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--border)}
+.segtabs button .ms{font-size:18px;color:var(--ink-3)}
+.segtabs button .c{font-weight:400}
+.segtabs button:hover:not(.sel){color:var(--orange)}.segtabs button:hover:not(.sel) .ms{color:var(--orange)}
+.segtabs button.sel{background:var(--orange);color:#fff}
+.segtabs button.sel::before,.segtabs button.sel+button::before{display:none}
+.segtabs button.sel .ms{color:#fff}
+.ink{color:var(--ink)}.et{color:var(--ink-2);font-weight:500;font-size:15px}.fsel{width:200px!important;height:38px!important}
+.card h2{font-size:14px;font-weight:600;margin:0;color:var(--ink)}
+/* list */
+.tblwrap{position:relative}table.t{min-width:680px}
+@media (max-width:1300px){.cop{display:none}}
+.un{display:flex;align-items:center;gap:12px}.un b{font-weight:500;color:var(--ink)}.un .you{font-size:12px;color:var(--ink-3);font-weight:400}
+.un button{border:0;background:none;padding:0;font-weight:500;color:var(--ink);text-align:left}.un button:hover{color:var(--orange)}
+.off .un,.off .rl2{opacity:.6}.ra{display:flex;gap:8px;justify-content:flex-end}.t td{height:64px}
+.t tbody tr.hl td{animation:hl 3s ease-out}@keyframes hl{0%,50%{background:var(--orange-tint)}}
+.fm{position:fixed;z-index:70;min-width:230px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);padding:6px;display:none}.fm.show{display:block}
+.fm button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:4px;text-align:left;color:var(--ink-2)}.fm button:hover,.fm button:focus-visible{background:var(--orange-page)}.fm button.red{color:var(--red)}.fm .ms{font-size:18px}.fm hr{border:0;border-top:1px solid var(--border);margin:6px 0}
+/* form */
+.rg{display:grid;grid-template-columns:minmax(0,760px) minmax(260px,340px);gap:20px;align-items:start}.rcard{padding:24px}.rcol{display:flex;flex-direction:column;gap:20px}
+.rfoot{display:flex;justify-content:flex-end;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.role input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.role .ms{color:var(--ink-3);margin-bottom:4px}.role b{font-size:14px;font-weight:500;color:var(--ink)}
+input.inp.bad,select.inp.bad{border-color:var(--red)}
+.can{padding:20px}.can ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--ink-2)}.can li{display:flex;gap:10px}.can li .ms{font-size:18px;color:var(--green);flex:none}.can li.no{color:var(--ink-3)}.can li.no .ms{color:var(--muted)}.can p{margin:8px 0 0;font-size:13px;color:var(--ink-3)}
+.acc{display:flex;flex-direction:column;gap:12px}.kvr{display:grid;grid-template-columns:92px 1fr;gap:8px}.kvr>span:first-child{color:var(--ink-3);font-size:13px}.kvr>div{color:var(--ink)}.acc .btn{width:100%}.acc hr{border:0;border-top:1px solid var(--border);margin:4px 0;width:100%}
+.lk{color:var(--orange);font-weight:500;text-decoration:none;font-size:13px}.lk:hover{text-decoration:underline}.lkb{border:0;background:none;padding:4px 0;font-size:14px}
+.tava .ms{font-size:18px}.tn{margin:0 20px 16px;align-items:center}.tn>div{flex:1}
+.tkf .search.bad{border-color:var(--red)}.tkf .inp:disabled{background:var(--head);color:var(--ink-3)}
+.pwr{display:flex;gap:8px}.pwr .inp{flex:1;min-width:0}.pwr .btn{height:40px;flex:none}.pwr .btn-icon{width:40px}
+.can h3{font-size:13px;font-weight:600;color:var(--ink-2);margin:16px 0 4px}.can h3+p{margin:0}.can .lkb{font-size:13px}
+.lgs a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--border-2)}.lgs a:first-child{border-top:0}.lgs .g{flex:1;min-width:0}.lgs b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis}.lgs small{color:var(--ink-3);font-size:12px}.lgs a:hover b{color:var(--orange)}
+.scr{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;background:var(--head);padding:6px 6px 6px 12px}.scr code{flex:1;min-width:0;font:500 15px/20px ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.trybtn{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.notes p{margin:0;padding:12px 16px;font-size:13px;color:var(--ink-2)}
+@media (max-width:1000px){.rg{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){.rcard{padding:16px}.segtabs{margin:12px 12px 0}.fsel{flex:1}.rfoot .btn-primary{flex:1}.tn{margin:0 12px 12px;flex-wrap:wrap}.tkf .grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <a class="mi" href="partners.html"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" data-nav="orders" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" data-nav="tickets" href="tickets.html#history"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="puSub"><a href="#list" data-v="list">User List</a><a href="#new" data-v="new">Add User</a><a href="#employees" data-v="employees">Employee List</a><a href="#emp-new" data-v="emp-new">Add Employee</a></div>
+          </div>
+          <a class="mi" href="admin-users.html#list"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot">
+      <hr>
+      <div class="items">
+        <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+        <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"></div>
+    </header>
+    <div class="bodyhead"><div class="ttl"><span id="crumbs" style="display:contents"></span><h1 id="pageTitle">User List</h1></div><div class="acts" id="headActs"></div></div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<button class="notes-fab" id="notesFab"><span class="ms">lightbulb</span>About these logins</button>
+<div class="notes" id="notes">
+  <h4><span>About these logins</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <p><b>Users</b> have a name, username and email. <b>Employees</b> have only an employee ID and a password. Both belong to one partner. All names, emails and IDs here are made up, and no email is really sent.</p>
+  <div class="trybtn"><button class="btn btn-sm btn-sec2" onclick="resetPU()">Reset sample data</button></div>
+  <h4><span>Suggested, not agreed yet</span></h4>
+  <ol>
+    <li><b>Invite users by email:</b> they set their own password, the same as Admin Users. The old page asked the admin to type one.</li>
+    <li><b>Passwords and tokens show once:</b> right after they are made, then never again.</li>
+    <li><b>A new token replaces the old one,</b> and deactivating an employee stops their token.</li>
+    <li><b>Username, employee ID and partner stay fixed</b> after a login is added.</li>
+    <li><b>No partner tab:</b> finds employees whose partner no longer exists. The old page showed a code warning there.</li>
+  </ol>
+</div>
+<div class="fm" id="fm" role="menu"></div>
+
+<script src="roles.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HR=36e5, PER=10, plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`, first=n=>esc(n.split(' ')[0]);
+const SUG='<span class="sug" title="Not discussed yet. This is a suggested option.">Suggestion</span>';
+
+/* ---------- sample data: made-up people, usernames, emails and employee IDs ---------- */
+const PT=[[2601,'Chilli Cottage','G51 1BE'],[2602,'Local Shop','KA18 2AY'],[2603,'Desi Handi','G51 2UE'],[2604,'China Wok','EH11 2EF'],[2605,'Tartan Fish and Chips','G51 1BG'],[2606,'Chunks Steak Box','G51 2UZ'],[2607,'Milanos','PA4 8XU'],[2608,'Mr Basrai Edinburgh','EH11 1AF'],[2609,'Chillies','G51 2YR'],[2610,'Marinis','G51 1DP'],[2611,'Multan Tandoori','KA20 3HF'],[2612,'Tasty Bite','ML1 4TJ'],[2613,'Shawarma Grill','G51 1LX']].map(([id,n,pc])=>({id,n,pc}));
+const pt=id=>PT.find(p=>p.id===+id)||null, pn=id=>{ const p=pt(id); return p?esc(p.n):''; };
+const slug=n=>n.toLowerCase().replace(/[^a-z]/g,'');
+const SHARED='orders@deliveryguru.example'; // some partners share one inbox, as in the live panel
+const seedU=()=>{ const now=Date.now(); return [
+  [2601,'Imran Sadiq',2],[2601,'Hina Sadiq',30],[2602,'Local Shop Admin',5,'on',1],[2602,'Gordon Baird',1],[2603,'Farah Iqbal',9],[2604,'Li Wen',3],[2604,'China Wok Admin',200,'on',1],[2605,'Struan Kerr',0,'inv'],[2606,'Chunks Admin',20,'on',1],
+  [2606,'Dean Lockhart',50],[2607,'Paolo Ricci',.4],[2607,'Giulia Ricci',7],[2607,'Milanos Admin',90,'on',1],[2608,'Harpreet Gill',24*92,'off'],[2609,'Nadia Aslam',4],[2609,'Chillies Admin',400,'on',1],[2610,'Marco Bellini',12],[2610,'Elena Bellini',0,'inv'],
+  [2611,'Tariq Mahmood',2.5],[2611,'Multan Admin',600,'on',1],[2612,'Tasty Bite Admin',28,'on',1],[2612,'Joanne Muir',6],[2613,'Yusuf Demir',1.2],[2613,'Selin Demir',24*55,'off'],
+].map(([p,n,h,st='on',sh],i)=>{ const w=n.toLowerCase().split(' '), s=slug(pt(p).n), adm=/Admin$/.test(n);
+  return {id:101+i,p,n,un:adm?s+'.admin':w[0]+'.'+w[w.length-1],email:sh?SHARED:`${w[0]}@${s}.example`,st,last:st==='inv'?0:now-h*HR,added:now-(st==='inv'?2+i%3:120+i*23)*24*HR}; }); };
+const seedE=()=>{ const now=Date.now(), L=[]; let id=301; PT.forEach((p,i)=>{ const pre=slug(p.n).slice(0,8); for(let k=1;k<=2+(i*3)%4;k++){ const j=id*7%13, off=(id%11)===0||p.id===2608;
+    L.push({id:id++,p:p.id,eid:pre+String(k).padStart(2,'0'),st:off?'off':'on',last:off?now-(60+j)*24*HR:j===5?0:now-(j*j+.3)*HR,added:now-(30+j*19)*24*HR,tok:j%3?{t:now-(3+j*6)*24*HR,by:'Steve Harrington'}:null}); } });
+  [['grillhouse07',40],['takeaway03',75]].forEach(([eid,d])=>L.push({id:id++,p:0,eid,st:'on',last:now-d*24*HR,added:now-(d+200)*24*HR,tok:null})); return L; }; // their partner no longer exists
+const U=AC.get('dgPUsers',null)||seedU(), E=AC.get('dgPEmps',null)||seedE();
+const saveAll=()=>{ AC.put('dgPUsers',U); AC.put('dgPEmps',E); };
+const uBy=id=>U.find(u=>u.id===+id), eBy=id=>E.find(e=>e.id===+id);
+
+const list=()=>({tab:'all',q:'',p:'',page:1,hl:0});
+const V={view:'list',id:'',u:list(),e:list()};
+const isE=()=>V.view.startsWith('emp'), S=()=>isE()?V.e:V.u;
+const RO=()=>AC.lvl(isE()?'u.emp':'u.partner')<2;
+const ST={on:['Active','ok'],inv:['Invited','info'],off:['Deactivated','grey']};
+const tag=x=>`<span class="tag ${ST[x.st][1]}">${ST[x.st][0]}</span>`;
+const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const last=x=>{ if(!x.last) return 'Not logged in yet'; const m=Math.floor((Date.now()-x.last)/6e4), h=Math.floor(m/60); return m<1?'just now':h<1?m+' min ago':h<24?h+'h ago':day(x.last); };
+const noP='<span class="tag warn">No partner</span>';
+const ava=(n,ic)=>ic?`<span class="tava" aria-hidden="true"><span class="ms">${ic}</span></span>`:`<span class="tava" aria-hidden="true">${esc(n.split(' ').map(x=>x[0]).join('').slice(0,2))}</span>`;
+
+/* ---------- pages ----------
+   #list  #new  #edit/<id>  #employees  #emp-new  #emp/<id> */
+function route(){ const [v,id='']=(location.hash||'#list').slice(1).split('/'); $('#app').classList.remove('nav-open'); closeModal(); menuOff();
+  V.id=id; V.view=v==='edit'&&uBy(id)?'edit':v==='new'?'new':v==='emp'&&eBy(id)?'emp':v==='emp-new'?'emp-new':/^emp/.test(v)?'employees':'list';
+  if(!AC.lvl(isE()?'u.emp':'u.partner')){ AC.deny(isE()?'Partner Employees':'Partner Users'); return; }
+  if(RO()&&/new$/.test(V.view)){ location.replace(isE()?'#employees':'#list'); return; }
+  if(V.view==='edit') F=startU(uBy(id)); if(V.view==='new') F=startU(null,pt(id)); if(V.view==='emp') F=startE(eBy(id)); if(V.view==='emp-new') F=startE(null,pt(id));
+  render(); window.scrollTo(0,0); }
+window.addEventListener('hashchange',route);
+function render(){ const v=V.view, e=isE(), form=v!=='list'&&v!=='employees', sep='<span class="ms sm crumb-sep">chevron_right</span>', up=e?['#employees','Employee List']:['#list','User List'];
+  const ti={list:'User List',new:'Add User',edit:RO()?'View User':'Edit User',employees:'Employee List','emp-new':'Add Employee',emp:RO()?'View Employee':'Edit Employee'}[v];
+  $('#crumbs').innerHTML=`<a class="crumb" href="${AC.lvl('u.partner')?'#list':'#employees'}">Partner Users</a>${sep}${form&&!/new$/.test(v)?`<a class="crumb" href="${up[0]}">${up[1]}</a>${sep}`:''}`;
+  $('#pageTitle').textContent=ti; document.title=ti+' · Partner Users · DeliveryGuru Admin';
+  $('#headActs').innerHTML=form||RO()?'':e?'<a class="btn btn-primary" href="#emp-new"><span class="ms">person_add</span>Add employee</a>':'<a class="btn btn-primary" href="#new"><span class="ms">person_add</span>Add user</a>';
+  $$('#puSub a').forEach(a=>a.classList.toggle('sel',a.dataset.v===({edit:'list',emp:'employees'}[v]||v)));
+  ({list:pgUsers,employees:pgEmps,new:formU,edit:formU,emp:formE,'emp-new':formE})[v](); }
+
+/* ---------- both lists ---------- */
+const TU=[['all','All Users',null,()=>1],['on','Active','check_circle',x=>x.st==='on'],['inv','Invited','mail',x=>x.st==='inv'],['off','Deactivated','person_off',x=>x.st==='off']];
+const TE=[['all','All Employees',null,()=>1],['on','Active','check_circle',x=>x.st==='on'],['off','Deactivated','person_off',x=>x.st==='off'],['nop','No partner','link_off',x=>!x.p]];
+function pgList(o){ const s=S(), b=o.rows.filter(x=>(!s.p||x.p===+s.p)&&(!s.q.trim()||o.text(x).toLowerCase().includes(s.q.trim().toLowerCase()))).sort(o.sort), T=o.tabs.filter(t=>t[0]!=='nop'||s.tab==='nop'||o.rows.some(t[3]));
+  const L=b.filter(o.tabs.find(t=>t[0]===s.tab)[3]), pages=Math.max(1,Math.ceil(L.length/PER)), any=s.q||s.p;
+  if(s.hl){ const i=L.findIndex(x=>x.id===s.hl); if(i>=0) s.page=Math.floor(i/PER)+1; } s.page=Math.min(s.page,pages); const rows=L.slice((s.page-1)*PER,s.page*PER), em=any?['manage_search','Nothing matches','Try another tab or clear the filters.']:o.empty[s.tab];
+  $('#content').innerHTML=`<section class="card"><div class="segtabs" role="tablist" aria-label="Status">${T.map(([k,l,ic,fn])=>`<button role="tab" aria-selected="${s.tab===k}" class="${s.tab===k?'sel':''}" onclick="S().tab='${k}';S().page=1;render()">${ic?`<span class="ms">${ic}</span>`:''}${l} <span class="c">(${b.filter(fn).length})</span></button>`).join('')}</div>
+    <div class="toolbar"><label class="search"><span class="ms">search</span><input id="q" placeholder="${o.ph}" aria-label="Search" value="${esc(s.q)}" oninput="S().q=this.value;S().page=1;keep()"></label>
+      <select class="inp fsel" aria-label="Partner" onchange="S().p=this.value;S().page=1;render()"><option value="">All partners</option>${[...PT].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>`<option value="${p.id}" ${+s.p===p.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select>
+      ${any?'<button class="clear-all" onclick="S().q=S().p=\'\';S().page=1;render()">Clear all</button>':''}</div>${o.top||''}
+    ${rows.length?`<div class="tblwrap"><table class="t"><thead><tr>${o.head}<th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map(o.row).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">Page ${s.page} of ${pages} <span>(${L.length} Records)</span></div><span class="grow"></span><div class="pages"><button class="pg nav" ${s.page<2?'disabled':''} onclick="S().page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${pager(s.page,pages)}<button class="pg nav" ${s.page>=pages?'disabled':''} onclick="S().page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">${em[0]}</span></div><p class="et">${em[1]}</p><p>${em[2]}</p></div>`}</section>`;
+  s.hl=0; const sg=$('.segtabs'), on=$('.segtabs .sel'); if(sg.scrollWidth>sg.clientWidth) sg.scrollLeft=on.offsetLeft-(sg.clientWidth-on.offsetWidth)/2; }
+/* 1 … 4 5 6 … 19, so a long list still fits on one line */
+function pager(p,n){ const L=[...new Set([1,p-1,p,p+1,n])].filter(i=>i>0&&i<=n); return (n<8?Array.from({length:n},(_,i)=>i+1):L).map((i,k,a)=>(k&&i-a[k-1]>1?'<span class="sub2">…</span>':'')+`<button class="pg ${i===p?'sel':''}" ${i===p?'aria-current="page"':''} onclick="S().page=${i};render()">${i}</button>`).join(''); }
+function keep(){ const p=$('#q').selectionStart; render(); const q=$('#q'); q.focus(); q.setSelectionRange(p,p); }
+const rowEnd=(h,id,name)=>`<td onclick="event.stopPropagation()"><div class="ra"><a class="btn btn-sm btn-sec" href="${h}">${RO()?'View':'Edit'}</a>${RO()?'':`<button class="btn btn-sm btn-icon" aria-label="More actions for ${name}" aria-haspopup="menu" onclick="menuOn(this,${id})"><span class="ms">more_vert</span></button>`}</div></td></tr>`;
+
+function pgUsers(){ pgList({rows:U,tabs:TU,ph:'Name, username, email or ID',text:u=>[u.id,u.n,u.un,u.email,pt(u.p)?.n].join(' '),sort:(a,b)=>a.n.localeCompare(b.n),
+  head:'<th class="cop">Cust. ID</th><th>Name</th><th>Username</th><th>Partner</th><th class="cop">Last login</th><th>Status</th>',
+  empty:{all:['group','No partner users yet','Add the first one with Add user.'],on:['group','No active users','Users show here after their first login.'],inv:['mail','No invites are waiting','Everyone you invited has logged in.'],off:['person_off','No deactivated users','People you deactivate show here. You can activate them again.']},
+  row:u=>`<tr class="${u.st==='off'?'off':''} ${S().hl===u.id?'hl':''}" onclick="location.hash='#edit/${u.id}'"><td class="cop rl2">${u.id}</td><td><div class="un">${ava(u.n)}<div><button onclick="event.stopPropagation();location.hash='#edit/${u.id}'">${esc(u.n)}</button><div class="sub2">${esc(u.email)}</div></div></div></td>
+    <td class="rl2">${esc(u.un)}</td><td class="rl2"><span class="ink">${pn(u.p)}</span></td><td class="rl2 cop">${last(u)}</td><td>${tag(u)}</td>${rowEnd('#edit/'+u.id,u.id,esc(u.n))}`}); }
+
+function pgEmps(){ const n=E.filter(e=>!e.p).length, s=S();
+  pgList({rows:E,tabs:TE,ph:'Employee ID or partner',text:e=>[e.eid,pt(e.p)?.n].join(' '),sort:(a,b)=>(pt(a.p)?.n||'').localeCompare(pt(b.p)?.n||'')||a.eid.localeCompare(b.eid),
+  top:n&&s.tab==='all'&&!s.q&&!s.p?`<div class="note tn"><span class="ms">link_off</span><div><b>${plural(n,'employee')} ${n===1?'has':'have'} no partner.</b> Their partner no longer exists. Choose a partner for each one, or deactivate the login.</div><button class="btn btn-sm btn-sec2" onclick="S().tab='nop';S().page=1;render()">Review</button></div>`:'',
+  head:'<th>Employee ID</th><th>Partner</th><th class="cop">Last login</th><th>Token</th><th>Status</th>',
+  empty:{all:['badge','No partner employees yet','Add the first one with Add employee.'],on:['badge','No active employees','Employees you add show here.'],off:['person_off','No deactivated employees','Logins you deactivate show here. You can activate them again.'],nop:['link','Every employee has a partner','Nothing to fix here.']},
+  row:e=>`<tr class="${e.st==='off'?'off':''} ${S().hl===e.id?'hl':''}" onclick="location.hash='#emp/${e.id}'"><td><div class="un">${ava('','badge')}<div><button onclick="event.stopPropagation();location.hash='#emp/${e.id}'">${esc(e.eid)}</button></div></div></td>
+    <td class="rl2">${e.p?`<span class="ink">${pn(e.p)}</span>`:noP}</td><td class="rl2 cop">${last(e)}</td>
+    <td class="rl2" onclick="event.stopPropagation()">${e.tok?`Created ${day(e.tok.t)}`:RO()||e.st==='off'||!e.p?'<span class="sub2">None</span>':`<button class="lk lkb" onclick="mdTok(${e.id})" aria-label="Generate token for ${esc(e.eid)}">Generate token</button>`}</td><td>${tag(e)}</td>${rowEnd('#emp/'+e.id,e.id,esc(e.eid))}`}); }
+
+/* ---------- row menu: fixed, so the table cannot cut it off ---------- */
+let mBtn=null;
+const it=(ic,l,fn,c='')=>`<button role="menuitem" class="${c}" onclick="menuOff();${fn}"><span class="ms">${ic}</span>${l}</button>`;
+function menuOn(b,id){ if(mBtn===b){ menuOff(); return; } const m=$('#fm'); mBtn=b; m.innerHTML=it('edit',isE()?'Edit employee':'Edit user',`location.hash='#${isE()?'emp':'edit'}/${id}'`)+(isE()?actsE(eBy(id)):actsU(uBy(id))).map(a=>it(...a)).join(''); m.classList.add('show');
+  const r=b.getBoundingClientRect(), ht=m.offsetHeight; m.style.left=Math.max(8,r.right-m.offsetWidth)+'px'; m.style.top=(r.bottom+6+ht>innerHeight?Math.max(8,r.top-ht-6):r.bottom+6)+'px'; m.querySelector('button').focus({preventScroll:true}); }
+function menuOff(f){ $('#fm').classList.remove('show'); if(f&&mBtn) mBtn.focus(); mBtn=null; }
+document.addEventListener('click',e=>{ if(mBtn&&!e.target.closest('#fm')&&!mBtn.contains(e.target)) menuOff(); });
+document.addEventListener('scroll',()=>menuOff(),true);
+$('#fm').addEventListener('keydown',e=>{ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp') return; e.preventDefault(); const L=$$('#fm button'), i=L.indexOf(document.activeElement); L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus(); });
+/* what can be done with a login: used by the row menu and the edit page */
+const actsU=u=>u.st==='inv'?[['forward_to_inbox','Resend invite',`toast('Invite sent again to '+esc(uBy(${u.id}).email))`],['cancel','Cancel invite',`mdDrop(${u.id})`,'red']]
+  :u.st==='off'?[['person_check','Activate again',`setSt(uBy(${u.id}),'on')`]]:[['lock_reset','Send password reset',`toast('Password reset link sent to '+esc(uBy(${u.id}).email))`],['person_off','Deactivate',`mdOff(${u.id})`,'red']];
+const actsE=e=>e.st==='off'?[['person_check','Activate again',`setSt(eBy(${e.id}),'on')`]]
+  :[['lock_reset','Set new password',`mdPw(${e.id})`],...(e.p?[['key',e.tok?'Replace token':'Generate token',`mdTok(${e.id})`]]:[]),['person_off','Deactivate',`mdOff(${e.id})`,'red']];
+const nameOf=x=>esc(x.n||x.eid);
+function setSt(x,st){ x.st=st==='on'&&x.n&&!x.last?'inv':st; if(st==='off') x.tok=null; saveAll(); after(st==='off'?`${nameOf(x)} can no longer log in`:`${nameOf(x)} can log in again`); }
+/* keep what was typed on the form when only the login changes */
+const after=m=>{ closeModal(); render(); toast(m); };
+
+/* ---------- partner picker: type to search, because there are many partners ---------- */
+let ki=0;
+const found=()=>{ const q=(F.pq||'').trim().toLowerCase(); return PT.filter(p=>!q||(p.n+' '+p.pc).toLowerCase().includes(q)).sort((a,b)=>a.n.localeCompare(b.n)); };
+const picked=(lock)=>{ const p=pt(F.p); return `<div class="tko"><span class="ms">storefront</span><div><b>${esc(p.n)}</b><small>#${p.id} · ${p.pc}</small></div>${lock?'':'<button type="button" class="btn btn-sm btn-sec2" id="pChg" onclick="F.p=0;F.pq=\'\';render();$(\'#f-p\').focus()">Change</button>'}</div>`; };
+const pickBox=()=>`<div class="tks"><label class="search ${F.err.p?'bad':''}"><span class="ms">search</span><input id="f-p" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pL" aria-autocomplete="list" aria-labelledby="l-p" ${F.err.p?'aria-invalid="true" aria-describedby="e-p"':''} placeholder="Search partner or postcode" value="${esc(F.pq||'')}" onfocus="ki=0;pList()" oninput="F.pq=this.value;ki=0;pList()" onkeydown="pKey(event)" onblur="setTimeout(pShut,150)"></label><div class="tksl" id="pL" role="listbox" aria-label="Partners" onmousedown="event.preventDefault()"></div></div>`;
+function pList(){ const b=$('#pL'); if(!b) return; const L=found(); ki=Math.max(0,Math.min(ki,L.length-1)); b.innerHTML=L.length?L.map((p,i)=>`<button type="button" role="option" id="po${i}" tabindex="-1" aria-selected="${i===ki}" class="${i===ki?'on':''}" onclick="pSet(${p.id})"><b>${esc(p.n)}</b><small>#${p.id} · ${p.pc}</small></button>`).join(''):'<p>No partner matches</p>'; b.classList.add('show'); const i=$('#f-p'); i.setAttribute('aria-expanded','true'); L.length?i.setAttribute('aria-activedescendant','po'+ki):i.removeAttribute('aria-activedescendant'); const on=$('#pL .on'); on&&on.scrollIntoView({block:'nearest'}); }
+function pShut(){ const b=$('#pL'); if(b){ b.classList.remove('show'); $('#f-p').setAttribute('aria-expanded','false'); } }
+function pKey(e){ const L=found(), open=$('#pL').classList.contains('show'); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(open) ki+=e.key==='ArrowDown'?1:-1; pList(); } else if(e.key==='Enter'){ e.preventDefault(); if(open&&L[ki]) pSet(L[ki].id); } else if(e.key==='Escape'&&open){ e.stopPropagation(); pShut(); } }
+function pSet(id){ F.p=id; F.pq=''; delete F.err.p; render(); const n=$(isE()?'#f-eid':'#f-n'); (n&&!n.disabled?n:$('#pChg')).focus(); }
+
+/* ---------- forms ---------- */
+let F=null;
+const startU=(u,p)=>u?{x:u,p:u.p,n:u.n,un:u.un,email:u.email,err:{}}:{x:null,p:p?p.id:0,n:'',un:'',email:'',err:{}};
+const startE=(e,p)=>e?{x:e,p:e.p,eid:e.eid,err:{}}:{x:null,p:p?p.id:0,eid:'',pw:'',show:false,err:{}};
+const errT=k=>F.err[k]?`<div class="err-t show" id="e-${k}">${F.err[k]}</div>`:'';
+const inp=(k,l,type,ph,hint='',o={})=>`<div><label class="fl" for="f-${k}">${l} ${o.lock?'':'<span class="req">*</span>'}</label>${o.pre||''}<input class="inp ${F.err[k]?'bad':''}" ${F.err[k]?`aria-invalid="true" aria-describedby="e-${k}"`:''} id="f-${k}" type="${type}" autocomplete="${type==='password'?'new-password':'off'}" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="${ph}" value="${esc(F[k])}" ${o.lock||RO()?'disabled':''} oninput="F['${k}']=this.value;unerr('${k}');${o.on||''}">${o.post||''}${errT(k)}${hint&&!F.err[k]?`<div class="hint" id="h-${k}">${hint}</div>`:''}</div>`;
+const pField=lock=>`<div><span class="fl" id="l-p">Partner ${lock?'':'<span class="req">*</span>'}</span>${F.p?picked(lock||RO()):pickBox()}${errT('p')}${lock?'<div class="hint">This login only opens this partner. To give access to another partner, add a new login.</div>':''}</div>`;
+function unerr(k){ if(!F.err[k]) return; delete F.err[k]; const e=$('#e-'+k), i=$('#f-'+k); e&&e.remove(); i&&(i.classList.remove('bad'),i.removeAttribute('aria-invalid'),i.removeAttribute('aria-describedby')); }
+/* the other logins this partner already has, so nobody adds the same one twice */
+function sideP(){ const p=pt(F.p); if(!p) return `<aside class="card can"><h2>Logins at this partner</h2><p>Choose a partner to see who can already log in.</p></aside>`;
+  const u=U.filter(x=>x.p===p.id&&x!==F.x), e=E.filter(x=>x.p===p.id&&x!==F.x), row=(x,h,n,s)=>`<a href="${h}"><span class="g"><b>${n}</b>${s?`<small>${s}</small>`:''}</span>${tag(x)}</a>`, more=(L,k)=>L.length>4?`<button type="button" class="lk lkb" onclick="showAll('${k}',${p.id})">See all ${L.length}</button>`:'';
+  return `<aside class="card can"><h2>${F.x?'Other logins':'Logins'} at ${esc(p.n)}</h2>${AC.lvl('u.partner')?`<h3>Users (${u.length})</h3>${u.length?`<div class="lgs">${u.slice(0,4).map(x=>row(x,'#edit/'+x.id,esc(x.n),esc(x.un))).join('')}</div>${more(u,'list')}`:'<p>None yet</p>'}`:''}${AC.lvl('u.emp')?`<h3>Employees (${e.length})</h3>${e.length?`<div class="lgs">${e.slice(0,4).map(x=>row(x,'#emp/'+x.id,esc(x.eid),'')).join('')}</div>${more(e,'employees')}`:'<p>None yet</p>'}`:''}</aside>`; }
+function showAll(v,p){ Object.assign(v==='list'?V.u:V.e,list(),{p:String(p)}); location.hash='#'+v; }
+const kv=(k,v)=>`<div class="kvr"><span>${k}</span><div>${v}</div></div>`;
+const loginBox=(x,rows,acts)=>`<section class="sec"><div class="sec-h"><span class="ms">key</span>Login</div><div class="sec-b acc">${kv('Status',tag(x))}${kv('Last login',last(x))}${rows}${RO()?'':`<hr>${acts.map(([ic,l,fn,c])=>`<button class="btn ${c?'btn-danger-o':'btn-sec2'}" onclick="${fn}"><span class="ms">${ic}</span>${l}</button>`).join('')}`}</div></section>`;
+const page=(fields,back,btn,side)=>{ const still=RO()||(isE()&&F.x&&F.x.p); // nothing on the form can be changed
+  $('#content').innerHTML=`<div class="rg"><form class="card rcard" novalidate onsubmit="event.preventDefault();save()"><div class="tkf">${fields}</div><div class="rfoot"><a class="btn btn-sec2" href="${back}">${still?'Back to list':'Cancel'}</a>${still?'':`<button class="btn btn-primary" type="submit">${btn}</button>`}</div></form><div class="rcol">${side}</div></div>`; };
+
+const mailHint=()=>{ const em=F.email.trim().toLowerCase(), n=em?U.filter(u=>u.email===em&&u!==F.x).length:0; return n?`${plural(n,'other login')} also ${n===1?'uses':'use'} this email. Anyone who reads that inbox can reset this password.`:F.x?'Password reset links go to this email.':'We send the invite to this email.'; };
+function formU(){ const u=F.x; page(`${pField(!!u)}
+    ${inp('n','Full name','text','e.g. Sara Khan')}
+    <div class="grid2">${inp('un','Username','text','e.g. sara.khan',u?'The username cannot be changed.':'They log in with this. Letters, numbers, dots, dashes and underscores.',{lock:!!u})}${inp('email','Email','email','name@restaurant.co.uk',mailHint(),{on:"const h=$('#h-email');h&&(h.textContent=mailHint())"})}</div>
+    ${u?'':`<div class="hint" style="margin:0"><b class="ink">Next:</b> we email them a link to set their own password. ${SUG}</div>`}`,'#list',u?'Save changes':'<span class="ms">send</span>Send invite',
+  (u?loginBox(u,kv('Cust. ID',u.id)+kv(u.st==='inv'?'Invited on':'Added on',day(u.added)),actsU(u)):'')+sideP()); }
+const pwField=()=>inp('pw','Password',F.show?'text':'password','At least 8 characters','You give this to the employee. It cannot be seen again after you save.',{pre:'<div class="pwr">',post:`<button type="button" class="btn btn-icon" aria-label="${F.show?'Hide':'Show'} password" onclick="F.show=!F.show;pwDraw()"><span class="ms">${F.show?'visibility_off':'visibility'}</span></button><button type="button" class="btn btn-sec2" onclick="F.pw=mkPw();F.show=true;delete F.err.pw;pwDraw()"><span class="ms">casino</span>Generate</button></div>`});
+function pwDraw(){ $('#pwBox').innerHTML=pwField(); $('#f-pw').focus(); }
+function formE(){ const e=F.x; page(`${pField(!!(e&&e.p))}${e&&!e.p?`<div class="note"><span class="ms">link_off</span><div><b>This employee's partner no longer exists.</b> Choose the partner they work for now, or deactivate the login.</div></div>`:''}
+    ${inp('eid','Employee ID','text','e.g. milanos07',e?'The employee ID cannot be changed.':'They log in with this. Letters and numbers only.',{lock:!!e})}
+    ${e?'':`<div id="pwBox">${pwField()}</div>`}`,'#employees',e?'Save changes':'<span class="ms">person_add</span>Add employee',
+  (e?loginBox(e,kv('Token',e.tok?`Created ${day(e.tok.t)}<div class="sub2">by ${esc(e.tok.by)}</div>`:'None')+kv('Added on',day(e.added)),actsE(e)):'')+sideP()); }
+function save(){ return isE()?saveE():saveU(); }
+const fail=L=>{ const k=L.find(k=>F.err[k]); if(!k) return false; render(); const x=$('#f-'+k); x&&x.focus(); if(k==='p') pShut(); return true; };
+function saveU(){ const f=F, u=f.x, n=f.n.trim().replace(/\s+/g,' '), un=f.un.trim(), em=f.email.trim().toLowerCase(), e=f.err={};
+  if(!f.p) e.p='Choose the partner this login is for.'; if(!n) e.n='Enter their full name.';
+  if(!u){ const d=U.find(x=>x.un.toLowerCase()===un.toLowerCase()); if(!un) e.un='Enter a username.'; else if(!/^[\w.-]{4,40}$/.test(un)) e.un='Use at least 4 letters, numbers, dots, dashes or underscores.'; else if(d) e.un=`${esc(d.n)} at ${pn(d.p)} already uses this username.`; }
+  if(!em) e.email='Enter their email.'; else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) e.email='Enter a full email, like name@restaurant.co.uk.';
+  if(fail(['p','n','un','email'])) return; let x=u; if(x) Object.assign(x,{n,email:em}); else { x={id:Math.max(...U.map(x=>x.id))+1,p:f.p,n,un,email:em,st:'inv',last:0,added:Date.now()}; U.push(x); }
+  saveAll(); V.u=Object.assign(list(),{hl:x.id}); location.hash='#list'; toast(u?`Changes to ${esc(n)} saved`:`Invite sent to ${esc(em)}`); }
+const badPw=v=>!v?'Enter a password, or generate one.':v.length<8?'Use at least 8 characters.':/\s/.test(v)?'Do not use spaces.':'';
+function saveE(){ const f=F, x0=f.x, id=f.eid.trim(), e=f.err={}; if(!f.p) e.p='Choose the partner they work for.';
+  if(!x0){ const d=E.find(x=>x.eid.toLowerCase()===id.toLowerCase()); if(!id) e.eid='Enter an employee ID.'; else if(!/^[a-z0-9]{4,30}$/i.test(id)) e.eid='Use at least 4 letters or numbers, with no spaces.'; else if(d) e.eid=`${d.p?pn(d.p):'Another employee'} already uses this ID.`; const b=badPw(f.pw); if(b) e.pw=b; }
+  if(fail(['p','eid','pw'])) return; let x=x0; if(x) x.p=f.p; else { x={id:Math.max(...E.map(x=>x.id))+1,p:f.p,eid:id,st:'on',last:0,added:Date.now(),tok:null}; E.push(x); }
+  const pw=f.pw; saveAll(); V.e=Object.assign(list(),{hl:x.id}); location.hash='#employees'; if(x0) toast(`Changes to ${esc(id)} saved`); else setTimeout(()=>mdLogin(x,pw,'Employee added'),60); }
+
+/* ---------- popups ---------- */
+let back=null, MF=null;
+function modal(h){ if(!$('#modal').classList.contains('show')) back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); const b=$('#mdl [data-f]')||$('#mdl button'); b&&b.focus(); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; MF=null; if(back&&back.isConnected) back.focus(); }
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); menuOff(1); } });
+const md=(t,b,f)=>modal(`<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f">${f}</div>`);
+const CAN='<button class="btn btn-sec2" onclick="closeModal()">Cancel</button>';
+const mdOff=id=>{ const e=isE(), x=e?eBy(id):uBy(id), left=x.p?(e?E:U).filter(y=>y.p===x.p&&y!==x&&y.st==='on').length:1;
+  md(`Deactivate ${nameOf(x)}?`,`<div>They are logged out and cannot log in to ${x.p?pn(x.p):'any partner'} again until you activate them.${e&&x.tok?' Their token stops working too.':''}</div>${left?'':`<div class="note"><span class="ms">warning</span><div><b>${pn(x.p)} will have no active ${e?'employees':'users'} left.</b></div></div>`}`,`${CAN}<button class="btn btn-danger" data-f onclick="setSt(${e?'eBy':'uBy'}(${id}),'off')">Deactivate</button>`); };
+const mdDrop=id=>{ const u=uBy(id); md(`Cancel the invite for ${esc(u.n)}?`,`<div>The link in their email stops working, and they are removed from the list.</div>`,`<button class="btn btn-sec2" onclick="closeModal()">Keep invite</button><button class="btn btn-danger" data-f onclick="drop(${id})">Cancel invite</button>`); };
+function drop(id){ const i=U.findIndex(u=>u.id===id), n=U[i].n; U.splice(i,1); saveAll(); closeModal(); if(V.view==='edit') location.hash='#list'; else render(); toast(`Invite for ${esc(n)} cancelled`); }
+const CH='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789', rnd=n=>[...crypto.getRandomValues(new Uint32Array(n))].map(x=>CH[x%CH.length]).join(''); // no letters that look alike
+const mkPw=()=>rnd(4)+'-'+rnd(4)+'-'+rnd(4);
+function mdPw(id,er=''){ const e=eBy(id), v=MF?MF.pw:mkPw(); md(`New password for ${esc(e.eid)}`,`<div>The old password stops working straight away.</div><div><label class="fl" for="nPw">New password</label><div class="pwr"><input class="inp ${er?'bad':''}" id="nPw" data-f autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="80" value="${esc(v)}" ${er?'aria-invalid="true" aria-describedby="nEr"':''} onkeydown="if(event.key==='Enter')setPw(${id})"><button class="btn btn-sec2" onclick="$('#nPw').value=mkPw();$('#nPw').focus()"><span class="ms">casino</span>Generate</button></div>${er?`<div class="err-t show" id="nEr" style="margin-top:6px">${er}</div>`:''}</div>`,`${CAN}<button class="btn btn-primary" onclick="setPw(${id})">Set password</button>`); }
+function setPw(id){ const v=$('#nPw').value, b=badPw(v); if(b){ MF={pw:v}; mdPw(id,b); return; } mdLogin(eBy(id),v,'Password changed'); }
+/* secrets are only ever in this popup: they are not kept anywhere, and closing it clears them */
+const secret=(l,v,f)=>`<div><span class="fl">${l}</span><div class="scr"><code>${esc(v)}</code><button class="btn btn-sm btn-sec2" ${f?'data-f':''} data-c="${esc(v)}" onclick="copy(this)"><span class="ms">content_copy</span>Copy</button></div></div>`;
+const once=t=>`<div class="note"><span class="ms">visibility_off</span><div><b>Copy ${t} now.</b> You cannot see it again after you close this.</div></div>`;
+function mdLogin(e,pw,t){ md(t,`<div>Give these to the employee at ${pn(e.p)||'the restaurant'}.</div>${secret('Employee ID',e.eid)}${secret('Password',pw,1)}${once('the password')}`,'<button class="btn btn-primary" onclick="closeModal()">Done</button>'); }
+function mdTok(id){ const e=eBy(id); if(e.tok) md(`Replace the token for ${esc(e.eid)}?`,`<div>The token from ${day(e.tok.t)} stops working straight away. Any device that uses it needs the new one.</div>`,`${CAN}<button class="btn btn-primary" data-f onclick="newTok(${id})">Replace token</button>`); else newTok(id); }
+function newTok(id){ const e=eBy(id); e.tok={t:Date.now(),by:AC.me.n}; saveAll(); closeModal(); render(); const v=[rnd(8),rnd(8),rnd(8)].join('-'); md(`Token for ${esc(e.eid)}`,`${secret('Token',v,1)}${once('the token')}`,'<button class="btn btn-primary" onclick="closeModal()">Done</button>'); }
+function copy(b){ const v=b.dataset.c, ok=()=>{ b.innerHTML='<span class="ms">check</span>Copied'; }, old=()=>{ const t=document.createElement('textarea'); t.value=v; b.after(t); t.select(); const r=document.execCommand('copy'); t.remove(); b.focus(); r?ok():toast('Could not copy. Select the text instead.'); }; navigator.clipboard?navigator.clipboard.writeText(v).then(ok,old):old(); }
+
+function toast(m){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${m}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }
+function resetPU(){ ['dgPUsers','dgPEmps'].forEach(k=>sessionStorage.removeItem(k)); location.reload(); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=e=>{ const b=e.currentTarget, o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#puSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
+route(); { const sd=$('.side'); sd.scrollTop=sd.scrollHeight; } // Partner Users is near the bottom of the menu
+</script>
+</body>
+</html>
