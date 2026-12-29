@@ -16,7 +16,7 @@ const X=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
    A page without an address is not designed yet. */
 const MENUS=[
   {n:'Dashboard',ic:'dashboard',g:'Core Management',p:[['dash','Dashboard','',1]]},
-  {n:'Partner',ic:'handshake',p:[['p.list','Partner List','partners.html'],['p.offers','Offers & Coupons','offers.html'],['p.charges','Delivery & Charges',''],['p.hours','Opening Hours',''],['p.cuisines','Cuisines',''],['p.faqs','FAQs','faqs.html']]},
+  {n:'Partner',ic:'handshake',p:[['p.list','Partner List','partners.html'],['p.offers','Offers & Coupons','offers.html'],['p.charges','Delivery & Charges',''],['p.hours','Opening Hours',''],['p.cuisines','Cuisines','cuisines.html'],['p.faqs','FAQs','faqs.html']]},
   {n:'Products (Items)',ic:'fastfood',p:[['i.items','Items','items.html'],['i.cats','Categories','categories.html']]},
   {n:'Add On',ic:'playlist_add',p:[['addon','Add On','']]},
   {n:'Orders',ic:'assignment_turned_in',p:[['o.live','Live Orders','index.html#live'],['o.all','All Orders','index.html#all'],['o.partners','Partner Wise Orders','index.html#partners'],['o.tables','Table Booking','index.html#tables']]},
@@ -81,7 +81,7 @@ function opens(r){ const out=[]; MENUS.forEach(m=>{ const L=m.p.map(([k,n])=>({n
 function brief(r,max=2){ if(isSuper(r)) return 'Every menu'; const L=opens(r), t=L.slice(0,max).map(x=>X(x.n)+(x.l===1&&!['Dashboard','Reports','Partner Portal','Driver Portal'].includes(x.n)?' (view only)':'')); return t.concat('Tickets').join(', ')+(L.length>max?` and ${L.length-max} more`:''); }
 
 /* ---------- where this page sits, and where to go instead ---------- */
-const FILES={'partners':'p.list','partner-view':'p.list','add-partner':'p.list','offers':'p.offers','offer-new':'p.offers','faqs':'p.faqs','items':'i.items','item-new':'i.items','categories':'i.cats','category-new':'i.cats','marketing':'m.report','email-templates':'m.emails','email-template':'m.emails','seo':'m.seo','reports':'reports'};
+const FILES={'partners':'p.list','partner-view':'p.list','add-partner':'p.list','offers':'p.offers','offer-new':'p.offers','faqs':'p.faqs','cuisines':'p.cuisines','partner-cuisines':'p.cuisines','items':'i.items','item-new':'i.items','categories':'i.cats','category-new':'i.cats','marketing':'m.report','email-templates':'m.emails','email-template':'m.emails','seo':'m.seo','reports':'reports'};
 const FORMS=['add-partner','offer-new','item-new','category-new','email-template']; // add and edit forms: nothing to look at without full access
 const file=()=>(location.pathname.split('/').pop()||'index.html').replace('.html','');
 const here=()=>{ const f=file(); if(f==='partner-users') return /^#emp/.test(location.hash)?'u.emp':'u.partner'; if(f!=='index') return FILES[f]||''; const v=(location.hash||'#all').slice(1).split('/')[0]; return PAGES['o.'+v]?'o.'+v:'o.all'; };

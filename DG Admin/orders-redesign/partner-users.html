@@ -45,6 +45,9 @@ input.inp.bad,select.inp.bad{border-color:var(--red)}
 .can h3{font-size:13px;font-weight:600;color:var(--ink-2);margin:16px 0 4px}.can h3+p{margin:0}.can .lkb{font-size:13px}
 .lgs a{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;color:var(--ink);text-decoration:none;border-top:1px solid var(--border-2)}.lgs a:first-child{border-top:0}.lgs .g{flex:1;min-width:0}.lgs b{font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis}.lgs small{color:var(--ink-3);font-size:12px}.lgs a:hover b{color:var(--orange)}
 .scr{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:6px;background:var(--head);padding:6px 6px 6px 12px}.scr code{flex:1;min-width:0;font:500 15px/20px ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.gtok{background:#fff;border:1px solid var(--orange);color:var(--orange);font-weight:500;white-space:nowrap}.gtok:hover:not(:disabled),.gtok.on{background:var(--orange);color:#fff}.gtok:disabled{border-color:var(--border);color:var(--muted);cursor:not-allowed}.acc .btn.on{border-color:var(--orange);color:var(--orange);background:var(--orange-page)}
+.tkg{align-items:center;text-align:center;padding-top:28px;gap:10px}.tkg h3{margin:4px 0 0;font-size:18px;font-weight:600;color:var(--ink)}.tkg p{margin:0;color:var(--ink-2)}.tkg p.hint{color:var(--ink-3)}.tkg .scr{width:100%;padding:12px;margin-top:6px}.okc{width:52px;height:52px;border-radius:50%;background:#e8f9e8;color:#009e18;display:flex;align-items:center;justify-content:center}.okc .ms{font-size:28px}
+.tkgf .btn{flex:1}
 .trybtn{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}.notes p{margin:0;padding:12px 16px;font-size:13px;color:var(--ink-2)}
 @media (max-width:1000px){.rg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:720px){.rcard{padding:16px}.segtabs{margin:12px 12px 0}.fsel{flex:1}.rfoot .btn-primary{flex:1}.tn{margin:0 12px 12px;flex-wrap:wrap}.tkf .grid2{grid-template-columns:1fr}}
@@ -206,14 +209,15 @@ function pgUsers(){ pgList({rows:U,tabs:TU,ph:'Name, username, email or ID',text
   row:u=>`<tr class="${u.st==='off'?'off':''} ${S().hl===u.id?'hl':''}" onclick="location.hash='#edit/${u.id}'"><td class="cop rl2">${u.id}</td><td><div class="un">${ava(u.n)}<div><button onclick="event.stopPropagation();location.hash='#edit/${u.id}'">${esc(u.n)}</button><div class="sub2">${esc(u.email)}</div></div></div></td>
     <td class="rl2">${esc(u.un)}</td><td class="rl2"><span class="ink">${pn(u.p)}</span></td><td class="rl2 cop">${last(u)}</td><td>${tag(u)}</td>${rowEnd('#edit/'+u.id,u.id,esc(u.n))}`}); }
 
+const tokBtn=e=>RO()?(e.tok?`<span class="rl2">Created ${day(e.tok.t)}</span>`:'<span class="sub2">None</span>'):`<button class="btn btn-sm gtok" data-tok="${e.id}" ${e.st==='off'?'disabled title="Activate this login first"':''} aria-label="Generate token for ${esc(e.eid)}" aria-haspopup="dialog" onclick="newTok(${e.id})">Generate Token</button>`;
 function pgEmps(){ const n=E.filter(e=>!e.p).length, s=S();
   pgList({rows:E,tabs:TE,ph:'Employee ID or partner',text:e=>[e.eid,pt(e.p)?.n].join(' '),sort:(a,b)=>(pt(a.p)?.n||'').localeCompare(pt(b.p)?.n||'')||a.eid.localeCompare(b.eid),
   top:n&&s.tab==='all'&&!s.q&&!s.p?`<div class="note tn"><span class="ms">link_off</span><div><b>${plural(n,'employee')} ${n===1?'has':'have'} no partner.</b> Their partner no longer exists. Choose a partner for each one, or deactivate the login.</div><button class="btn btn-sm btn-sec2" onclick="S().tab='nop';S().page=1;render()">Review</button></div>`:'',
-  head:'<th>Employee ID</th><th>Partner</th><th class="cop">Last login</th><th>Token</th><th>Status</th>',
+  head:'<th>Employee ID</th><th>Partner</th><th class="cop">Last login</th><th>Status</th><th>Token</th>',
   empty:{all:['badge','No partner employees yet','Add the first one with Add employee.'],on:['badge','No active employees','Employees you add show here.'],off:['person_off','No deactivated employees','Logins you deactivate show here. You can activate them again.'],nop:['link','Every employee has a partner','Nothing to fix here.']},
   row:e=>`<tr class="${e.st==='off'?'off':''} ${S().hl===e.id?'hl':''}" onclick="location.hash='#emp/${e.id}'"><td><div class="un">${ava('','badge')}<div><button onclick="event.stopPropagation();location.hash='#emp/${e.id}'">${esc(e.eid)}</button></div></div></td>
     <td class="rl2">${e.p?`<span class="ink">${pn(e.p)}</span>`:noP}</td><td class="rl2 cop">${last(e)}</td>
-    <td class="rl2" onclick="event.stopPropagation()">${e.tok?`Created ${day(e.tok.t)}`:RO()||e.st==='off'||!e.p?'<span class="sub2">None</span>':`<button class="lk lkb" onclick="mdTok(${e.id})" aria-label="Generate token for ${esc(e.eid)}">Generate token</button>`}</td><td>${tag(e)}</td>${rowEnd('#emp/'+e.id,e.id,esc(e.eid))}`}); }
+    <td>${tag(e)}</td><td onclick="event.stopPropagation()">${tokBtn(e)}</td>${rowEnd('#emp/'+e.id,e.id,esc(e.eid))}`}); }
 
 /* ---------- row menu: fixed, so the table cannot cut it off ---------- */
 let mBtn=null;
@@ -228,7 +232,7 @@ $('#fm').addEventListener('keydown',e=>{ if(e.key!=='ArrowDown'&&e.key!=='ArrowU
 const actsU=u=>u.st==='inv'?[['forward_to_inbox','Resend invite',`toast('Invite sent again to '+esc(uBy(${u.id}).email))`],['cancel','Cancel invite',`mdDrop(${u.id})`,'red']]
   :u.st==='off'?[['person_check','Activate again',`setSt(uBy(${u.id}),'on')`]]:[['lock_reset','Send password reset',`toast('Password reset link sent to '+esc(uBy(${u.id}).email))`],['person_off','Deactivate',`mdOff(${u.id})`,'red']];
 const actsE=e=>e.st==='off'?[['person_check','Activate again',`setSt(eBy(${e.id}),'on')`]]
-  :[['lock_reset','Set new password',`mdPw(${e.id})`],...(e.p?[['key',e.tok?'Replace token':'Generate token',`mdTok(${e.id})`]]:[]),['person_off','Deactivate',`mdOff(${e.id})`,'red']];
+  :[['lock_reset','Set new password',`mdPw(${e.id})`],['key','Generate Token',`newTok(${e.id})`],['person_off','Deactivate',`mdOff(${e.id})`,'red']];
 const nameOf=x=>esc(x.n||x.eid);
 function setSt(x,st){ x.st=st==='on'&&x.n&&!x.last?'inv':st; if(st==='off') x.tok=null; saveAll(); after(st==='off'?`${nameOf(x)} can no longer log in`:`${nameOf(x)} can log in again`); }
 /* keep what was typed on the form when only the login changes */
@@ -291,8 +295,8 @@ function saveE(){ const f=F, x0=f.x, id=f.eid.trim(), e=f.err={}; if(!f.p) e.p='
 /* ---------- popups ---------- */
 let back=null, MF=null;
 function modal(h){ if(!$('#modal').classList.contains('show')) back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); const b=$('#mdl [data-f]')||$('#mdl button'); b&&b.focus(); }
-function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; MF=null; if(back&&back.isConnected) back.focus(); }
-$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; MF=null; delete $('#modal').dataset.keep; $('#modal').removeAttribute('aria-labelledby'); $$('.gtok.on,.acc .btn.on').forEach(b=>b.classList.remove('on')); if(back&&back.isConnected) back.focus(); }
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal'&&!e.target.dataset.keep) closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); menuOff(1); } });
 const md=(t,b,f)=>modal(`<div class="mdl-h"><h3>${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f">${f}</div>`);
 const CAN='<button class="btn btn-sec2" onclick="closeModal()">Cancel</button>';
@@ -308,8 +312,10 @@ function setPw(id){ const v=$('#nPw').value, b=badPw(v); if(b){ MF={pw:v}; mdPw(
 const secret=(l,v,f)=>`<div><span class="fl">${l}</span><div class="scr"><code>${esc(v)}</code><button class="btn btn-sm btn-sec2" ${f?'data-f':''} data-c="${esc(v)}" onclick="copy(this)"><span class="ms">content_copy</span>Copy</button></div></div>`;
 const once=t=>`<div class="note"><span class="ms">visibility_off</span><div><b>Copy ${t} now.</b> You cannot see it again after you close this.</div></div>`;
 function mdLogin(e,pw,t){ md(t,`<div>Give these to the employee at ${pn(e.p)||'the restaurant'}.</div>${secret('Employee ID',e.eid)}${secret('Password',pw,1)}${once('the password')}`,'<button class="btn btn-primary" onclick="closeModal()">Done</button>'); }
-function mdTok(id){ const e=eBy(id); if(e.tok) md(`Replace the token for ${esc(e.eid)}?`,`<div>The token from ${day(e.tok.t)} stops working straight away. Any device that uses it needs the new one.</div>`,`${CAN}<button class="btn btn-primary" data-f onclick="newTok(${id})">Replace token</button>`); else newTok(id); }
-function newTok(id){ const e=eBy(id); e.tok={t:Date.now(),by:AC.me.n}; saveAll(); closeModal(); render(); const v=[rnd(8),rnd(8),rnd(8)].join('-'); md(`Token for ${esc(e.eid)}`,`${secret('Token',v,1)}${once('the token')}`,'<button class="btn btn-primary" onclick="closeModal()">Done</button>'); }
+/* the button that was clicked stays filled while its popup is open */
+function newTok(id){ const e=eBy(id), v=[rnd(8),rnd(8),rnd(8)].join('-'); e.tok={t:Date.now(),by:AC.me.n}; saveAll(); render(); const b=$(`[data-tok="${id}"]`)||[...$$('.acc .btn')].find(x=>/Generate Token/.test(x.textContent)); b&&(b.classList.add('on'),b.focus({preventScroll:true}));
+  modal(`<div class="mdl-b tkg"><span class="okc"><span class="ms">check</span></span><h3 id="tkT">Token has been generated</h3><p>For <b>${esc(e.eid)}</b>${e.p?' at '+pn(e.p):''}</p><div class="scr"><code>${esc(v)}</code></div><p class="hint">Copy it before you close. You cannot see it again.</p></div>
+    <div class="mdl-f tkgf"><button class="btn btn-sec2" onclick="closeModal()">Close</button><button class="btn btn-primary" data-f data-c="${esc(v)}" onclick="copy(this)"><span class="ms">content_copy</span>Copy</button></div>`); $('#modal').dataset.keep=1; $('#modal').setAttribute('aria-labelledby','tkT'); }
 function copy(b){ const v=b.dataset.c, ok=()=>{ b.innerHTML='<span class="ms">check</span>Copied'; }, old=()=>{ const t=document.createElement('textarea'); t.value=v; b.after(t); t.select(); const r=document.execCommand('copy'); t.remove(); b.focus(); r?ok():toast('Could not copy. Select the text instead.'); }; navigator.clipboard?navigator.clipboard.writeText(v).then(ok,old):old(); }
 
 function toast(m){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${m}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }

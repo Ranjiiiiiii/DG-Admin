@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisines · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tickets.css">
+<style>
+.segtabs{display:flex;border:1px solid var(--border);border-radius:6px;padding:3px;background:#fff;margin:20px 20px 0;overflow-x:auto;scrollbar-width:none}
+.segtabs::-webkit-scrollbar{display:none}
+.segtabs button{flex:1 0 auto;height:44px;border:0;background:none;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;font-weight:600;color:var(--ink-2);font-size:14px;position:relative;white-space:nowrap}
+.segtabs button+button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;background:var(--border)}
+.segtabs button .ms{font-size:18px;color:var(--ink-3)}
+.segtabs button .c{font-weight:400}
+.segtabs button:hover:not(.sel){color:var(--orange)}.segtabs button:hover:not(.sel) .ms{color:var(--orange)}
+.segtabs button.sel{background:var(--orange);color:#fff}
+.segtabs button.sel::before,.segtabs button.sel+button::before{display:none}
+.segtabs button.sel .ms{color:#fff}
+.ink{color:var(--ink)}.et{color:var(--ink-2);font-weight:500;font-size:15px}.fsel{width:210px!important;height:38px!important}
+/* list */
+.tblwrap{position:relative}table.t{min-width:620px}.un button{border:0;background:none;padding:0;font-weight:500;color:var(--ink);text-align:left}.un button:hover{color:var(--orange)}
+.ra{display:flex;gap:8px;justify-content:flex-end}.t td{height:60px}.t .cn{width:220px}.t td.rs{white-space:normal}
+.rcs{display:flex;flex-wrap:wrap;gap:6px}.rc{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:14px;background:var(--g100);color:var(--ink-2);font-size:13px;text-decoration:none;white-space:nowrap}.rc:hover{background:var(--orange-tint);color:#9a4d17}.rc.more{background:none;color:var(--orange);font-weight:500;padding:0 6px}
+.t tbody tr.hl td{animation:hl 3s ease-out}@keyframes hl{0%,50%{background:var(--orange-tint)}}
+.fm{position:fixed;z-index:70;min-width:230px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);padding:6px;display:none}.fm.show{display:block}
+.fm button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:0;background:none;border-radius:4px;text-align:left;color:var(--ink-2)}.fm button:hover,.fm button:focus-visible{background:var(--orange-page)}.fm button.red{color:var(--red)}.fm .ms{font-size:18px}.fm hr{border:0;border-top:1px solid var(--border);margin:6px 0}
+.tn{margin:0 20px 16px;align-items:center}.lk{color:var(--orange);font-weight:500;text-decoration:none}.lk:hover{text-decoration:underline}
+/* form */
+.rcard{padding:24px}.rfoot{position:sticky;bottom:0;z-index:5;display:flex;gap:12px;margin:24px -24px -24px;padding:16px 24px;background:#fff;border-top:1px solid var(--border);border-radius:0 0 8px 8px}.rfoot .grow{flex:1}
+.nm1{max-width:420px}input.inp.bad{border-color:var(--red)}.tkf .inp:disabled{background:var(--head);color:var(--ink-3)}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.rh .cnt{font-weight:400;color:var(--ink-3)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:0}
+.ct{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--ink-2);font-size:14px;line-height:18px}
+.ct input{appearance:none;width:18px;height:18px;margin:0;flex:none;border:1.5px solid #b5b5b5;border-radius:4px;background:#fff center/12px no-repeat;cursor:inherit}.ct input:checked{border-color:var(--orange);background-color:var(--orange);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5 4.8 9 10 3.2'/%3E%3C/svg%3E")}.ct:hover{border-color:var(--orange-3)}.ct:has(input:checked){border-color:var(--orange);background:var(--orange-page);color:var(--ink);font-weight:500}
+.ct:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}.ct input:focus-visible{outline:0}.ct:has(input:disabled){cursor:default}.ct:has(input:disabled):not(:has(:checked)){color:var(--muted)}.ct:has(input:disabled):hover{border-color:var(--border)}.ct:has(input:disabled:checked):hover{border-color:var(--orange)}
+.ct small{display:block;font-size:12px;font-weight:400;color:var(--ink-3)}
+@media (max-width:720px){.segtabs{margin:12px 12px 0}.segtabs button .ms{display:none}.fsel{flex:1}.rcard{padding:16px}.tn{margin:0 12px 12px}.nm1{max-width:none}.rh .search{width:100%}.cgrid{grid-template-columns:1fr}.rfoot{flex-wrap:wrap;margin:16px -16px -16px;padding:12px 16px;gap:8px}.rfoot .grow{display:none}.rfoot .btn{flex:1;justify-content:center}
+  .bodyhead .acts{flex-wrap:wrap}table.t{min-width:0}.t thead{display:none}.t tbody tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--border)}.t tbody tr:first-child{border-top:0}.t td{border:0;height:auto;padding:12px;min-width:0}.t .cn{width:auto;align-self:center}.t td.rs{grid-column:1/-1;grid-row:2;padding-top:0}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
+              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="cuisines.html" class="sel">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
+            </div>
+          </div>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="tickets.html#history"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="partner-users.html#list"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead"><div class="ttl"><span id="crumbs" style="display:contents"></span><h1 id="pageTitle">Cuisines</h1></div><div class="acts" id="headActs"></div></div>
+    <main class="content" id="content"></main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mdT"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="fm" id="fm" role="menu"></div>
+
+<script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`, enc=encodeURIComponent;
+const RO=AC.lvl('p.cuisines')<2, PER=10;
+const at=c=>PT.filter(p=>p.c.includes(c));                       // restaurants that serve a cuisine
+const same=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^\p{L}\p{N}]/gu,''); // "Tex-Mex" and "tex mex" count as one name
+
+/* ---------- where we are: #list (by cuisine), #restaurants (by restaurant), #new, #edit/<cuisine> ---------- */
+const S={tab:'c',q:'',sort:{c:'most',r:'az'},page:1,hl:''}; const home=()=>S.tab==='r'?'#restaurants':'#list'; let V='list', F=null, go=false;
+const formDirty=()=>!!F&&!RO&&(F.n.trim()!==(F.was||'')||[...F.s].sort().join()!==F.s0);
+const start=c=>{ const ids=c?at(c).map(p=>p.id):[]; return {was:c,n:c||'',s:new Set(ids),s0:[...ids].sort().join(),q:'',err:'',hash:location.hash}; };
+function route(){ let [v,id='']=(location.hash||'#list').slice(1).split('/'); try{ id=decodeURIComponent(id); }catch(e){ id=''; } menuOff();
+  if(F&&!go&&location.hash!==F.hash&&formDirty()){ const to=location.hash; history.replaceState(null,'',F.hash); leave(to); return; } // never lose typing silently
+  go=false; closeModal(); $('#app').classList.remove('nav-open');
+  if(v==='new'&&RO){ location.replace('#list'); return; }
+  V=v==='edit'&&CUIS.includes(id)?'edit':v==='new'?'new':'list'; if(V==='list'){ const t=v==='restaurants'?'r':'c'; if(t!==S.tab){ S.tab=t; S.page=1; } } F=V==='list'?null:start(V==='edit'?id:''); render(); window.scrollTo(0,0); if(V==='new') $('#f-n').focus({preventScroll:true}); }
+window.addEventListener('hashchange',route);
+window.addEventListener('beforeunload',e=>{ if(formDirty()){ e.preventDefault(); e.returnValue=''; } });
+const move=h=>{ go=true; if(location.hash===h) route(); else location.hash=h; };
+const leave=to=>md('Leave without saving?','<div>Your changes to this cuisine will be lost.</div>',`<button class="btn btn-sec2" data-f onclick="closeModal()">Keep editing</button><button class="btn btn-danger" onclick="move('${esc(to||'#list').replace(/'/g,'%27')}')">Leave</button>`);
+function render(){ const sep='<span class="ms sm crumb-sep">chevron_right</span>', ti={list:'Cuisines',new:'Add Cuisine',edit:RO?'View Cuisine':'Edit Cuisine'}[V];
+  $('#crumbs').innerHTML=`<a class="crumb" href="partners.html">Partner</a>${sep}${V==='list'?'':`<a class="crumb" href="${home()}">Cuisines</a>${sep}`}`; $('#pageTitle').textContent=ti; document.title=ti+' · DeliveryGuru Admin';
+  $('#headActs').innerHTML=V==='list'&&!RO?'<a class="btn btn-primary" href="#new"><span class="ms">add</span>Add Cuisine</a>':'';
+  V==='list'?pgList():pgForm(); AC.nav(); }
+
+/* ---------- the list, in two ways: each cuisine with its restaurants, or each restaurant with its cuisines ---------- */
+const TABS={c:{l:'By Cuisine',ic:'restaurant_menu',h:'#list',all:()=>CUIS,name:c=>c,of:c=>at(c).map(p=>p.n),more:()=>'',col:['Cuisine','Restaurants'],row:c=>row(c,edit(c),'',at(c).map(p=>chip('partner-cuisines.html#'+p.id,p.n)))},
+  r:{l:'By Restaurant',ic:'storefront',h:'#restaurants',all:()=>PT,name:p=>p.n,of:p=>p.c,more:p=>p.town,col:['Restaurant','Cuisines'],row:p=>row(p.n,'partner-cuisines.html#'+p.id,p.town,p.c.map(c=>chip(edit(c),c)))}};
+const edit=c=>'#edit/'+enc(c).replace(/'/g,'%27');
+const find=k=>{ const T=TABS[k], t=S.q.trim().toLowerCase(), d={most:-1,least:1,az:0}[S.sort[k]]; return T.all().filter(x=>!t||[T.name(x),T.more(x),...T.of(x)].join(' ').toLowerCase().includes(t)).sort((a,b)=>d*(T.of(a).length-T.of(b).length)||byName(T.name(a),T.name(b))); };
+function pgList(){ const T=TABS[S.tab], L=find(S.tab), t=S.q.trim(), other=T.col[1].toLowerCase(), pages=Math.max(1,Math.ceil(L.length/PER)); if(S.hl){ const i=L.indexOf(S.hl); if(i>=0) S.page=Math.floor(i/PER)+1; } S.page=Math.min(S.page,pages); const rows=L.slice((S.page-1)*PER,S.page*PER), none=PT.filter(p=>!p.c.length);
+  $('#content').innerHTML=`<section class="card"><div class="segtabs" role="tablist" aria-label="Show the list">${Object.entries(TABS).map(([k,x])=>`<button role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?'sel':''}" onclick="location.hash='${x.h}'"><span class="ms">${x.ic}</span>${x.l} <span class="c">(${find(k).length})</span></button>`).join('')}</div>
+    <div class="toolbar"><label class="search"><span class="ms">search</span><input id="q" placeholder="Cuisine or restaurant" aria-label="Search" autocomplete="off" value="${esc(S.q)}" oninput="S.q=this.value;S.page=1;keep()"></label>
+      <select class="inp fsel" aria-label="Sort by" onchange="S.sort[S.tab]=this.value;S.page=1;render()">${[['most',`Most ${other} first`],['least',`Fewest ${other} first`],['az','A to Z']].map(([k,l])=>`<option value="${k}" ${S.sort[S.tab]===k?'selected':''}>${l}</option>`).join('')}</select>${t?'<button class="clear-all" onclick="S.q=\'\';S.page=1;render()">Clear search</button>':''}</div>
+    ${none.length&&!t?`<div class="note tn"><span class="ms">info</span><div><b>${plural(none.length,'restaurant')} ${none.length===1?'has':'have'} no cuisines yet:</b> ${none.slice(0,3).map(p=>`<a class="lk" href="partner-cuisines.html#${p.id}">${esc(p.n)}</a>`).join(', ')}${none.length>3?` and ${none.length-3} more`:''}</div></div>`:''}
+    ${rows.length?`<div class="tblwrap"><table class="t"><thead><tr><th class="cn">${T.col[0]}</th><th>${T.col[1]}</th><th><span class="sr">Actions</span></th></tr></thead><tbody>${rows.map(T.row).join('')}</tbody></table></div>
+      <div class="pager"><div class="info">Page ${S.page} of ${pages} <span>(${L.length} Records)</span></div><span class="grow"></span><div class="pages"><button class="pg nav" ${S.page<2?'disabled':''} onclick="S.page--;render()" aria-label="Previous"><span class="ms">arrow_left</span></button>${pager(S.page,pages)}<button class="pg nav" ${S.page>=pages?'disabled':''} onclick="S.page++;render()" aria-label="Next"><span class="ms">arrow_right</span></button></div></div>`
+    :`<div class="empty"><div class="circ"><span class="ms">manage_search</span></div><p class="et">Nothing matches</p><p>Check the spelling or clear the search.</p></div>`}</section>`; S.hl=''; }
+const chip=(h,n)=>({h,n});
+function row(n,h,sub,L){ const cu=S.tab==='c', few=L.length>4?L.slice(0,3):L; return `<tr class="${cu&&S.hl===n?'hl':''}" onclick="location.href='${h}'"><td class="cn"><div class="un"><button onclick="event.stopPropagation();location.href='${h}'">${esc(n)}</button>${sub?`<div class="sub2">${esc(sub)}</div>`:''}</div></td>
+    <td class="rs">${L.length?`<div class="rcs">${few.map(x=>`<a class="rc" href="${x.h}" onclick="event.stopPropagation()">${esc(x.n)}</a>`).join('')}${L.length>few.length?`<a class="rc more" href="${h}" title="${L.slice(few.length).map(x=>esc(x.n)).join(', ')}" onclick="event.stopPropagation()">+${L.length-few.length} more</a>`:''}</div>`:'<span class="sub2">None yet</span>'}</td>
+    <td onclick="event.stopPropagation()"><div class="ra"><a class="btn btn-sm btn-sec" href="${h}" aria-label="${RO?'View':'Edit'} ${esc(n)}">${RO?'View':'Edit'}</a>${RO||!cu?'':`<button class="btn btn-sm btn-icon" aria-label="More actions for ${esc(n)}" aria-haspopup="menu" onclick="menuOn(this,${CUIS.indexOf(n)})"><span class="ms">more_vert</span></button>`}</div></td></tr>`; }
+function pager(p,n){ const L=[...new Set([1,p-1,p,p+1,n])].filter(i=>i>0&&i<=n); return (n<8?Array.from({length:n},(_,i)=>i+1):L).map((i,k,a)=>(k&&i-a[k-1]>1?'<span class="sub2">…</span>':'')+`<button class="pg ${i===p?'sel':''}" ${i===p?'aria-current="page"':''} onclick="S.page=${i};render()">${i}</button>`).join(''); }
+function keep(){ const p=$('#q').selectionStart; render(); const q=$('#q'); q.focus(); q.setSelectionRange(p,p); }
+
+/* ---------- Add and Edit Cuisine ---------- */
+function pgForm(){ $('#content').innerHTML=`<form class="card rcard" novalidate onsubmit="event.preventDefault();save()"><div class="tkf">
+    <div class="nm1"><label class="fl" for="f-n">Cuisine name <span class="req">*</span></label><input class="inp" id="f-n" maxlength="40" autocomplete="off" placeholder="e.g. Lebanese" value="${esc(F.n)}" ${RO?'disabled':''} oninput="F.n=this.value;err('')"><div class="err-t" id="e-n" role="alert"></div>${F.was&&F.s.size&&!RO?`<div class="hint">A new name shows on every restaurant that has this cuisine.</div>`:''}</div>
+    <div><div class="rh"><span class="fl" id="l-r" style="margin:0">Restaurants that serve it <span class="cnt" id="rN" role="status"></span></span><label class="search"><span class="ms">search</span><input id="rq" placeholder="Search restaurant or town" aria-label="Search restaurants" autocomplete="off" oninput="F.q=this.value;filt()" onkeydown="if(event.key==='Enter')event.preventDefault()"></label></div>
+      <div class="cgrid" role="group" aria-labelledby="l-r">${[...PT.filter(p=>F.s.has(p.id)),...PT.filter(p=>!F.s.has(p.id))].map(p=>`<label class="ct" data-id="${p.id}"><input type="checkbox" ${F.s.has(p.id)?'checked':''} ${RO?'disabled':''} onchange="tick(${p.id},this.checked)"><span>${esc(p.n)}<small>${esc(p.town)}</small></span></label>`).join('')}</div><div class="sub2 hide" id="rNo" style="padding:16px 0">No restaurant matches</div>${F.was?'':'<div class="hint">You can leave this empty and choose restaurants later.</div>'}</div>
+  </div><div class="rfoot">${F.was&&!RO?`<button type="button" class="btn btn-danger-o" onclick="mdDel(${CUIS.indexOf(F.was)})"><span class="ms">delete</span>Delete</button>`:''}<span class="grow"></span><a class="btn btn-sec2" href="${home()}">${RO?'Back to list':'Cancel'}</a>${RO?'':`<button class="btn btn-primary" type="submit">${F.was?'Save changes':'<span class="ms">add</span>Add Cuisine'}</button>`}</div></form>`; tick(); }
+function tick(id,on){ if(id) on?F.s.add(id):F.s.delete(id); $('#rN').textContent=`(${F.s.size})`; }
+function filt(){ const t=F.q.trim().toLowerCase(); let n=0; $$('.ct').forEach(l=>{ const p=pt(l.dataset.id), hit=(p.n+' '+p.town).toLowerCase().includes(t); n+=hit; l.classList.toggle('hide',!hit); }); $('#rNo').classList.toggle('hide',!!n); }
+function err(m){ const i=$('#f-n'), e=$('#e-n'); e.textContent=m; e.classList.toggle('show',!!m); i.classList.toggle('bad',!!m); if(m){ i.setAttribute('aria-invalid','true'); i.setAttribute('aria-describedby','e-n'); i.focus(); } else { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); } }
+function save(sure){ if(RO) return; const n=F.n.trim().replace(/\s+/g,' '), was=F.was, twin=CUIS.find(c=>c!==was&&same(c)===same(n));
+  if(!same(n)){ err('Enter the cuisine name.'); return; } if(twin){ err(`"${twin}" is already in the list.`); return; }
+  const bare=was?PT.filter(p=>!F.s.has(p.id)&&p.c.length===1&&p.c[0]===was):[]; // this was their only cuisine
+  if(bare.length&&!sure){ md(bare.length===1?`${esc(bare[0].n)} will have no cuisines`:`${bare.length} restaurants will have no cuisines`,`<div>${esc(was)} is the only cuisine ${bare.length===1?'it has':`of ${bare.map(p=>esc(p.n)).join(', ')}`}. You can choose another one afterwards.</div>`,`<button class="btn btn-sec2" data-f onclick="closeModal()">Go back</button><button class="btn btn-primary" onclick="save(1)">Save anyway</button>`); return; }
+  if(was) CUIS[CUIS.indexOf(was)]=n; else CUIS.push(n);
+  PT.forEach(p=>{ p.c=p.c.filter(c=>c!==was&&c!==n); if(F.s.has(p.id)) p.c.push(n); }); saveCuisines(); done(n,was?`${esc(n)} saved`:`${esc(n)} added`); }
+function done(hl,m){ const h=F.was?home():'#list'; if(hl&&h==='#list') Object.assign(S,{q:'',hl}); move(h); toast(m); } // back to the tab they came from
+
+/* ---------- delete: only when no restaurant uses it ---------- */
+function mdDel(i){ const c=CUIS[i], R=at(c), h='#edit/'+enc(c).replace(/'/g,'%27');
+  if(R.length) md(`${esc(c)} is still in use`,`<div>${R.length===1?'This restaurant has':'These restaurants have'} it: <b class="ink">${R.map(p=>esc(p.n)).join(', ')}</b>.</div><div>Remove it from ${R.length===1?'that restaurant':'them'} first, then you can delete it.</div>`,V==='edit'?'<button class="btn btn-primary" data-f onclick="closeModal()">OK</button>':`${CAN}<button class="btn btn-primary" data-f onclick="move('${h}')">Edit restaurants</button>`);
+  else md(`Delete ${esc(c)}?`,'<div>No restaurant uses it. It is removed from the list and cannot be chosen any more.</div>',`${CAN}<button class="btn btn-danger" data-f onclick="del(${i})">Delete</button>`); }
+function del(i){ const c=CUIS[i]; CUIS.splice(i,1); saveCuisines(); closeModal(); if(V==='edit') done('',`${esc(c)} deleted`); else { render(); toast(`${esc(c)} deleted`); } }
+
+/* ---------- row menu, popup, message ---------- */
+let mBtn=null, back=null;
+const it=(ic,l,fn,c='')=>`<button role="menuitem" class="${c}" onclick="menuOff();${fn}"><span class="ms">${ic}</span>${l}</button>`;
+function menuOn(b,i){ if(mBtn===b){ menuOff(); return; } const m=$('#fm'); mBtn=b; m.innerHTML=it('edit','Edit cuisine',`location.hash='#edit/${enc(CUIS[i]).replace(/'/g,'%27')}'`)+it('delete','Delete',`mdDel(${i})`,'red'); m.classList.add('show');
+  const r=b.getBoundingClientRect(), ht=m.offsetHeight; m.style.left=Math.max(8,r.right-m.offsetWidth)+'px'; m.style.top=(r.bottom+6+ht>innerHeight?Math.max(8,r.top-ht-6):r.bottom+6)+'px'; m.querySelector('button').focus({preventScroll:true}); }
+function menuOff(f){ $('#fm').classList.remove('show'); if(mBtn) mBtn.focus({preventScroll:true}); mBtn=null; }
+document.addEventListener('click',e=>{ if(mBtn&&!e.target.closest('#fm')&&!mBtn.contains(e.target)) menuOff(); });
+document.addEventListener('scroll',()=>{ if(mBtn) menuOff(); },true);
+$('#fm').addEventListener('keydown',e=>{ if(e.key!=='ArrowDown'&&e.key!=='ArrowUp') return; e.preventDefault(); const L=$$('#fm button'), i=L.indexOf(document.activeElement); L[(i+1)%L.length].focus(); });
+function modal(h){ if(!$('#modal').classList.contains('show')) back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); $('#mdl [data-f]').focus(); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); $('#mdl').innerHTML=''; if(back&&back.isConnected) back.focus(); }
+const md=(t,b,f)=>modal(`<div class="mdl-h"><h3 id="mdT">${t}</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b">${b}</div><div class="mdl-f">${f}</div>`);
+const CAN='<button class="btn btn-sec2" onclick="closeModal()">Cancel</button>';
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); menuOff(); } });
+function toast(m){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${m}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'), o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#navSub').classList.toggle('hide',!o); };
+route();
+</script>
+</body>
+</html>

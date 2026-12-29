@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuisines · DeliveryGuru Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* restaurant picker */
+.pickbar{display:flex;align-items:flex-end;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.pickbar .f{display:flex;flex-direction:column;gap:6px;width:340px;max-width:100%}
+.cbx{position:relative}
+.cbx-b{height:40px;width:100%;display:flex;align-items:center;gap:8px;padding:0 10px 0 11px;border:1px solid var(--border);border-radius:5px;background:#fff;text-align:left;font-size:14px;color:var(--ink)}
+.cbx-b:focus-visible,.cbx-b[aria-expanded="true"]{border-color:var(--orange);outline:0}
+.cbx-b .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cbx-b .ms{color:var(--ink-3)}
+.cbx-p{position:absolute;top:100%;left:0;right:0;margin-top:4px;background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow-md);z-index:30;display:none;padding:6px}
+.cbx-p.show{display:block}.cbx-p .search{width:100%;margin-bottom:6px}
+.cbx-l{max-height:300px;overflow:auto;display:flex;flex-direction:column}
+.cbx-o{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;cursor:pointer;font-size:14px;color:var(--ink-2)}
+.cbx-o .grow{flex:1;min-width:0}.cbx-o small{display:block;font-size:12px;color:var(--ink-3)}
+.cbx-o .n{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cbx-o.act{background:var(--g100)}.cbx-o.sel{color:var(--orange);font-weight:500}.cbx-o.sel .n{color:var(--orange)}
+.cbx-o .ms{font-size:18px;color:var(--orange);visibility:hidden}.cbx-o.sel .ms{visibility:visible}
+.cbx-none{padding:14px 10px;font-size:13px;color:var(--ink-3)}
+/* save state */
+.savest{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3);margin-right:4px}
+.savest.d{color:#8a6d0b}.savest .dotw{width:8px;height:8px;border-radius:50%;background:#f7b731}
+.cbx-b .ph{color:var(--g600)}.cbx-o .n.w{color:#8a6d0b}.et{color:var(--ink-2);font-weight:500;font-size:15px}
+/* selected cuisines */
+.cs{padding:20px 20px 16px;border-top:1px solid var(--border-2)}.cs h2{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--ink)}.cs h2 .c{font-weight:400;color:var(--ink-3)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:34px}
+.chip2{display:inline-flex;align-items:center;gap:2px;height:34px;padding:0 4px 0 12px;border-radius:17px;background:var(--orange-tint);color:#9a4d17;font-size:14px;font-weight:500}.chip2.new{box-shadow:inset 0 0 0 1px var(--orange)}
+.r-ro .chip2{padding-right:12px}.chip2 button{width:26px;height:26px;border:0;border-radius:50%;background:none;color:inherit;display:flex;align-items:center;justify-content:center;padding:0}.chip2 button:hover{background:rgba(154,77,23,.14)}.chip2 .ms{font-size:16px}
+.chips .clear-all{height:34px}.nochip{color:var(--ink-3);font-size:14px}.nochip.er{color:var(--red)}
+/* all cuisines */
+.ctop{display:flex;align-items:center;gap:12px;padding:16px 20px 12px;border-top:1px solid var(--border-2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:0 20px 20px}
+.ct{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 12px;border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--ink-2);font-size:14px;line-height:18px}
+.ct input{appearance:none;width:18px;height:18px;margin:0;flex:none;border:1.5px solid #b5b5b5;border-radius:4px;background:#fff center/12px no-repeat;cursor:inherit}.ct input:checked{border-color:var(--orange);background-color:var(--orange);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5 4.8 9 10 3.2'/%3E%3C/svg%3E")}.ct:hover{border-color:var(--orange-3)}.ct:has(input:checked){border-color:var(--orange);background:var(--orange-page);color:var(--ink);font-weight:500}
+.ct:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:1px}.ct input:focus-visible{outline:0}.ct:has(input:disabled){cursor:default}.ct:has(input:disabled):not(:has(:checked)){color:var(--muted)}.ct:has(input:disabled):hover{border-color:var(--border)}.ct:has(input:disabled:checked):hover{border-color:var(--orange)}
+.ct mark{background:#ffd9b8;color:inherit;border-radius:2px}
+/* Update is always in reach: it stays at the bottom of the screen while the list scrolls */
+.ubar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 20px;background:#fff;border-top:1px solid var(--border);border-radius:0 0 8px 8px;box-shadow:0 -6px 12px -10px rgba(0,0,0,.25)}.ubar .grow{flex:1;font-size:13px;color:var(--ink-3)}
+.notes{top:146px;right:24px;bottom:auto;left:auto;max-height:60vh}.toasts{bottom:92px}.notes p{margin:0;padding:12px 16px 0;font-size:13px;color:var(--ink-2)}
+@media (max-width:720px){.pickbar .f{width:100%}.ctop .search{flex:1;width:auto}.cgrid{grid-template-columns:1fr 1fr;padding:0 12px 16px}.ct{padding:6px 8px;gap:8px}.cs{padding:16px 12px}.ctop{padding:12px}.ubar{padding:10px 12px 12px;flex-wrap:wrap;gap:8px}.ubar .grow{flex:1 0 100%}.ubar .btn{flex:1;justify-content:center}.toasts{bottom:120px}.notes{right:12px;left:12px;width:auto}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/logo.png" alt="DeliveryGuru"></div>
+    <nav>
+      <div>
+        <p class="grp-label">Core Management</p>
+        <div class="items">
+          <a class="mi" href="#"><span class="ms">dashboard</span><span class="lbl">Dashboard</span></a>
+          <div>
+            <button class="mi open" id="navToggle" aria-expanded="true"><span class="ms">handshake</span><span class="lbl">Partner</span><span class="ms caret">arrow_drop_down</span></button>
+            <div class="sub" id="navSub">
+              <a href="partners.html">Partner List</a>
+              <a href="add-partner.html">Add Partner</a>
+              <a href="offers.html">Offers &amp; Coupons</a>
+              <a href="#" onclick="toast('Opens Delivery & Charges');return false">Delivery &amp; Charges</a>
+              <a href="#" onclick="toast('Opens Opening Hours');return false">Opening Hours</a>
+              <a href="cuisines.html" class="sel">Cuisines</a>
+              <a href="faqs.html">FAQs</a>
+            </div>
+          </div>
+          <a class="mi" href="items.html"><span class="ms">fastfood</span><span class="lbl">Products (Items)</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">playlist_add</span><span class="lbl">Add On</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="index.html#all"><span class="ms">assignment_turned_in</span><span class="lbl">Orders</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="tickets.html#history"><span class="ms">confirmation_number</span><span class="lbl">Tickets</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">local_grocery_store</span><span class="lbl">Grocery</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">System</p>
+        <div class="items">
+          <a class="mi" href="reports.html"><span class="ms">summarize</span><span class="lbl">Reports</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">receipt_long</span><span class="lbl">Payments &amp; Invoice</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="marketing.html"><span class="ms">campaign</span><span class="lbl">Marketing</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">reviews</span><span class="lbl">Reviews</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="grp-label">Users</p>
+        <div class="items">
+          <a class="mi" href="partner-users.html#list"><span class="ms">group</span><span class="lbl">Partner Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="admin-users.html"><span class="ms">admin_panel_settings</span><span class="lbl">Admin Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">groups</span><span class="lbl">Internal Users</span><span class="ms caret">arrow_drop_down</span></a>
+          <a class="mi" href="#"><span class="ms">person_add</span><span class="lbl">Partner Requests</span><span class="ms caret">arrow_drop_down</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="foot"><hr><div class="items">
+      <a class="mi" href="#"><span class="ms">storefront</span><span class="lbl">Partner Portal</span><span class="ms sm">open_in_new</span></a>
+      <a class="mi" href="#"><span class="ms">two_wheeler</span><span class="lbl">Driver Portal</span><span class="ms sm">open_in_new</span></a>
+    </div></div>
+  </aside>
+
+  <div class="main">
+    <header class="topnav">
+      <button class="btn btn-icon ham" id="ham" aria-label="Toggle menu"><span class="ms">menu</span></button>
+      <div class="grow"></div>
+      <button class="btn btn-icon bell" aria-label="Notifications"><span class="ms">notifications</span><i class="dot"></i></button>
+      <div class="who"><div class="tx"><div class="nm">Steve Harrington</div><div class="rl">Managing Director</div></div><div class="ava">SH</div></div>
+    </header>
+    <div class="bodyhead">
+      <div class="ttl"><a class="crumb" href="partners.html">Partner</a><span class="ms sm crumb-sep">chevron_right</span><a class="crumb" href="cuisines.html#restaurants">Cuisines</a><span class="ms sm crumb-sep">chevron_right</span><h1>By restaurant</h1></div>
+      <div class="acts"><span class="savest" id="saveSt" role="status"></span><button class="btn btn-sec2" id="notesFab"><span class="ms" style="color:var(--orange)">lightbulb</span>What changed</button></div>
+    </div>
+    <main class="content">
+      <section class="card">
+        <div class="pickbar">
+          <div class="f"><label class="lbl12" id="pLbl" for="pBtn" style="margin:0">Restaurant <span style="color:var(--red)">*</span></label>
+            <div class="cbx">
+              <button class="cbx-b" id="pBtn" type="button" aria-haspopup="listbox" aria-expanded="false" onclick="togPick(event)"><span class="ms">storefront</span><span class="grow" id="pVal"></span><span class="ms">expand_more</span></button>
+              <div class="cbx-p" id="pPop" onclick="event.stopPropagation()">
+                <label class="search"><span class="ms">search</span><input id="pQ" placeholder="Search restaurant or town" autocomplete="off" role="combobox" aria-controls="pList" aria-expanded="true" aria-autocomplete="list" oninput="P.q=this.value;P.act=0;renderPick()" onkeydown="pickKey(event)"></label>
+                <div class="cbx-l" id="pList" role="listbox" aria-labelledby="pLbl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="body"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mdl" id="mdl"></div></div>
+<div class="toasts" id="toasts"></div>
+
+<div class="notes" id="notes">
+  <h4><span>What changed vs the old Cuisines page</span><button class="xbtn" id="notesX" aria-label="Close"><span class="ms sm">close</span></button></h4>
+  <ol>
+    <li><b>One page</b> instead of Add New Cuisines and Edit Cuisines. Choosing a restaurant shows what it already has.</li>
+    <li><b>Update stays at the bottom of the screen,</b> so nobody scrolls past the whole list to save.</li>
+    <li><b>Saved cuisines are ticked.</b> The old Edit page listed them in a text box but left the boxes empty.</li>
+    <li><b>Repeats removed.</b> 14 cuisines, such as Indian and Italian, were in the old list twice.</li>
+    <li><b>Search,</b> and a reminder before you leave a restaurant with changes that are not saved.</li>
+  </ol>
+</div>
+
+<script src="roles.js"></script>
+<script src="cuisines-data.js"></script>
+<script>
+const $=(s,el=document)=>el.querySelector(s), $$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+const RO=AC.lvl('p.cuisines')<2;
+
+let cur=null, sel=new Set(), q='', bad=false;   // cur = chosen restaurant, sel = what is ticked now (saved only by Update)
+const saved=()=>cur?cur.c:[];
+const diff=()=>({add:[...sel].filter(c=>!saved().includes(c)),del:saved().filter(c=>!sel.has(c))});
+const dirty=()=>{ const d=diff(); return d.add.length+d.del.length>0; };
+
+function load(p){ cur=p; sel=new Set(p?p.c:[]); q=''; bad=false; history.replaceState(null,'',p?'#'+p.id:location.pathname+location.search); render(); }
+function render(){ $('#pVal').innerHTML=cur?esc(cur.n):'<span class="ph">Select a restaurant</span>'; document.title=(cur?cur.n+' · ':'')+'Cuisines · DeliveryGuru Admin';
+  if(!cur){ const none=PT.filter(p=>!p.c.length).length; $('#body').innerHTML=`<div class="empty"><div class="circ"><span class="ms">restaurant_menu</span></div><p class="et">Choose a restaurant first</p><p>Then tick the cuisines it serves.${none?` ${plural(none,'restaurant')} ${none===1?'has':'have'} no cuisines yet.`:''}</p></div>`; state(); return; }
+  $('#body').innerHTML=`<div class="cs"><h2 id="selH"></h2><div class="chips" id="chips"></div></div>
+    <div class="ctop"><label class="search"><span class="ms">search</span><input id="q" placeholder="Search cuisines" aria-label="Search cuisines" autocomplete="off" oninput="q=this.value;filt()" onkeydown="if(event.key==='Enter')one()"></label><span class="sub2" id="cnt" role="status"></span></div>
+    <div class="cgrid" id="grid" role="group" aria-label="Cuisines">${CUIS.map((c,i)=>`<label class="ct" data-i="${i}"><input type="checkbox" ${sel.has(c)?'checked':''} ${RO?'disabled':''} onchange="tick(${i},this.checked)"><span>${esc(c)}</span></label>`).join('')}</div>
+    <div class="empty hide" id="noC"><p class="et">No cuisine matches</p><p>Check the spelling, or clear the search.</p><button class="btn btn-sec2" onclick="q=$('#q').value='';filt();$('#q').focus()">Clear search</button></div>
+    ${RO?'':`<div class="ubar"><span class="grow" id="uTx" role="status"></span><button class="btn btn-sec2" id="uNo" onclick="undo()">Discard</button><button class="btn btn-primary" id="uGo" onclick="update()"><span class="ms">check</span>Update cuisines</button></div>`}`; filt(); state(); }
+
+/* chips, counts and the bar follow the ticks; the grid itself is not redrawn, so focus stays where it was */
+function state(){ const d=diff(), on=dirty(), st=$('#saveSt'); st.className='savest'+(on?' d':''); st.innerHTML=!cur||RO?'':on?'<i class="dotw"></i>Unsaved changes':'<span class="ms sm">cloud_done</span>All changes saved'; if(!cur) return;
+  const L=CUIS.filter(c=>sel.has(c)); $('#selH').innerHTML=`Selected cuisines <span class="c">(${L.length})</span>`;
+  $('#chips').innerHTML=L.map(c=>`<span class="chip2 ${d.add.includes(c)?'new':''}">${esc(c)}${RO?'':`<button aria-label="Remove ${esc(c)}" onclick="drop(${CUIS.indexOf(c)})"><span class="ms">close</span></button>`}</span>`).join('')+(L.length>1&&!RO?'<button class="clear-all" onclick="clearAll()">Clear all</button>':'')||`<span class="nochip ${bad?'er':''}" ${bad?'role="alert"':''}>${bad?'Tick at least one cuisine before you update.':RO?'No cuisines chosen yet.':'None yet. Tick the cuisines below.'}</span>`;
+  if(RO) return; $('#uTx').textContent=on?[d.add.length&&d.add.length+' added',d.del.length&&d.del.length+' removed'].filter(Boolean).join(', '):'No changes to save'; $('#uGo').disabled=!on; $('#uNo').classList.toggle('hide',!on); }
+function tick(i,on){ on?sel.add(CUIS[i]):sel.delete(CUIS[i]); bad=false; state(); }
+const box=i=>$(`.ct[data-i="${i}"] input`);
+function drop(i){ const L=$$('#chips .chip2 button'), k=L.indexOf(document.activeElement); box(i).checked=false; tick(i,false); const n=$$('#chips .chip2 button'); (n[Math.min(Math.max(k,0),n.length-1)]||$('#q')).focus(); }
+function clearAll(){ sel.clear(); $$('.ct input').forEach(x=>x.checked=false); state(); $('#q').focus(); }
+function undo(){ sel=new Set(saved()); bad=false; $$('.ct').forEach(l=>$('input',l).checked=sel.has(CUIS[l.dataset.i])); state(); $('#q').focus({preventScroll:true}); }
+function filt(){ const t=q.trim().toLowerCase(); let n=0; $$('.ct').forEach(l=>{ const c=CUIS[l.dataset.i], i=c.toLowerCase().indexOf(t), hit=i>-1; n+=hit; l.classList.toggle('hide',!hit); $('span',l).innerHTML=t&&hit?esc(c.slice(0,i))+'<mark>'+esc(c.slice(i,i+t.length))+'</mark>'+esc(c.slice(i+t.length)):esc(c); });
+  $('#noC').classList.toggle('hide',!!n); $('#grid').classList.toggle('hide',!n); $('#cnt').textContent=t?`${n} of ${CUIS.length}`:plural(CUIS.length,'cuisine'); }
+function one(){ const L=$$('.ct:not(.hide) input'); if(q.trim()&&L.length===1&&!RO) L[0].click(); } // Enter ticks the only match
+function update(){ if(!dirty()) return true; if(!sel.size){ bad=true; state(); $('#chips').scrollIntoView({block:'center'}); $('#q').focus({preventScroll:true}); return false; }
+  cur.c=CUIS.filter(c=>sel.has(c)); saveCuisines(); state(); toast(`Cuisines for ${esc(cur.n)} updated`); return true; }
+
+/* ---------- restaurant picker ---------- */
+const P={open:false,q:'',act:0};
+const opts=()=>{ const t=P.q.trim().toLowerCase(); return PT.filter(p=>!t||(p.n+' '+p.town).toLowerCase().includes(t)); };
+function renderPick(){ const o=opts(); P.act=Math.max(0,Math.min(P.act,o.length-1));
+  $('#pList').innerHTML=o.length?o.map((r,i)=>`<div class="cbx-o ${i===P.act?'act':''} ${r===cur?'sel':''}" role="option" id="po${i}" aria-selected="${r===cur}" onmousedown="event.preventDefault()" onclick="choose(${r.id})" onmousemove="if(P.act!==${i}){P.act=${i};renderPick()}"><span class="ms">check</span><span class="grow">${esc(r.n)}<small>${esc(r.town)}</small></span><span class="n ${r.c.length?'':'w'}">${r.c.length?plural(r.c.length,'cuisine'):'No cuisines'}</span></div>`).join(''):'<div class="cbx-none">No restaurant matches</div>';
+  o.length?$('#pQ').setAttribute('aria-activedescendant','po'+P.act):$('#pQ').removeAttribute('aria-activedescendant'); const a=$('#pList .act'); a&&a.scrollIntoView({block:'nearest'}); }
+function openPick(){ P.open=true; P.q=$('#pQ').value=''; P.act=Math.max(0,PT.indexOf(cur)); $('#pPop').classList.add('show'); $('#pBtn').setAttribute('aria-expanded','true'); renderPick(); $('#pQ').focus(); }
+function closePick(f){ if(!P.open) return; P.open=false; $('#pPop').classList.remove('show'); $('#pBtn').setAttribute('aria-expanded','false'); if(f) $('#pBtn').focus(); }
+function togPick(e){ e.stopPropagation(); P.open?closePick():openPick(); }
+function pickKey(e){ const o=opts(), n=Math.max(o.length,1); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); P.act=(P.act+(e.key==='ArrowDown'?1:-1)+n)%n; renderPick(); } else if(e.key==='Enter'){ e.preventDefault(); o[P.act]&&choose(o[P.act].id); } else if(e.key==='Escape'){ e.stopPropagation(); closePick(1); } else if(e.key==='Tab') closePick(); }
+document.addEventListener('click',()=>closePick());
+$('#pBtn').addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp'].includes(e.key)&&!P.open){ e.preventDefault(); openPick(); } });
+/* moving to another restaurant never loses ticks silently */
+function choose(id){ closePick(1); const p=pt(id); if(p===cur) return; if(!dirty()){ load(p); return; } const d=diff();
+  modal(`<div class="mdl-h"><h3>Update ${esc(cur.n)} first?</h3><button class="xbtn" onclick="closeModal()" aria-label="Close"><span class="ms sm">close</span></button></div><div class="mdl-b"><div>You have ${plural(d.add.length+d.del.length,'change')} that ${d.add.length+d.del.length===1?'is':'are'} not saved yet.</div></div><div class="mdl-f"><button class="btn btn-sec2" onclick="closeModal();load(pt(${id}))">Discard</button><button class="btn btn-primary" data-f onclick="closeModal();if(update())load(pt(${id}))">Update and continue</button></div>`); }
+window.addEventListener('hashchange',()=>{ const p=pt(location.hash.slice(1)); if(p===cur) return; if(dirty()){ history.replaceState(null,'','#'+cur.id); if(p) choose(p.id); } else load(p); });
+window.addEventListener('beforeunload',e=>{ if(dirty()){ e.preventDefault(); e.returnValue=''; } });
+
+let back=null;
+function modal(h){ back=document.activeElement; $('#mdl').innerHTML=h; $('#modal').classList.add('show'); $('#mdl [data-f]').focus(); }
+function closeModal(){ if(!$('#modal').classList.contains('show')) return; $('#modal').classList.remove('show'); if(back&&back.isConnected) back.focus(); }
+$('#modal').addEventListener('mousedown',e=>{ if(e.target.id==='modal') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+function toast(m){ const el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.innerHTML=`<span class="ms fill">check_circle</span><span class="grow">${m}</span>`; $('#toasts').appendChild(el); setTimeout(()=>el.remove(),3500); }
+$('#ham').onclick=()=>$('#app').classList.toggle('nav-open');
+$('#navToggle').onclick=()=>{ const b=$('#navToggle'), o=b.classList.toggle('open'); b.setAttribute('aria-expanded',o); $('#navSub').classList.toggle('hide',!o); };
+$('#notesFab').onclick=()=>$('#notes').classList.toggle('show'); $('#notesX').onclick=()=>$('#notes').classList.remove('show');
+load(pt(location.hash.slice(1)));
+</script>
+</body>
+</html>
